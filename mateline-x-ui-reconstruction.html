@@ -11,6 +11,8 @@
   --cyan:#12bdf0; --c-seen:#19a35c; --c-inf:#7a8190; --c-issue:#e5484d;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-anchor:none}
+#note,#note2{min-height:330px}
 [data-x]{position:relative}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#dde2ea;color:var(--ink)}
 .page{max-width:1220px;margin:0 auto;padding:26px 20px 40px}
@@ -274,14 +276,198 @@ body.issues [data-x]::after{content:"!";position:absolute;top:-6px;right:-6px;wi
 .acc div{padding:12px 10px;font-family:"Times New Roman",serif;font-size:15px;cursor:pointer}
 .legal{padding:16px 14px 10px;color:#666;font-size:15px;line-height:1.45;font-family:"Times New Roman",serif}
 .legal p{margin-bottom:12px}
+
+/* ===== tabs ===== */
+.tabs{display:flex;gap:4px;margin:0 0 20px;border-bottom:2px solid #c9d0dc;flex-wrap:wrap}
+.tabs button{border:0;background:none;padding:10px 18px 8px;font-size:15px;font-weight:700;color:var(--ink2);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;border-radius:10px 10px 0 0;text-align:left}
+.tabs button small{display:block;font-weight:400;font-size:11.5px;color:var(--ink3)}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--blue);background:#fff}
+.pane{display:none}.pane.on{display:block}
+
+/* ===== tab 2: proposed design ===== */
+.nwrap{background:#f3f5f9!important;font-size:14px;color:#121826}
+.nwrap .sbar{background:#1d2740}
+.n-hdr{flex-shrink:0;background:#1d2740;color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px;min-height:60px}
+.n-hdr h2{font-size:20px;font-weight:800;flex:1}
+.n-ht{flex:1;min-width:0}.n-ht b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.n-ht small{display:block;font-size:12px;opacity:.78;margin-top:2px}
+.n-av{width:40px;height:40px;border-radius:50%;background:#3b4a6b;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0}
+.n-ic{font-size:20px;position:relative;cursor:pointer;min-width:30px;text-align:center}
+.n-ic i{position:absolute;top:-4px;right:-2px;background:#e5484d;color:#fff;font-style:normal;font-size:10px;font-weight:800;border-radius:8px;padding:0 5px}
+.n-bk{font-size:24px;cursor:pointer;width:32px;height:44px;display:flex;align-items:center;flex-shrink:0}
+.n-offbar{display:none;flex-shrink:0;background:#fff4e0;color:#7a4a00;font-size:12px;padding:7px 14px;font-weight:700}
+body.off2 .n-offbar{display:block}
+.n-sync{margin:12px 12px 0;background:#e9f7ef;color:#0f6b40;border-radius:12px;padding:10px 12px;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.n-q{display:none;margin-left:auto;background:#fff4e0;color:#7a4a00;border-radius:999px;padding:2px 9px;font-weight:800}
+.n-q.has{display:inline}
+.n-next{margin:12px;background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(16,24,40,.08);border-top:5px solid #d93636}
+.n-next.done{border-top-color:#e58a00}
+.n-lab{font-size:11px;font-weight:800;letter-spacing:.06em;color:#d93636;margin-bottom:6px}
+.n-st{font-size:19px;font-weight:800}
+.n-sub{color:#5a6478;font-size:13px;margin:3px 0 10px}
+.n-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.nc{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#eef1f6;color:#374151;white-space:nowrap}
+.nc.crit{background:#fde8e8;color:#b42318}.nc.warn{background:#fff1dc;color:#9a5b00}.nc.ok{background:#e3f5ea;color:#0f6b40}.nc.blue{background:#e6efff;color:#1f5fd0}
+.n-why{font-size:13px;color:#7a2a20;background:#fff6f5;border-radius:10px;padding:8px 10px;margin-bottom:12px}
+.n-btns{display:flex;gap:8px}
+.n-b{height:52px;border-radius:14px;border:0;font-size:16px;font-weight:800;cursor:pointer;padding:0 16px}
+.n-b.pri{flex:1;background:#1f6fe5;color:#fff}
+.n-b.sec{background:#e6efff;color:#1f5fd0;margin:0}
+.n-b.ok{flex:1;background:#12965a;color:#fff}
+.n-b:disabled{background:#c5cfdf;color:#fff;cursor:default}
+.n-sec-t{display:flex;justify-content:space-between;align-items:baseline;padding:16px 16px 8px;font-size:15px;font-weight:800}
+.n-sec-t span{font-size:12px;font-weight:500;color:#5a6478}
+.n-site{display:flex;align-items:center;gap:12px;background:#fff;margin:0 12px 8px;border-radius:14px;padding:12px;cursor:pointer;min-height:64px}
+.n-num{width:34px;height:34px;border-radius:50%;background:#e6e9f0;color:#374151;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.n-num.crit{background:#d93636;color:#fff}.n-num.warn{background:#e58a00;color:#fff}.n-num.done{background:#12965a;color:#fff}
+.n-si{flex:1;min-width:0}.n-si b{display:block;font-size:14.5px}.n-si small{display:block;color:#5a6478;font-size:12px;margin-top:2px}
+.n-ss{font-size:12px;font-weight:800;color:#5a6478;text-align:right;white-space:nowrap}
+.n-ss.crit{color:#d93636}.n-ss.ok{color:#12965a}
+.n-near{display:flex;gap:10px;align-items:center;margin:4px 12px 0;background:#eef4ff;border:1.5px dashed #8fb3f5;border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.4}
+.n-near button{border:0;background:#1f6fe5;color:#fff;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}
+.n-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 12px 16px}
+.n-quick div{background:#fff;border-radius:14px;padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:20px;cursor:pointer;min-height:78px}
+.n-quick span{font-size:11.5px;font-weight:700;color:#374151;text-align:center}
+.n-tab{flex-shrink:0;height:64px;background:#fff;border-top:1px solid #e3e7ef;display:flex}
+.n-tab div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;font-weight:700;color:#8a93a6;cursor:pointer}
+.n-tab div .i{font-size:20px}
+.n-tab div.on{color:#1f6fe5}
+.n-status{flex-shrink:0;display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;background:#fff;border-bottom:1px solid #e3e7ef}
+.n-visit{margin:12px;background:#fff;border-radius:16px;padding:14px}
+.n-visit .vt{font-size:11px;font-weight:800;letter-spacing:.06em;color:#5a6478}
+.n-visit .vs{font-size:17px;font-weight:800;margin:4px 0 2px}
+.n-visit .vm{font-size:12.5px;color:#5a6478}
+.n-prog{height:6px;background:#eef1f6;border-radius:4px;margin-top:10px;overflow:hidden}.n-prog i{display:block;height:100%;background:#12965a;transition:width .3s}
+.n-seg{display:flex;margin:0 12px;background:#e3e7ef;border-radius:12px;padding:3px}
+.n-seg div{flex:1;text-align:center;padding:10px 0;font-size:13px;font-weight:800;color:#5a6478;border-radius:9px;cursor:pointer}
+.n-seg div.on{background:#fff;color:#121826;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.n-seg div i{font-style:normal;background:#d93636;color:#fff;border-radius:8px;font-size:10px;padding:1px 5px;margin-left:3px}
+.n-segpane{display:none;padding:4px 0}.n-segpane.on{display:block}
+.n-task{display:flex;gap:10px;background:#fff;margin:8px 12px 0;border-radius:14px;padding:12px;cursor:pointer;border-left:5px solid #c5cfdf;min-height:74px}
+.n-task.crit{border-left-color:#d93636}.n-task.warn{border-left-color:#e58a00}.n-task.blue{border-left-color:#1f6fe5}.n-task.isdone{border-left-color:#12965a;background:#f7fbf8}
+.n-tm{flex:1;min-width:0}
+.n-tm .tt{font-size:14.5px;font-weight:800;margin:5px 0 2px}
+.n-tm .tm{font-size:12px;color:#5a6478}
+.n-ref{font-size:11px;color:#8a93a6;margin-top:4px;font-family:ui-monospace,Menlo,monospace}
+.n-stat{align-self:center;font-size:12px;font-weight:800;white-space:nowrap;color:#5a6478}
+.n-stat.ok{color:#12965a}.n-stat.run{color:#b06a00}
+.n-access{margin:14px 12px 16px;background:#fff;border-radius:16px;padding:14px;font-size:13px}
+.n-access h4,.n-ct{font-size:14px;font-weight:800;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.n-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #eef1f6;font-size:13px}
+.n-row span:first-child{color:#5a6478}
+.n-row span:last-child{text-align:right;font-weight:700}
+.n-call{border:0;background:#e6efff;color:#1f5fd0;border-radius:10px;padding:5px 10px;font-weight:800;cursor:pointer}
+.n-al{background:#fff;margin:8px 12px 0;border-radius:14px;padding:12px;display:flex;gap:10px;align-items:flex-start;font-size:13.5px}
+.n-sev{width:10px;height:10px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.tm2{font-size:12px;color:#5a6478;margin-top:3px}
+.n-foot{flex-shrink:0;background:#fff;border-top:1px solid #e3e7ef;padding:10px 12px;display:flex;gap:6px;flex-direction:column}
+.n-foot .n-b{flex:none;width:100%}
+.n-foot small{text-align:center;color:#5a6478;font-size:11.5px}
+.n-sla{flex-shrink:0;background:#fde8e8;color:#b42318;font-weight:800;font-size:13px;padding:8px 14px}
+.n-card{background:#fff;margin:12px 12px 0;border-radius:16px;padding:14px}
+.n-card.ai{background:linear-gradient(135deg,#f3f0ff,#eaf2ff);border:1px solid #d9d2ff}
+.n-card p{font-size:13.5px;line-height:1.45;margin-bottom:6px}
+.n-ct small{font-weight:500;font-size:11.5px;color:#5a6478}
+.n-ct button{border:0;background:#fff;border-radius:999px;padding:7px 12px;font-weight:800;color:#5b3fd6;cursor:pointer}
+.n-chk{display:flex;gap:10px;align-items:center;min-height:48px;padding:6px 0;border-top:1px solid #eef1f6;font-size:14px;cursor:pointer}
+.n-chk.first{border-top:0}
+.n-chk .bx{width:28px;height:28px;border-radius:8px;border:2px solid #b7c0d1;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900}
+.n-chk.on .bx{background:#12965a;border-color:#12965a}
+.n-chk.on .bx::before{content:"✓"}
+.n-chk.lock{cursor:default;color:#0f6b40}
+.n-live{font-size:10.5px;font-weight:800;color:#1f5fd0;background:#e6efff;border-radius:999px;padding:2px 7px;margin-left:auto;white-space:nowrap}
+.n-ph{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.n-ph div{aspect-ratio:1;border-radius:12px;border:2px dashed #b7c0d1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;color:#5a6478;cursor:pointer;text-align:center;gap:2px;padding:2px}
+.n-ph div.on{border:0;background:linear-gradient(135deg,#9fb2cf,#6d84a8);color:#fff}
+.n-ph div .ico{font-size:18px}
+.n-voice{height:50px;border-radius:14px;background:#eef1f6;display:flex;align-items:center;justify-content:center;font-weight:800;color:#374151;cursor:pointer}
+.n-draft{margin-top:8px;font-size:12.5px;color:#4b3aa8;background:#f3f0ff;border-radius:10px;padding:8px 10px;line-height:1.45}
+.n-timer{display:none;text-align:center;padding:16px;background:#fff8e8;border:2px solid #f0b54a;border-radius:16px;margin:12px 12px 0}
+.n-timer.on{display:block}
+.n-timer b{display:block;font-size:36px;font-variant-numeric:tabular-nums;margin:4px 0}
+.n-scanbtn{width:100%;height:50px;border-radius:14px;border:2px solid #1f6fe5;background:#fff;color:#1f6fe5;font-weight:800;font-size:15px;cursor:pointer;margin-top:4px}
+.n-scanbtn.on{border-color:#12965a;color:#0f6b40;background:#e9f7ef}
+.n-search{margin:12px;background:#fff;border-radius:12px;padding:13px 14px;color:#8a93a6;font-size:14px}
+.n-grp{margin:0 12px 12px;background:#fff;border-radius:16px;padding:12px 10px 14px}
+.n-grp h4{font-size:13px;font-weight:800;color:#374151;padding:0 4px 10px;display:flex;justify-content:space-between}
+.n-grp h4 small{font-weight:500;color:#8a93a6}
+.n-tg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 4px}
+.n-tg div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#374151;text-align:center;cursor:pointer;line-height:1.2}
+.n-tg div i{font-style:normal;width:48px;height:48px;border-radius:14px;background:#e6efff;display:flex;align-items:center;justify-content:center;font-size:20px}
+.n-cert{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #eef1f6;font-size:13.5px}
+.n-cert.first{border-top:0}
+.n-cert .ci2{width:36px;height:36px;border-radius:10px;background:#eef1f6;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.n-cert>div{flex:1}.n-cert small{display:block;color:#5a6478;font-size:11.5px}
+.n-cert button{border:0;border-radius:10px;padding:8px 10px;font-weight:800;cursor:pointer;background:#1f6fe5;color:#fff;font-size:12px}
+.n-lang{display:flex;background:#eef1f6;border-radius:10px;padding:3px}
+.n-lang span{padding:7px 10px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer;color:#5a6478}
+.n-lang span.on{background:#fff;color:#121826}
+.n-cats h5{font-size:11px;font-weight:800;color:#8a93a6;letter-spacing:.05em;margin:12px 0 6px}
+.chipset{display:flex;flex-wrap:wrap;gap:6px}
+.chipset span{border:1.5px solid #d3d9e5;border-radius:999px;padding:9px 12px;font-size:13px;font-weight:700;cursor:pointer;background:#fff}
+.chipset span.on{background:#1f6fe5;border-color:#1f6fe5;color:#fff}
+.n-input{border:1.5px solid #d3d9e5;border-radius:12px;padding:12px;font-size:14px;margin-top:4px;background:#fff;min-height:46px}
+.n-segs{display:flex;gap:6px;margin-top:6px}
+.n-segs span{flex:1;text-align:center;border:1.5px solid #d3d9e5;border-radius:12px;padding:11px 0;font-weight:800;font-size:13px;cursor:pointer}
+.n-segs span.on{border-color:#d93636;background:#fde8e8;color:#b42318}
+.n-lbl{font-size:12px;font-weight:800;color:#5a6478;margin-top:12px}
+.n-map{height:230px;flex-shrink:0;position:relative;background:#e9eee4;overflow:hidden}
+.n-map svg{position:absolute;inset:0;width:100%;height:100%}
+.n-pin{position:absolute;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.n-pin span{transform:rotate(45deg)}
+.n-me{position:absolute;width:16px;height:16px;border-radius:50%;background:#1f6fe5;border:3px solid #fff;box-shadow:0 0 0 6px rgba(31,111,229,.2)}
+.n-filter{flex-shrink:0;display:flex;gap:6px;padding:10px 12px;background:#fff;overflow-x:auto}
+.n-filter span{white-space:nowrap;border-radius:999px;padding:8px 12px;font-size:12.5px;font-weight:800;background:#eef1f6;color:#374151;cursor:pointer}
+.n-filter span.on{background:#1d2740;color:#fff}
+#phone2 [data-m].hl{outline:2px solid #7c5cff!important;outline-offset:1px}
+body.hot2 #phone2 [data-m]{outline:1px dashed rgba(124,92,255,.35);outline-offset:1px}
+.tag2{display:inline-block;color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;margin:0 4px 8px 0}
+.nr{font-size:13px;line-height:1.5;background:#f1f2f5;color:#3d4350;border-radius:8px;padding:9px 12px;margin-bottom:10px}
+.nben{font-size:13px;line-height:1.5;background:#e6f6ec;color:#0f5132;border-radius:8px;padding:9px 12px}
+.nr b,.nben b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.model{display:flex;align-items:stretch;gap:4px;flex-wrap:wrap;font-size:12px;margin:8px 0 12px}
+.model div{border-radius:10px;padding:8px 9px;text-align:center;font-weight:800;line-height:1.25}
+.model div small{display:block;font-weight:500;font-size:10.5px;margin-top:2px}
+.model .ar{color:var(--ink3);font-weight:400;padding:8px 0;display:flex;align-items:center}
+.verdict{background:#e6f6ec;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.5;margin-bottom:12px;color:#0f5132}
+.find h4{font-size:13px;margin:10px 0 6px}
+
+/* ===== tab 3: compare ===== */
+.sumtable{width:100%;border-collapse:collapse;font-size:13px;background:#fff;margin:0}
+.sumtable th{background:#1d2740;color:#fff;text-align:left;padding:10px;font-weight:700;border:0}
+.sumtable td{padding:9px 10px;border:0;border-bottom:1px solid #eef1f6;vertical-align:top;line-height:1.45}
+.sumtable td:first-child{font-weight:800;white-space:nowrap}
+.sumtable td.bad{color:#9b1c1c}.sumtable td.good{color:#0f6b40}
+.sumtable td.srcc{color:var(--ink2);font-size:12px}
+.tblwrap{border-radius:14px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}
+.kpis div{background:#fff;border-radius:12px;padding:12px;font-size:12.5px;color:var(--ink2);line-height:1.4}
+.kpis b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:3px}
+.cmp{background:#fff;border-radius:18px;padding:18px;margin-top:18px;display:grid;grid-template-columns:242px 242px 1fr;gap:22px;align-items:start;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.cmp h3{grid-column:1/-1;font-size:17px}
+.mini-l{font-size:11.5px;font-weight:800;letter-spacing:.05em;margin-bottom:6px}
+.mini-l.b{color:#b42318}.mini-l.a{color:#0f6b40}
+.mini-box{width:242px;height:515px;overflow:hidden;border-radius:30px;pointer-events:none}
+.mini-box .phone{transform:scale(.62);transform-origin:top left;box-shadow:none}
+.cmp .wrap [data-n],.cmp .wrap [data-m]{outline:none!important}
+.cmp-txt{font-size:13.5px;line-height:1.55}
+.cmp-txt .row2{display:grid;grid-template-columns:92px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
+.cmp-txt .row2:first-child{border:0;padding-top:0}
+.cmp-txt .k{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--ink3);padding-top:3px}
+@media (max-width:1100px){.cmp{grid-template-columns:242px 242px}.cmp-txt{grid-column:1/-1}}
 </style>
 </head>
 <body class="hot">
 <div class="page">
   <div class="disclaimer">
-    <b>Rebuilt from your 18 screenshots (Dec 2026).</b> All personal and business data is replaced with placeholders (names, employee ID, phone, email, engineer accounts, vendor domains, site IDs and totals).
+    <b>Tab 1 is rebuilt from your 18 screenshots (Dec 2026). Tab 2 is a proposed concept with fictional data. Tab 3 compares them.</b> All personal and business data is replaced with placeholders (names, employee ID, phone, email, engineer accounts, vendor domains, site IDs and totals).
     Screens marked <i>inferred</i> were not in the screenshots, so their layout is a guess. Icons and illustrations are simplified. For internal UX discussion only.
   </div>
+  <nav class="tabs" id="tabs">
+    <button data-p="pane1" class="on">1 · Current app<small>Rebuilt from screenshots</small></button>
+    <button data-p="pane2">2 · Proposed: site-first<small>Site is the object, tasks inside</small></button>
+    <button data-p="pane3">3 · Compare<small>Current vs proposed, item by item</small></button>
+  </nav>
+  <div class="pane on" id="pane1">
   <h1>Mateline X: field engineer app (rebuild)</h1>
   <p class="sub">Hover over any element to see what it is, the UX issue and a suggested improvement. Click to move through the app, the same way as on the phone.</p>
   <div class="controls">
@@ -708,6 +894,298 @@ body.issues [data-x]::after{content:"!";position:absolute;top:-6px;right:-6px;wi
     </div>
   </div>
   </div>
+  </div><!-- /pane1 -->
+
+  <!-- ================================================================== -->
+  <!-- ======================= PANE 2: PROPOSED ========================= -->
+  <!-- ================================================================== -->
+  <div class="pane" id="pane2">
+  <h1>Proposed: site-first Mateline X (concept)</h1>
+  <p class="sub">The engineer works on a <b>site</b>. Every job at that site (CM, PM, PG backup, battery claim…) sits inside it as a task. Tickets stay in OWS for SLA, KPI and billing, and appear only as small references.<br>Try the flow: <b>Navigate &amp; depart → I've arrived → open the CM task → complete it → Leave site.</b> All data is fictional.</p>
+  <div class="controls">
+    <label class="toggle"><input type="checkbox" id="tHot2"> Show hotspots</label>
+    <label class="toggle"><input type="checkbox" id="tOff2"> Simulate no signal</label>
+    <button class="toggle" id="reset2">↺ Reset demo</button>
+  </div>
+  <div class="layout">
+  <div class="phone"><div class="wrap nwrap" id="phone2">
+    <div class="sbar"><span>09:41</span><span style="font-size:12px">▂▄▆ 5G 🔋 82%</span></div>
+    <div class="n-offbar">No signal · everything you do is saved and syncs automatically</div>
+
+    <!-- TODAY -->
+    <section class="screen active" id="n-today">
+      <div class="n-hdr"><div class="n-av">EN</div><div class="n-ht"><b>Good morning, Engineer</b><small>On shift · clocked in 07:58 ✓</small></div><span class="n-ic" data-toast2="2 notifications">🔔<i>2</i></span></div>
+      <div class="scroll">
+        <div class="n-sync" data-m="sync"><b>✓ Ready offline</b><span>3 sites · 7 tasks · synced 09:40</span><span class="n-q" id="q2"></span></div>
+        <div class="n-next" id="hero" data-m="next"></div>
+        <div class="n-sec-t">Today's route <span>3 sites · 7 tasks · 38 km</span></div>
+        <div id="routeList" data-m="sitecard"></div>
+        <div class="n-near" data-m="nearby" id="near">📍<div><b>Nearby:</b> JKT-0301 is 1.2 km from site 1 and has a PM <b>3 days overdue</b>.</div><button id="addNear">Add</button></div>
+        <div class="n-sec-t">Quick actions</div>
+        <div class="n-quick" data-m="quick">
+          <div data-toast2="Scan the QR on the site gate → opens that site">▦<span>Scan site</span></div>
+          <div data-go2="issue">⚠️<span>Report issue</span></div>
+          <div data-toast2="Request spare part (prefilled with your current site)">📦<span>Spare part</span></div>
+          <div data-toast2="Request site permit (prefilled)">🪪<span>Site permit</span></div>
+        </div>
+      </div>
+      <nav class="n-tab" data-m="tabbar2"><div class="on" data-go2="today"><span class="i">☀️</span>Today</div><div data-go2="sites"><span class="i">📍</span>Sites</div><div data-go2="tools"><span class="i">🧰</span>Tools</div><div data-go2="me"><span class="i">👤</span>Me</div></nav>
+    </section>
+
+    <!-- SITES -->
+    <section class="screen" id="n-sites">
+      <div class="n-hdr"><h2>Sites</h2><span class="n-ic" data-toast2="Search by site ID, name or scan QR">🔍</span></div>
+      <div class="n-filter" data-m="sitefilter"><span class="on">My route (3)</span><span>Nearby (5)</span><span>Down now (2)</span><span>My cluster (48)</span></div>
+      <div class="n-map" data-m="sitesmap">
+        <svg viewBox="0 0 366 230" preserveAspectRatio="none"><path d="M0 70 C120 60 240 110 366 120" stroke="#fff" stroke-width="10" fill="none"/><path d="M120 0 C130 80 150 150 170 230" stroke="#fff" stroke-width="8" fill="none"/><path d="M300 0 L320 230" stroke="#fff" stroke-width="7"/><path d="M150 185 L210 70 L295 140 L90 120" stroke="#1f6fe5" stroke-width="3" stroke-dasharray="6 5" fill="none"/></svg>
+        <div class="n-me" style="left:142px;top:178px"></div>
+        <div class="n-pin" style="left:196px;top:42px;background:#d93636"><span>1</span></div>
+        <div class="n-pin" style="left:282px;top:112px;background:#e58a00"><span>2</span></div>
+        <div class="n-pin" style="left:76px;top:92px;background:#6b7385"><span>3</span></div>
+        <div class="n-pin" style="left:232px;top:18px;background:#fff;color:#1f6fe5;border:2px dashed #1f6fe5"><span>+</span></div>
+      </div>
+      <div class="scroll" style="padding-top:10px" id="routeList2"></div>
+      <nav class="n-tab"><div data-go2="today"><span class="i">☀️</span>Today</div><div class="on" data-go2="sites"><span class="i">📍</span>Sites</div><div data-go2="tools"><span class="i">🧰</span>Tools</div><div data-go2="me"><span class="i">👤</span>Me</div></nav>
+    </section>
+
+    <!-- SITE PAGE -->
+    <section class="screen" id="n-site">
+      <div class="n-hdr"><span class="n-bk" data-go2="today">←</span><div class="n-ht"><b>JKT-0388 · Margonda Hub</b><small>Small hub · 42 m tower · Cluster South-3</small></div><span class="n-ic" data-toast2="Share site · open in maps · site documents">⋯</span></div>
+      <div class="n-status" data-m="status"><span class="nc crit">● 4G down since 08:47</span><span class="nc crit">Mains failure</span><span class="nc ok">✓ Offline-ready</span></div>
+      <div class="scroll">
+        <div class="n-visit" id="visit" data-m="visit"></div>
+        <div class="n-seg" data-m="seg"><div class="on" data-seg="tasks">Tasks</div><div data-seg="alarms">Alarms <i>3</i></div><div data-seg="assets">Assets</div><div data-seg="history">History</div></div>
+        <div class="n-segpane on" data-pane="tasks" id="taskpane"></div>
+        <div class="n-segpane" data-pane="alarms">
+          <div class="n-al" data-m="alarms2"><span class="n-sev" style="background:#d93636"></span><div style="flex:1"><b>LINK_DOWN</b> <span class="nc crit">Critical</span><div class="tm2">4G · RRU sectors 1–3 · 54 min ago</div><div class="tm2" style="color:#1f5fd0;font-weight:700">→ Task: CM P1 · 4G cell down</div></div></div>
+          <div class="n-al" data-m="alarms2"><span class="n-sev" style="background:#d93636"></span><div style="flex:1"><b>Mains power failure</b> <span class="nc crit">Critical</span><div class="tm2">Power · 54 min ago</div><div class="tm2" style="color:#1f5fd0;font-weight:700">→ Task: PG backup</div></div></div>
+          <div class="n-al" data-m="alarms2"><span class="n-sev" style="background:#e5b100"></span><div style="flex:1"><b>Battery low voltage</b> <span class="nc warn">Minor</span><div class="tm2">Power · 20 min ago</div></div></div>
+          <div class="n-sec-t" style="padding-top:12px">Recently cleared</div>
+          <div class="n-al" style="opacity:.75"><span class="n-sev" style="background:#12965a"></span><div style="flex:1"><b>Optical alarm</b> <span class="nc ok">Cleared</span><div class="tm2">Transport · cleared 2 h ago</div></div></div>
+        </div>
+        <div class="n-segpane" data-pane="assets">
+          <div class="n-card" style="margin-top:8px" data-m="assets"><div class="n-ct">Equipment at this site <small>tap for history</small></div>
+            <div class="n-row"><span>Rectifier R-4850 ×3</span><span style="color:#b42318">Module 2 fault</span></div>
+            <div class="n-row"><span>Lithium battery ×2</span><span style="color:#9a5b00">SOH 68% · claim open</span></div>
+            <div class="n-row"><span>RRU 4G ×3</span><span style="color:#b42318">Down</span></div>
+            <div class="n-row"><span>Genset</span><span>None · bring portable</span></div>
+            <div class="n-row"><span>Tower</span><span>42 m · work at height</span></div>
+          </div>
+        </div>
+        <div class="n-segpane" data-pane="history">
+          <div class="n-card" style="margin-top:8px" data-m="history2"><div class="n-ct">Past visits <span class="nc warn">Repeat fault</span></div>
+            <div class="n-row"><span>12 Nov · CM</span><span>Rectifier alarm · module reset</span></div>
+            <div class="n-row"><span>02 Oct · PM</span><span>Quarterly PM · done</span></div>
+            <div class="n-row"><span>19 Aug · CM</span><span>Link down · rectifier module replaced</span></div>
+            <p style="font-size:12.5px;color:#9a5b00;margin-top:8px">⚠ 3 rectifier faults in 4 months. Flagged to your supervisor for a shelf replacement.</p>
+          </div>
+        </div>
+        <div class="n-access" data-m="access"><h4>Access &amp; safety <span class="nc ok">Permit approved</span></h4>
+          <div class="n-row"><span>Key holder</span><span>Landlord <button class="n-call" data-toast2="Calling key holder…">📞 Call</button></span></div>
+          <div class="n-row"><span>Access hours</span><span>24 h</span></div>
+          <div class="n-row"><span>Permit</span><span>SP-2612-033 · valid today</span></div>
+          <div class="n-row"><span>Hazards</span><span>Work at height · high voltage</span></div>
+          <div class="n-row"><span>Notes</span><span>Gate code by phone · guard dog</span></div>
+        </div>
+      </div>
+      <div class="n-foot" id="siteFoot" data-m="visitbtn"></div>
+    </section>
+
+    <!-- TASK: CM -->
+    <section class="screen" id="n-task">
+      <div class="n-hdr"><span class="n-bk" data-go2="site">←</span><div class="n-ht"><b>4G cell down</b><small>JKT-0388 · CM P1 · Ticket CM-2612-0001 ⧉</small></div></div>
+      <div class="n-sla" data-m="sla2">⏱ SLA 35 min left · resolve by 10:23</div>
+      <div class="scroll">
+        <div class="n-card ai" data-m="brief"><div class="n-ct">✨ Job brief <button data-toast2="🔊 Playing 20-second audio brief…">🔊 Listen</button></div>
+          <p>Likely cause: <b>rectifier module failure</b>. 2 similar faults at this site in 4 months (12 Nov, 19 Aug).</p>
+          <p>Bring: <b>R-4850 rectifier module</b>. 2 in your van ✓</p></div>
+        <div class="n-card" data-m="safety"><div class="n-ct">Safety before you start</div>
+          <div class="n-chk lock first"><span class="bx" style="background:#12965a;border-color:#12965a">✓</span>WAH certificate valid until Mar 2027</div>
+          <div class="n-chk" data-req><span class="bx"></span>Job safety analysis (JSA): 6 quick checks</div>
+        </div>
+        <div class="n-card" data-m="steps"><div class="n-ct">Steps <small>guided for “rectifier / link down”</small></div>
+          <div class="n-chk first" data-req><span class="bx"></span>Check rectifier alarms on the controller</div>
+          <div class="n-chk" data-req><span class="bx"></span>Replace faulty module · scan new serial</div>
+          <div class="n-chk" data-req><span class="bx"></span>Verify 4G cells back on air <span class="n-live">live check</span></div>
+        </div>
+        <div class="n-card" data-m="photos"><div class="n-ct">Photos <small>auto-tagged: site · GPS · time</small></div>
+          <div class="n-ph"><div class="on"><span class="ico">📷</span>Before ✓</div><div data-req><span class="ico">📷</span>After</div><div data-req><span class="ico">🏷️</span>Serial label</div><div><span class="ico">🗄️</span>Cabinet<br>(optional)</div></div>
+        </div>
+        <div class="n-card" data-m="voice"><div class="n-ct">Notes</div><div class="n-voice" data-toast2="🎤 Listening… (speak in English or Bahasa Indonesia)">🎤 Hold to talk</div>
+          <div class="n-draft">✨ Draft summary: “Replaced faulty rectifier module (slot 2). 4G cells back on air 10:12. Recommend shelf replacement.”</div></div>
+        <div style="height:12px"></div>
+      </div>
+      <div class="n-foot" data-m="complete"><button class="n-b ok" id="cmDone"></button><small id="cmHint"></small></div>
+    </section>
+
+    <!-- TASK: PG BACKUP -->
+    <section class="screen" id="n-pg">
+      <div class="n-hdr"><span class="n-bk" data-go2="site">←</span><div class="n-ht"><b>PG backup</b><small>JKT-0388 · Ticket PGB-2612-0510 (auto-linked)</small></div></div>
+      <div class="scroll">
+        <div class="n-card" data-m="pgwhy"><div class="n-ct">Why <span class="nc crit">Mains failure</span></div><p>Mains power lost at 08:47. Site batteries have about <b>2 h</b> left (estimated from voltage).</p></div>
+        <div class="n-card" data-m="pgscan"><div class="n-ct">1 · Which genset?</div><button class="n-scanbtn" id="pgScan">▦ Scan genset QR</button></div>
+        <div class="n-card" data-m="pgphoto"><div class="n-ct">2 · Evidence</div>
+          <div class="n-ph"><div id="pgPh" style="grid-column:span 2;aspect-ratio:auto;height:70px"><span class="ico">📷</span>Genset running + hour meter</div></div>
+          <p id="pgOcr" style="font-size:12.5px;color:#5a6478;margin-top:8px">Hour meter is read from the photo automatically.</p></div>
+        <div class="n-timer" id="pgTimer" data-m="pgtimer">⏱ Backup running<b id="pgClock">00:00:00</b><span style="font-size:12.5px;color:#7a4a00">You'll get an alert when the mains-power alarm clears, so you can stop on time.</span></div>
+        <div style="height:12px"></div>
+      </div>
+      <div class="n-foot"><button class="n-b pri" id="pgGo"></button><small id="pgHint"></small></div>
+    </section>
+
+    <!-- LEAVE SITE -->
+    <section class="screen" id="n-leave">
+      <div class="n-hdr"><span class="n-bk" data-go2="site">←</span><div class="n-ht"><b>Leave site</b><small>JKT-0388 · visit summary</small></div></div>
+      <div class="scroll">
+        <div class="n-card" data-m="leavetasks"><div class="n-ct">Tasks</div><div id="leaveTasks"></div></div>
+        <div class="n-card" data-m="alarmcheck"><div class="n-ct">Live alarm check <span class="n-live">from NMS</span></div><div id="leaveAlarms"></div></div>
+        <div class="n-card" data-m="uploads"><div class="n-ct">Uploads</div><p id="leaveUp"></p></div>
+        <div class="n-card ai" data-m="aisum"><div class="n-ct">✨ Visit report (draft)</div><p id="leaveSum" style="font-size:13px"></p></div>
+        <div style="height:12px"></div>
+      </div>
+      <div class="n-foot"><button class="n-b ok" id="leaveGo">Confirm &amp; leave site</button><small>Records “Leave” once for all tasks and sends the report to NOC</small></div>
+    </section>
+
+    <!-- REPORT ISSUE -->
+    <section class="screen" id="n-issue">
+      <div class="n-hdr"><span class="n-bk" data-go2="site">←</span><div class="n-ht"><b>Report site issue</b><small>Goes to TLP · prefilled from your site</small></div></div>
+      <div class="scroll">
+        <div class="n-card" data-m="prefill"><div class="n-ct">JKT-0388 · Margonda Hub <span class="nc ok">Prefilled</span></div><p style="font-size:12.5px;color:#5a6478;margin:0">Small hub · Cluster South-3 · Tower provider TP-XXX · Reported by you (FME)</p></div>
+        <div class="n-card n-cats" data-m="cats"><div class="n-ct">What's wrong?</div>
+          <h5>SECURITY</h5><div class="chipset"><span>🚨 Stolen</span><span>🔨 Vandalism</span><span>🚪 Access issue</span></div>
+          <h5>POWER</h5><div class="chipset"><span>⛽ Backup genset</span><span>🏗️ CME issue</span></div>
+          <h5>RADIO</h5><div class="chipset"><span>📶 UL RSSI</span></div>
+          <h5>OTHER</h5><div class="chipset"><span>🌧️ Force majeure</span><span>📜 Governance / regulation</span><span>🧹 Hygiene IBC</span></div>
+        </div>
+        <div class="n-card" data-m="title2"><div class="n-lbl" style="margin-top:0">Title (auto)</div><div class="n-input" id="issTitle" style="color:#8a93a6">Choose a category above</div>
+          <div class="n-lbl">Site status now</div><div class="n-segs" id="issSeg"><span class="on">Down</span><span>Degraded</span><span>Up</span></div>
+          <div class="n-lbl">Evidence</div><div class="n-ph" style="margin-top:6px"><div><span class="ico">📷</span>Photo</div><div><span class="ico">🎤</span>Voice</div></div></div>
+        <div style="height:12px"></div>
+      </div>
+      <div class="n-foot"><button class="n-b pri" id="issGo">Send to TLP</button></div>
+    </section>
+
+    <!-- TOOLS -->
+    <section class="screen" id="n-tools">
+      <div class="n-hdr"><h2>Tools</h2></div>
+      <div class="scroll">
+        <div class="n-search" data-m="search2">🔍 Search tools, e.g. “battery”, “permit”</div>
+        <div class="n-grp" data-m="tools2"><h4>Before you go <small>plan</small></h4><div class="n-tg">
+          <div data-toast2="Request site permit"><i>🪪</i>Site permit</div><div data-toast2="Request spare part"><i>📦</i>Spare part</div><div data-go2="sites"><i>🗺️</i>Route</div><div data-go2="sites"><i>📍</i>Site list</div></div></div>
+        <div class="n-grp" data-m="tools2"><h4>On site <small>do</small></h4><div class="n-tg">
+          <div data-toast2="Scan site / asset QR"><i>▦</i>Scan</div><div data-toast2="Checklists (one, not three)"><i>☑️</i>Checklists</div><div data-toast2="Health check"><i>🩺</i>Health check</div><div data-go2="pg"><i>⛽</i>PG backup</div>
+          <div data-toast2="Battery claim (from site assets)"><i>🔋</i>Battery claim</div><div data-toast2="Location tagging"><i>📌</i>Tag location</div></div></div>
+        <div class="n-grp" data-m="tools2"><h4>Escalate <small>get help</small></h4><div class="n-tg">
+          <div data-go2="issue"><i>⚠️</i>Report issue</div><div data-toast2="Helpdesk (BOT) ticket"><i>💬</i>Helpdesk</div><div data-toast2="Transfer task to another FME"><i>⇄</i>Transfer task</div><div data-toast2="Change request"><i>📝</i>Change request</div></div></div>
+        <div class="n-grp" data-m="tools2"><h4>Me <small>admin</small></h4><div class="n-tg">
+          <div data-go2="me"><i>🕒</i>Attendance</div><div data-go2="me"><i>🎓</i>Certificates</div><div data-go2="me"><i>🦺</i>EHS</div><div data-toast2="FME exam"><i>📝</i>FME exam</div></div></div>
+        <div class="n-grp" data-m="rolegrp" style="border:1.5px dashed #c5cfdf"><h4>Team &amp; network <small>supervisors only</small></h4><div class="n-tg">
+          <div data-toast2="Team status (was FME Management)"><i>👥</i>Team status</div><div data-toast2="Outage statistics"><i>⚡</i>Outages</div><div data-toast2="RNA report"><i>📈</i>RNA report</div></div></div>
+      </div>
+      <nav class="n-tab"><div data-go2="today"><span class="i">☀️</span>Today</div><div data-go2="sites"><span class="i">📍</span>Sites</div><div class="on" data-go2="tools"><span class="i">🧰</span>Tools</div><div data-go2="me"><span class="i">👤</span>Me</div></nav>
+    </section>
+
+    <!-- ME -->
+    <section class="screen" id="n-me">
+      <div class="n-hdr"><h2>Me</h2></div>
+      <div class="scroll">
+        <div class="n-card" style="display:flex;gap:12px;align-items:center"><div class="n-av" style="background:#e6efff;color:#1f5fd0;width:52px;height:52px">EN</div><div style="flex:1"><b style="font-size:16px">Engineer Name</b><div style="font-size:12.5px;color:#5a6478">FME · Team South-3 · Supervisor: Supervisor A</div></div><span class="nc ok">On shift</span></div>
+        <div class="n-card" data-m="certs"><div class="n-ct">Certificates &amp; licences <small>checked before risky tasks</small></div>
+          <div class="n-cert first"><span class="ci2">🧗</span><div>WAH certificate<small>Valid until Mar 2027</small></div><span class="nc ok">Valid</span></div>
+          <div class="n-cert"><span class="ci2">⛑️</span><div>First aid<small>Expires in 20 days</small></div><button data-toast2="Book renewal / upload new certificate">Renew</button></div>
+          <div class="n-cert"><span class="ci2">⚡</span><div>Electrical<small>Valid until Aug 2027</small></div><span class="nc ok">Valid</span></div>
+          <div class="n-cert"><span class="ci2">🚗</span><div>Driver licence<small>Valid until 2029</small></div><span class="nc ok">Valid</span></div>
+          <div class="n-cert"><span class="ci2">🪪</span><div>WAH licence<small>Not uploaded</small></div><button data-toast2="Take a photo of your licence">Upload</button></div>
+        </div>
+        <div class="n-card" data-m="ehs2"><div class="n-ct">EHS commitment <span class="nc ok">Signed</span></div><p style="font-size:13px;color:#5a6478;margin:0">Signed 2 Jan 2026 · valid for 2026. <a style="color:#1f6fe5;font-weight:700;cursor:pointer" data-toast2="Shows a 3-point summary, then the full letter">View letter</a></p></div>
+        <div class="n-card"><div class="n-ct">This week</div><div class="n-row" style="border:0"><span>Attendance</span><span>4/4 days ✓</span></div><div class="n-row"><span>Tasks done</span><span>23 · first-time fix 87%</span></div></div>
+        <div class="n-card" data-m="lang"><div class="n-ct">Settings</div>
+          <div class="n-row" style="border:0;align-items:center"><span>Language</span><span class="n-lang" id="lang"><span class="on">English</span><span>Bahasa Indonesia</span></span></div>
+          <div class="n-row"><span>Sync</span><span>Last synced 09:40 ✓</span></div>
+          <div class="n-row"><span>Battery saver for GPS</span><span>On</span></div>
+        </div>
+        <div style="height:14px"></div>
+      </div>
+      <nav class="n-tab"><div data-go2="today"><span class="i">☀️</span>Today</div><div data-go2="sites"><span class="i">📍</span>Sites</div><div data-go2="tools"><span class="i">🧰</span>Tools</div><div class="on" data-go2="me"><span class="i">👤</span>Me</div></nav>
+    </section>
+
+    <div class="toast" id="toast2"></div>
+  </div></div>
+
+  <div class="panel">
+    <div class="pc"><h3>Jump to screen</h3><div class="nav" id="nav2">
+      <button data-s="today" class="on">Today</button><button data-s="sites">Sites map</button><button data-s="site">Site page</button><button data-s="task">Task: CM fault</button><button data-s="pg">Task: PG backup</button><button data-s="leave">Leave site</button><button data-s="issue">Report issue</button><button data-s="tools">Tools</button><button data-s="me">Me</button>
+    </div></div>
+    <div class="pc">
+      <div class="legend"><span><i style="background:#7c5cff"></i>Inspired by another app</span><span><i style="background:#1f6fe5"></i>Design principle</span></div>
+      <div id="note2" class="hint">Hover over any part of the new design to see why it's there, what it replaces and the expected benefit.</div>
+    </div>
+    <div class="pc find">
+      <h3>Your idea: the site as the main object. Is it good?</h3>
+      <div class="verdict"><b>Yes, with one rule: site-first for the engineer, ticket-backed in the system.</b><br>Engineers travel to places, not to ticket numbers. Keep tickets/WOs underneath, because SLA, KPI, vendor payment and NOC reporting are all counted per ticket.</div>
+      <h4>Why it works</h4>
+      <ul>
+        <li><b>Matches how FMEs plan:</b> by location and drive time.</li>
+        <li><b>Bundles work:</b> one CM visit can also close the PM, battery claim and punch list at the same site, so fewer repeat trips.</li>
+        <li><b>One check-in per visit:</b> Depart, Arrive and Leave are recorded once, not per ticket.</li>
+        <li><b>Full context in one place:</b> alarms, assets, history, access and permit lead to better first-time fixes.</li>
+        <li><b>Mateline already has the data:</b> Site ID is on every form, and alarms, site list and permits already exist as tools.</li>
+      </ul>
+      <h4>Watch-outs</h4>
+      <ul>
+        <li><b>Priority must follow the most urgent task (SLA)</b>, not alphabetical or route order.</li>
+        <li><b>Work that isn't at one site</b> (fibre cut between sites, hub outage hitting end sites, office work, exams) needs an “Area / link” object or a “No site” list.</li>
+        <li><b>Several FMEs at one site:</b> assign per task and show who else is there.</li>
+        <li><b>Dispatchers, NOC and vendor billing</b> still need ticket views. Keep them.</li>
+        <li><b>Backend:</b> OWS eventually needs a “Visit” record. Start by grouping by Site ID in the app only.</li>
+      </ul>
+      <h4>How it fits together</h4>
+      <div class="model">
+        <div style="background:#e6efff;color:#1f5fd0">Site<small>assets · access · alarms · history</small></div><span class="ar">→</span>
+        <div style="background:#fff1dc;color:#9a5b00">Visit<small>depart · arrive · leave once (GPS)</small></div><span class="ar">→</span>
+        <div style="background:#e3f5ea;color:#0f6b40">Tasks<small>CM · PM · PG · claim · steps · photos</small></div><span class="ar">→</span>
+        <div style="background:#eef1f6;color:#374151">Ticket / WO<small>SLA · KPI · billing (unchanged in OWS)</small></div>
+      </div>
+      <h4>Roll-out in 3 steps</h4>
+      <ol>
+        <li><b>Group by site in the app:</b> site page built from existing data (alarms, history, permits). No backend change.</li>
+        <li><b>Add the Visit:</b> one depart/arrive/leave with geofence, plus a leave-site alarm check.</li>
+        <li><b>Add smart help:</b> nearby overdue work, AI job brief, certificate gate. Pilot in one cluster first.</li>
+      </ol>
+    </div>
+  </div>
+  </div>
+  </div><!-- /pane2 -->
+
+  <!-- ================================================================== -->
+  <!-- ======================= PANE 3: COMPARE ========================== -->
+  <!-- ================================================================== -->
+  <div class="pane" id="pane3">
+    <h1>Current vs proposed</h1>
+    <p class="sub">Left: the real screen (tab 1). Right: the site-first proposal (tab 2), shown live in its current demo state. Each row explains what changes, why, which app it's inspired by and what to measure.</p>
+    <div class="tblwrap"><table class="sumtable">
+      <tr><th>Area</th><th>Current Mateline X</th><th>Proposed</th><th>Inspired by</th></tr>
+      <tr><td>First screen</td><td class="bad">Network KPI dashboard (built for managers)</td><td class="good">“Today”: next site, why it's urgent, one button to depart</td><td class="srcc">Salesforce Pre-Work Brief; Maximo work list + map</td></tr>
+      <tr><td>Unit of work</td><td class="bad">Ticket / WO number, one at a time</td><td class="good">Site → visit → tasks (tickets kept in the backend)</td><td class="srcc">Sitetracker (telecom sites), Dynamics 365 functional locations, Fieldwire</td></tr>
+      <tr><td>Check-in</td><td class="bad">Download → Accept → Depart → Arrive per WO</td><td class="good">Auto-download; depart/arrive/leave once per site visit, with geofence</td><td class="srcc">Sitetracker geofencing; IFS / ServiceNow offline-first</td></tr>
+      <tr><td>Doing the job</td><td class="bad">Static SOP; separate checklist, JSA and EHS tools</td><td class="good">AI brief, safety gate, guided steps, photo checklist, voice notes</td><td class="srcc">Zinier, IFS guided workflows, ServiceNow Now Assist</td></tr>
+      <tr><td>Closing</td><td class="bad">Complete button per WO</td><td class="good">Leave-site check: live alarm clear, pending tasks, uploads, AI report</td><td class="srcc">Salesforce post-work summary + Mateline's own alarm data</td></tr>
+      <tr><td>Tools</td><td class="bad">28 + 13 icons, developer names, duplicates</td><td class="good">~22 tools grouped by job stage; manager tools by role</td><td class="srcc">Maximo, ServiceTitan</td></tr>
+      <tr><td>Safety &amp; certificates</td><td class="bad">EHS form, retype name, accordions without status</td><td class="good">Certificate wallet with expiry, auto check before work at height</td><td class="srcc">SafetyCulture Credentials</td></tr>
+      <tr><td>Look &amp; language</td><td class="bad">6 header styles, 2 fonts, English/Indonesian mixed</td><td class="good">One design system, one language setting, outdoor contrast</td><td class="srcc">—</td></tr>
+      <tr><td>Taps to start the most urgent job</td><td class="bad">≈6: Home → Tools → wfmtask → WO → Download/Accept → Depart <i>(estimate)</i></td><td class="good">1: “Navigate &amp; depart”</td><td class="srcc">Measure in the pilot</td></tr>
+    </table></div>
+    <div class="kpis">
+      <div><b>Visits per closed task</b>Should fall as work is bundled per site</div>
+      <div><b>Repeat visits within 7 days</b>Leave-site alarm check should cut these</div>
+      <div><b>First-time fix rate</b>Brief + parts check + history</div>
+      <div><b>Assignment → depart time</b>One-tap start from “Today”</div>
+      <div><b>Admin minutes per visit</b>Prefill, voice, photo checklist</div>
+      <div><b>PM compliance</b>“Nearby overdue” suggestions</div>
+    </div>
+    <div id="cmpList"></div>
+  </div><!-- /pane3 -->
+
 </div>
 
 <script>
@@ -810,7 +1288,7 @@ phone.addEventListener('mouseleave',()=>{if(hl){hl.classList.remove('hl');hl=nul
 /* navigation */
 const sbar=document.getElementById('sbar');
 function go(id){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id==='s-'+id));
+  document.querySelectorAll('#phone .screen').forEach(s=>s.classList.toggle('active',s.id==='s-'+id));
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));
   const s=document.getElementById('s-'+id);sbar.className='sbar'+(s.dataset.bar==='light'?' light':'');
   closeDD();closePicker();
@@ -881,6 +1359,288 @@ document.getElementById('tOff').onchange=e=>{document.body.classList.toggle('off
 /* PG backup */
 (function(){const d=new Date(),z=n=>String(n).padStart(2,'0');document.getElementById('pgT').textContent=`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`})();
 document.getElementById('pgBtn').onclick=()=>toast('Next screen after START was not in screenshots');
+
+/* ================= TABS ================= */
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
+  if(b.dataset.p==='pane3')buildCompare();
+  history.replaceState(null,'','#'+b.dataset.p);window.scrollTo(0,0);
+});
+
+/* ================= TAB 2: PROPOSED ================= */
+const N2={
+sync:["prin","Offline-first","Jobs download automatically when assigned and at clock-in. The status is always visible, with a counter of updates waiting to sync.","Manual “Download” step; “No data” with no explanation.","Engineers trust the app at no-signal sites. No forgotten downloads."],
+next:["insp:Salesforce Pre-Work Brief · Maximo work list","Next site, with the reason","Home shows the single most urgent site: why it's urgent (site down, SLA), the tasks waiting there, and one button that starts navigation and records Depart.","Network KPI dashboard (Live network status, RNA, availability).","No thinking needed to start the day. ≈6 taps become 1."],
+sitecard:["insp:Sitetracker · Dynamics 365 functional locations","Route = list of sites","One row per site, with its tasks bundled. Order follows the most urgent task (SLA), then drive time.","A ticket list where every WO is a separate item (CM / PM / PLM / NRO).","Plan by place. Fewer repeat visits to the same site."],
+nearby:["insp:Route optimisation in Salesforce / Dynamics scheduling","Nearby overdue work","Suggests overdue PM or punch-list items close to today's route, with one tap to add.","Nothing comparable: PMs are scheduled one by one.","Higher PM compliance without extra trips."],
+quick:["prin","4 quick actions, not 41 icons","Only the actions engineers use daily, prefilled with the current site.","Quick Entry with manager tools (Outage, RNA, FME Management).","Faster access, less searching."],
+tabbar2:["prin","4 clear tabs","Today, Sites, Tools, Me. Tasks live inside sites, so the engineer's work is never more than 1 tap away.","2 tabs (Home, Tools), with tasks hidden as “wfmtask”.","Findability. Shorter training for new or vendor FMEs."],
+sitefilter:["prin","Site filters","My route, Nearby, Down now, My cluster.","Separate Site List, Site Down and Outage Statistics tools.","One place to find any site."],
+sitesmap:["insp:IBM Maximo Mobile (list ↔ map) · ArcGIS Field Maps","Map of today's route","Numbered pins in visit order, plus a dashed pin for the suggested nearby site.","Route planning with “No tasks planned today”.","See the day at a glance."],
+status:["prin","Live site status","Site status from NMS at the top of the site page: what's down and since when.","Alarms in a separate tool, with empty site fields.","Context before you even open a task."],
+visit:["insp:Sitetracker (geofenced site visits)","The visit: unit of travel","Depart, Arrive and Leave are recorded once per site. Arrival is suggested automatically when GPS is within 100 m.","Depart and Arrive repeated for every WO.","4 tasks = 1 check-in, not 4. More accurate on-site time."],
+visitbtn:["prin","One main button that changes with the visit","Navigate & depart → I've arrived → Leave site. The engineer always knows the next step.","Step buttons per WO, which reviews say get stuck.","Fewer errors and less confusion."],
+seg:["insp:ServiceTitan equipment history · Maximo assets","Tasks · Alarms · Assets · History","Everything about the site in one place.","Separate tools: alarm, Site List, FME Database, BCG, history.","Better first-time fix. Less switching between tools."],
+taskcard:["prin","Ticket number becomes a reference","Each task shows what to do and its SLA. The ticket number is small (still searchable and copyable) for NOC conversations.","The WO number as the headline (e.g. PM-20260901-00013651_…).","Easier to read and scan."],
+access:["prin","Access & safety before arrival","Key holder (one tap to call), hours, permit status (from Request Site Permit), hazards.","Asking the dispatcher by chat; permit in another plugin.","No waiting at a locked gate."],
+alarms2:["prin","Alarms linked to tasks","Relative time (“54 min ago”), standard severity colours, and each alarm points to the task that fixes it.","Alarm cards with empty BTS/site fields, dates in the year 2163, Cleared alarms in the Active tab.","Engineers trust and understand alarm data."],
+assets:["insp:ServiceMax / Maximo asset-centric service","Equipment at the site","Health per asset (e.g. battery SOH 68%) with the open claim linked.","Lithium Battery Claim as a separate list by WO ID.","Claims start from the asset, with fewer typing errors."],
+history2:["insp:Dynamics 365 asset service history","History with repeat-fault flag","Past visits, plus an automatic warning when the same fault repeats.","Not visible to the engineer on site.","Fix the root cause, not just the symptom."],
+brief:["insp:Salesforce Pre-Work Brief · Dynamics Copilot recap","AI job brief","Likely cause, past fixes and parts to bring. Can be played as audio while driving. Builds on Mateline's existing “AI Detection”.","An “AI Detection” filter with no explanation.","Arrive prepared, with the right part."],
+sla2:["prin","SLA always visible","Countdown and deadline in a fixed bar.","SLA only in notifications.","Clear urgency."],
+safety:["insp:SafetyCulture Credentials","Safety gate inside the task","Certificate validity is checked automatically. The JSA is part of the task, not a separate tool.","Separate JSA Ticket, EHS and JSA My To Do tools.","Safety becomes part of the flow and is easier to audit."],
+steps:["insp:Zinier adaptive forms · IFS guided workflows","Guided steps by fault type","Steps change with the fault or asset type, with a live check for “cells back on air”.","Static SOP plus three different checklist plugins.","Consistent quality and faster training."],
+photos:["insp:ServiceTitan / Zinier photo capture","Photo checklist","Named photo slots, auto-tagged with site, GPS and time. Required slots are marked.","Generic upload; past bugs with lost photos.","Complete evidence on the first try."],
+voice:["insp:ServiceNow Now Assist · Salesforce Post-Work Summary","Voice notes + AI draft","Speak in English or Bahasa Indonesia, and the app drafts the closure note.","Free-text typing on site.","Less typing with gloves or in sun."],
+complete:["prin","Complete shows what's missing","The button counts the remaining required items and only unlocks on site (GPS).","A Complete button with no guidance.","Fewer rejected closures."],
+pgwhy:["prin","PG backup is a task at the site","Created from the mains-power alarm and linked to its ticket automatically. Shows battery time left.","PG Backup form with an empty required Task ID.","No more hunting for IDs."],
+pgscan:["insp:Maximo barcode scan","Scan the genset","Scanning fills the genset ID and size.","Optional typed “PG ID”.","Accurate genset and fuel tracking."],
+pgphoto:["prin","Photo + automatic hour meter","One photo is the evidence, and the hour meter is read from it.","No evidence captured.","Fewer disputes on backup hours."],
+pgtimer:["prin","Running timer + smart stop","Timer visible on the task. The app alerts when the power alarm clears.","START with no follow-up seen.","Accurate backup duration and less fuel waste."],
+leavetasks:["prin","Decide on unfinished tasks","Each open task is either left running (PG) or moved to the next visit, with a reason.","Nothing: open WOs stay silent.","No forgotten work."],
+alarmcheck:["prin","Live alarm check before leaving","Shows whether the site's alarms really cleared, using data Mateline already has.","The engineer leaves without checking.","Fewer repeat visits."],
+uploads:["prin","Upload status","Shows what has uploaded and what will sync later.","Unclear whether photos arrived.","Trust and fewer re-sends."],
+aisum:["insp:Salesforce Post-Work Summary","AI visit report","Drafted from task steps, photos and alarms. Sent to NOC on confirm.","Manual reporting.","Saves admin minutes per visit."],
+prefill:["prin","Prefill everything known","Site and reporter are filled automatically and collapsed.","Long Informasi Site / Informasi FME blocks.","A shorter form."],
+cats:["prin","Grouped categories","Chips grouped by Security, Power, Radio and Other, with icons.","A flat radio list with only a Clear button.","Faster and more accurate."],
+title2:["prin","Automatic title","The title is built from category and site. Status is one tap.","Free-text “Judul”.","Consistent tickets for TLP."],
+search2:["prin","Search with synonyms","“battery” finds Battery claim and assets.","Search exists, but names are cryptic (BCG).","Find tools without knowing internal names."],
+tools2:["prin","Grouped by job stage","Before you go · On site · Escalate · Me. Plain names, one icon style, no duplicates.","28 tools + 13 FSO items, developer names, grey icons.","Learnable in minutes."],
+rolegrp:["prin","Role-based tools","Manager tools appear only for supervisors.","Everyone sees Outage, RNA and FME Management.","A cleaner app for engineers."],
+certs:["insp:SafetyCulture Credentials","Certificate wallet","Each certificate shows its status and expiry, with renewal and photo upload. Tasks needing work at height check it automatically.","EHS accordions without status; name retyped.","No expired certificates on site, and audit-ready."],
+ehs2:["prin","Sign once per year","EHS commitment signed once per period, with a summary first.","A long letter on a form with no back button.","Respects the engineer's time."],
+lang:["prin","One language setting","The whole app follows English or Bahasa Indonesia.","English core with Indonesian plugins.","Consistent and inclusive."]
+};
+const phone2=document.getElementById('phone2'),note2=document.getElementById('note2');let hl2=null;
+phone2.addEventListener('mouseover',e=>{
+  const el=e.target.closest('[data-m]');if(!el||el===hl2)return;
+  if(hl2)hl2.classList.remove('hl');el.classList.add('hl');hl2=el;
+  const n=N2[el.dataset.m];if(!n)return;
+  const ins=n[0].startsWith('insp');const tag=ins?'Inspired by: '+n[0].slice(5):'Design principle';
+  note2.className='';
+  note2.innerHTML=`<span class="tag2" style="background:${ins?'#7c5cff':'#1f6fe5'}">${tag}</span><div class="nt">${n[1]}</div><div class="nb">${n[2]}</div><div class="nr"><b>Replaces</b>${n[3]}</div><div class="nben"><b>Benefit</b>${n[4]}</div>`;
+});
+phone2.addEventListener('mouseleave',()=>{if(hl2){hl2.classList.remove('hl');hl2=null}});
+
+let tt2;function toast2(m){const t=document.getElementById('toast2');t.textContent=m;t.classList.add('show');clearTimeout(tt2);tt2=setTimeout(()=>t.classList.remove('show'),1800)}
+const now2=()=>new Date().toTimeString().slice(0,5);
+const off2=()=>document.body.classList.contains('off2');
+
+const TK=[
+ {id:'cm',cls:'crit',chip:'<span class="nc crit">CM · P1</span>',title:'4G cell down · LINK_DOWN',meta:'SLA 35 min left · work at height',ref:'Ticket CM-2612-0001',go:'task'},
+ {id:'pg',cls:'warn',chip:'<span class="nc warn">PG backup</span>',title:'Run genset until mains returns',meta:'Mains lost 08:47 · battery ≈2 h left',ref:'Ticket PGB-2612-0510',go:'pg'},
+ {id:'pm',cls:'blue',chip:'<span class="nc blue">PM</span>',title:'Quarterly preventive maintenance',meta:'Due in 5 days · do it now, save a visit',ref:'Ticket PM-2612-0042',go:null},
+ {id:'bc',cls:'',chip:'<span class="nc">Battery claim</span>',title:'Lithium SOH below 70%: photo + serial',meta:'Claim waiting for evidence',ref:'Claim BCG-2612-0687',go:null}
+];
+let S;
+function resetS(){S={visit:'planned',dep:null,arr:null,left:null,tasks:{cm:'todo',pg:'todo',pm:'todo',bc:'todo'},queue:0,pgScan:false,pgPhoto:false,pgStart:null,near:false,issue:null};
+  document.querySelectorAll('#n-task [data-req]').forEach(e=>e.classList.remove('on'));
+  const sb=document.getElementById('pgScan');sb.classList.remove('on');sb.textContent='▦ Scan genset QR';
+  const ph=document.getElementById('pgPh');ph.classList.remove('on');ph.innerHTML='<span class="ico">📷</span>Genset running + hour meter';
+  document.getElementById('pgOcr').textContent='Hour meter is read from the photo automatically.';
+  document.getElementById('pgTimer').classList.remove('on');
+  document.querySelectorAll('#n-issue .chipset span').forEach(x=>x.classList.remove('on'));
+  const it=document.getElementById('issTitle');it.textContent='Choose a category above';it.style.color='#8a93a6';
+}
+function bump(){if(off2())S.queue++;}
+const doneCount=()=>Object.values(S.tasks).filter(v=>v==='done').length;
+const statTxt=v=>v==='done'?['✓ Done','ok']:v==='running'?['⏱ Running','run']:v==='doing'?['In progress','']:['To do',''];
+
+function siteRows(){
+  const a=S.visit==='done';
+  return `<div class="n-site" data-go2="site"><div class="n-num ${a?'done':'crit'}">${a?'✓':'1'}</div><div class="n-si"><b>JKT-0388 · Margonda Hub</b><small>${a?`Visited · ${doneCount()}/4 tasks done`:'4 tasks · CM P1, PG backup, PM, battery claim'}</small></div><div class="n-ss ${a?'ok':'crit'}">${a?'Done':S.visit==='onsite'?'On site':'SLA 35m'}</div></div>
+  <div class="n-site" data-toast2="Demo: only site 1 is fully clickable"><div class="n-num warn">2</div><div class="n-si"><b>JKT-0412 · Beji</b><small>1 task · battery replacement, window 13:00–17:00</small></div><div class="n-ss">13:00</div></div>
+  ${S.near?`<div class="n-site" data-toast2="Added from nearby suggestion"><div class="n-num">+</div><div class="n-si"><b>JKT-0301 · Kukusan</b><small>1 task · PM 3 days overdue · 1.2 km from site 1</small></div><div class="n-ss">after 1</div></div>`:''}
+  <div class="n-site" data-toast2="Demo: only site 1 is fully clickable"><div class="n-num">3</div><div class="n-si"><b>JKT-0290 · Cimanggis</b><small>2 tasks · PM due today, punch list</small></div><div class="n-ss">today</div></div>`;
+}
+function renderToday(){
+  const h=document.getElementById('hero');
+  if(S.visit==='done'){
+    h.className='n-next done';
+    h.innerHTML=`<div class="n-lab" style="color:#9a5b00">NEXT SITE</div><div class="n-st">JKT-0412 · Beji</div><div class="n-sub">Small cell · 6.1 km · ~18 min</div><div class="n-chips"><span class="nc blue">PLM · battery replacement</span><span class="nc">Window 13:00–17:00</span></div><div class="n-why" style="background:#fff8ec;color:#7a4a00">✓ Margonda visit closed at ${S.left}. Next job starts at 13:00, so there's time for the nearby PM.</div><div class="n-btns"><button class="n-b pri" data-toast2="Demo ends here: reset to try again">Navigate &amp; depart</button></div>`;
+  }else{
+    h.className='n-next';
+    const lab=S.visit==='planned'?'NEXT SITE · MOST URGENT':S.visit==='enroute'?'ON THE WAY':'ON SITE NOW';
+    const btn=S.visit==='planned'?`<button class="n-b pri" data-act="navigate">Navigate &amp; depart</button><button class="n-b sec" data-go2="site">Open site</button>`:`<button class="n-b pri" data-go2="site">${S.visit==='enroute'?'Open site':'Continue at site'}</button>`;
+    h.innerHTML=`<div class="n-lab">${lab}</div><div class="n-st">JKT-0388 · Margonda Hub</div><div class="n-sub">Small hub · 4.2 km · ~14 min</div><div class="n-chips"><span class="nc crit">CM P1 · SLA 35 min</span><span class="nc warn">PG backup</span><span class="nc">+2 more</span></div><div class="n-why" data-m="next">⚠ Site down since 08:47 and mains power lost. Leave by 09:50 to meet the SLA.</div><div class="n-btns">${btn}</div>`;
+  }
+  document.getElementById('routeList').innerHTML=siteRows();
+  document.getElementById('routeList2').innerHTML=siteRows();
+  document.getElementById('near').style.display=S.near?'none':'';
+  const q=document.getElementById('q2');q.textContent=`⏳ ${S.queue} to sync`;q.classList.toggle('has',S.queue>0);
+}
+function renderSite(){
+  const v=document.getElementById('visit'),f=document.getElementById('siteFoot'),d=doneCount();
+  if(S.visit==='planned'){v.innerHTML=`<div class="vt">VISIT · PLANNED</div><div class="vs">4.2 km · ~14 min drive</div><div class="vm">Leave by 09:50 to meet the CM SLA · 4 tasks at this site</div>`;
+    f.innerHTML=`<button class="n-b pri" data-act="navigate">Navigate &amp; depart</button><small>Opens Maps and records Depart for all 4 tasks</small>`;}
+  else if(S.visit==='enroute'){v.innerHTML=`<div class="vt">VISIT · ON THE WAY</div><div class="vs">ETA 09:55</div><div class="vm">Departed ${S.dep} · arrival is detected automatically within 100 m</div>`;
+    f.innerHTML=`<button class="n-b pri" data-act="arrive">I've arrived</button><small>Demo: tap to simulate the GPS geofence</small>`;}
+  else if(S.visit==='onsite'){v.innerHTML=`<div class="vt">VISIT · ON SITE</div><div class="vs">On site since ${S.arr}</div><div class="vm">${d} of 4 tasks done</div><div class="n-prog"><i style="width:${d*25}%"></i></div>`;
+    f.innerHTML=`<button class="n-b ok" data-go2="leave">Leave site</button><small>Checks alarms and open tasks before you go</small>`;}
+  else {v.innerHTML=`<div class="vt">VISIT · COMPLETED</div><div class="vs">Left site at ${S.left}</div><div class="vm">${d} of 4 tasks done · report sent to NOC</div><div class="n-prog"><i style="width:${d*25}%"></i></div>`;
+    f.innerHTML=`<button class="n-b sec" data-go2="today">Back to Today</button>`;}
+  document.getElementById('taskpane').innerHTML=TK.map(t=>{const st=statTxt(S.tasks[t.id]);
+    return `<div class="n-task ${S.tasks[t.id]==='done'?'isdone':t.cls}" data-task="${t.id}" data-m="taskcard"><div class="n-tm">${t.chip}<div class="tt">${t.title}</div><div class="tm">${t.meta}</div><div class="n-ref">${t.ref}</div></div><div class="n-stat ${st[1]}">${st[0]} ›</div></div>`}).join('')+
+    `<div class="n-near" style="margin-top:10px;background:#fff;border-style:solid;border-color:#e3e7ef"><span>➕</span><div>Found something else? <b>Add a task</b> or <b>report an issue</b> for this site.</div><button data-go2="issue">Report</button></div>`;
+}
+function renderCM(){
+  const left=[...document.querySelectorAll('#n-task [data-req]')].filter(e=>!e.classList.contains('on')).length;
+  const b=document.getElementById('cmDone'),h=document.getElementById('cmHint');
+  if(S.tasks.cm==='done'){b.disabled=true;b.textContent='✓ Task completed';h.textContent='Closed on the ticket automatically';}
+  else if(S.visit!=='onsite'){b.disabled=true;b.textContent='Arrive at site to complete';h.textContent='Uses GPS to confirm you are on site';}
+  else if(left){b.disabled=true;b.textContent=`Complete task · ${left} item${left>1?'s':''} left`;h.textContent='Required: JSA, 3 steps, After + Serial photos';}
+  else{b.disabled=false;b.textContent='Complete task';h.textContent='Closes ticket CM-2612-0001';}
+}
+function renderPG(){
+  const b=document.getElementById('pgGo'),h=document.getElementById('pgHint');
+  if(S.tasks.pg==='done'){b.disabled=true;b.textContent='✓ Backup stopped';h.textContent=`Ran ${S.pgDur}`;}
+  else if(S.tasks.pg==='running'){b.disabled=false;b.textContent='Stop backup';b.className='n-b ok';h.textContent='Stop when mains power is back';}
+  else if(S.visit!=='onsite'){b.disabled=true;b.className='n-b pri';b.textContent='Arrive at site to start';h.textContent='Uses GPS to confirm you are on site';}
+  else{b.className='n-b pri';b.disabled=!(S.pgScan&&S.pgPhoto);b.textContent='Start backup';h.textContent=b.disabled?'Scan the genset and take the photo first':'Records start time, GPS and hour meter';}
+}
+function renderLeave(){
+  const rows=TK.map(t=>{const v=S.tasks[t.id];
+    if(v==='done')return `<div class="n-row"><span>${t.title}</span><span style="color:#12965a">✓ Done</span></div>`;
+    if(v==='running')return `<div class="n-row"><span>${t.title}</span><span style="color:#b06a00">⏱ Keeps running<br><small style="font-weight:500">alert when mains returns</small></span></div>`;
+    return `<div class="n-row"><span>${t.title}</span><span><select style="font:inherit;font-size:12px;padding:4px;border-radius:8px;border:1px solid #d3d9e5"><option>Next visit · no time</option><option>Next visit · missing part</option><option>Hand over to another FME</option></select></span></div>`;}).join('');
+  document.getElementById('leaveTasks').innerHTML=rows;
+  const cm=S.tasks.cm==='done',pg=S.tasks.pg;
+  document.getElementById('leaveAlarms').innerHTML=
+   `<div class="n-row"><span>LINK_DOWN (4G)</span><span style="color:${cm?'#12965a':'#b42318'}">${cm?'✓ Cleared '+(S.cmAt||''):'⚠ Still active'}</span></div>`+
+   `<div class="n-row"><span>Mains power failure</span><span style="color:${pg==='done'?'#12965a':'#b06a00'}">${pg==='done'?'✓ Cleared':pg==='running'?'Active · genset running':'⚠ Active · no backup'}</span></div>`+
+   (cm?'':`<p style="font-size:12.5px;color:#b42318;margin-top:8px">The site is still down. Are you sure you want to leave?</p>`);
+  const photos=document.querySelectorAll('#n-task .n-ph div.on').length+(S.pgPhoto?1:0);
+  document.getElementById('leaveUp').innerHTML=`${photos} photos · ${S.queue?`<b style="color:#7a4a00">${S.queue} updates waiting for signal</b> (upload automatically)`:'<b style="color:#12965a">all uploaded ✓</b>'}`;
+  const parts=[];if(cm)parts.push('replaced faulty rectifier module, 4G back on air');if(pg==='running')parts.push('genset PG-0172 running since '+S.pgAt);if(pg==='done')parts.push('PG backup completed ('+S.pgDur+')');
+  if(S.tasks.pm==='done')parts.push('quarterly PM done');if(S.tasks.bc==='done')parts.push('battery claim evidence submitted');
+  document.getElementById('leaveSum').textContent=`Visit JKT-0388, ${S.arr||'--:--'}–${now2()}: `+(parts.length?parts.join('; ')+'.':'no tasks completed yet.');
+}
+function renderAll(){renderToday();renderSite();renderCM();renderPG();}
+
+function go2(id){
+  document.querySelectorAll('#phone2 .screen').forEach(s=>s.classList.toggle('active',s.id==='n-'+id));
+  document.querySelectorAll('#nav2 button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));
+  const sc=document.querySelector('#n-'+id+' .scroll');if(sc)sc.scrollTop=0;
+  if(id==='leave')renderLeave();
+  renderAll();
+}
+document.querySelectorAll('#nav2 button').forEach(b=>b.onclick=()=>go2(b.dataset.s));
+
+phone2.addEventListener('click',e=>{
+  const seg=e.target.closest('[data-seg]');
+  if(seg){const box=seg.closest('section');box.querySelectorAll('[data-seg]').forEach(x=>x.classList.toggle('on',x===seg));box.querySelectorAll('[data-pane]').forEach(p=>p.classList.toggle('on',p.dataset.pane===seg.dataset.seg));return}
+  const act=e.target.closest('[data-act]');
+  if(act){const a=act.dataset.act;
+    if(a==='navigate'){S.visit='enroute';S.dep=now2();bump();toast2('🧭 Opening Maps · Depart recorded once for 4 tasks');go2('site');}
+    if(a==='arrive'){S.visit='onsite';S.arr=now2();bump();toast2('📍 Arrived (geofence) · recorded once for all tasks');renderAll();}
+    return}
+  const tk=e.target.closest('[data-task]');
+  if(tk){const t=TK.find(x=>x.id===tk.dataset.task);
+    if(t.go){go2(t.go);return}
+    if(S.visit!=='onsite'){toast2('Arrive at the site to start this task');return}
+    if(S.tasks[t.id]!=='done'){S.tasks[t.id]='done';bump();toast2('Demo: '+t.title.split(':')[0]+' marked done');renderAll();}
+    return}
+  const g=e.target.closest('[data-go2]');if(g){go2(g.dataset.go2);return}
+  const t=e.target.closest('[data-toast2]');if(t)toast2(t.dataset.toast2);
+});
+document.getElementById('addNear').onclick=e=>{e.stopPropagation();S.near=true;toast2('Added JKT-0301 after site 1 (+6 min drive)');renderAll();};
+
+/* CM task interactions */
+document.querySelectorAll('#n-task [data-req]').forEach(el=>el.addEventListener('click',()=>{
+  if(S.tasks.cm==='done')return;
+  el.classList.toggle('on');
+  if(el.closest('.n-ph')){if(el.classList.contains('on'))el.dataset.orig=el.innerHTML,el.innerHTML='<span class="ico">✓</span>'+el.textContent.replace(/^[^A-Za-z]+/,'')+'<br><small style="font-weight:500">site · GPS · '+now2()+'</small>';else if(el.dataset.orig)el.innerHTML=el.dataset.orig;}
+  if(S.tasks.cm==='todo')S.tasks.cm='doing';
+  renderAll();
+}));
+document.getElementById('cmDone').onclick=()=>{S.tasks.cm='done';S.cmAt=now2();bump();toast2('✓ Task done · LINK_DOWN cleared (live check) · ticket closed');go2('site');};
+
+/* PG task interactions */
+document.getElementById('pgScan').onclick=function(){if(S.pgScan)return;S.pgScan=true;this.classList.add('on');this.textContent='✓ PG-0172 · 10 kVA · from your van';renderPG();};
+document.getElementById('pgPh').onclick=function(){if(S.pgPhoto)return;S.pgPhoto=true;this.classList.add('on');this.innerHTML='<span class="ico">✓</span>Photo taken · '+now2();document.getElementById('pgOcr').innerHTML='Hour meter read from photo: <b>1,284.6 h</b> ✓';renderPG();};
+let pgInt;
+document.getElementById('pgGo').onclick=()=>{
+  if(S.tasks.pg==='running'){clearInterval(pgInt);const s=Math.round((Date.now()-S.pgStart)/1000);S.pgDur=`${Math.floor(s/60)} min ${s%60} s (demo)`;S.tasks.pg='done';bump();document.getElementById('pgTimer').classList.remove('on');toast2('Backup stopped · duration and hour meter saved');renderAll();return}
+  S.tasks.pg='running';S.pgStart=Date.now();S.pgAt=now2();bump();document.getElementById('pgTimer').classList.add('on');
+  const c=document.getElementById('pgClock'),z=n=>String(n).padStart(2,'0');
+  clearInterval(pgInt);pgInt=setInterval(()=>{const s=Math.floor((Date.now()-S.pgStart)/1000);c.textContent=`${z(Math.floor(s/3600))}:${z(Math.floor(s/60)%60)}:${z(s%60)}`},1000);
+  toast2('⛽ Backup started · time, GPS and hour meter recorded');renderAll();
+};
+/* leave */
+document.getElementById('leaveGo').onclick=()=>{S.visit='done';S.left=now2();bump();toast2('✓ Visit closed · report sent to NOC');go2('today');};
+/* issue */
+document.querySelectorAll('#n-issue .chipset span').forEach(c=>c.onclick=()=>{
+  document.querySelectorAll('#n-issue .chipset span').forEach(x=>x.classList.toggle('on',x===c));
+  const it=document.getElementById('issTitle');it.textContent=c.textContent.replace(/^\S+\s/,'')+' · JKT-0388 Margonda Hub';it.style.color='#121826';});
+document.querySelectorAll('#issSeg span').forEach(c=>c.onclick=()=>document.querySelectorAll('#issSeg span').forEach(x=>x.classList.toggle('on',x===c)));
+document.getElementById('issGo').onclick=()=>{if(!document.querySelector('#n-issue .chipset span.on')){toast2('Choose what is wrong first');return}bump();toast2('Sent to TLP · TLP-2612-0091 linked to this site');go2('site');};
+/* language */
+document.querySelectorAll('#lang span').forEach(c=>c.onclick=()=>{document.querySelectorAll('#lang span').forEach(x=>x.classList.toggle('on',x===c));toast2(c.textContent==='English'?'Whole app in English':'Seluruh aplikasi dalam Bahasa Indonesia (demo)');});
+/* controls */
+document.getElementById('tHot2').onchange=e=>document.body.classList.toggle('hot2',e.target.checked);
+document.getElementById('tOff2').onchange=e=>{document.body.classList.toggle('off2',e.target.checked);if(!e.target.checked&&S.queue){toast2(`↑ Synced ${S.queue} updates`);S.queue=0;}renderAll();};
+document.getElementById('reset2').onclick=()=>{clearInterval(pgInt);resetS();go2('today');toast2('Demo reset');};
+resetS();renderAll();
+
+/* ================= TAB 3: COMPARE ================= */
+const CMP=[
+ {t:'1 · First screen: what the engineer sees on opening the app',b:'home',a:'today',
+  now:'Network KPIs (Live network status, site charts, availability) built for managers. Many “--%” and “NA” values. Tasks are not on Home.',
+  prop:'“Today”: the most urgent site, why it matters, the tasks waiting there and one button to navigate. Below it, the day\'s route and a nearby suggestion.',
+  insp:'Salesforce Pre-Work Brief; IBM Maximo work list and map',kpi:'Time from assignment to Depart'},
+ {t:'2 · Starting work: ticket list → site page',b:'tasks',a:'site',
+  now:'“My tasks” (Tools → wfmtask): CM/PM/PLM/NRO counts and a list of separate WOs. Shows “No data” when empty. Depart/Arrive repeat per WO.',
+  prop:'The site page: live status, one visit (depart/arrive/leave once), all tasks at the site with SLA, plus access and permit. The ticket number is a small reference.',
+  insp:'Sitetracker (geofenced site visits); Dynamics 365 functional locations; Fieldwire',kpi:'Visits per closed task; on-site time accuracy'},
+ {t:'3 · Doing the job',b:'detail',a:'task',binf:true,
+  now:'Work-order detail was not in your screenshots (left is my inferred version). Today SOP, checklists (3 plugins), JSA and EHS are separate tools.',
+  prop:'One task screen: AI brief (listen while driving), safety gate with automatic certificate check, guided steps, photo checklist, voice notes. Complete shows what\'s missing.',
+  insp:'Salesforce / Dynamics AI summaries; Zinier adaptive forms; IFS guided workflows; ServiceNow Now Assist voice',kpi:'First-time fix rate; admin minutes per task'},
+ {t:'4 · Alarms',b:'alarms',a:'site',aprep:c=>{c.querySelectorAll('[data-seg]').forEach(x=>x.classList.toggle('on',x.dataset.seg==='alarms'));c.querySelectorAll('[data-pane]').forEach(p=>p.classList.toggle('on',p.dataset.pane==='alarms'));const v=c.querySelector('.n-visit');if(v)v.style.display='none';},
+  now:'A separate “Query alarms” tool. BTS ID, site name and network type are empty; dates show 2163; Cleared alarms appear under Active.',
+  prop:'Alarms live inside the site, with relative time and standard colours, and each alarm links to the task that fixes it. Before leaving, a live check confirms it cleared.',
+  insp:'Standard NOC severity colours; Mateline\'s own NMS data, used in context',kpi:'Repeat visits within 7 days'},
+ {t:'5 · PG backup',b:'pgb',a:'pg',
+  now:'A form plugin: required Task ID is empty with no picker, title cut off, PG ID typed by hand, START with no evidence or GPS check.',
+  prop:'PG backup is a task created from the mains-power alarm. Scan the genset, one photo (hour meter read automatically), then a running timer, with an alert when mains returns.',
+  insp:'Maximo barcode scanning; ServiceTitan OCR',kpi:'Backup-hour disputes; fuel per backup hour'},
+ {t:'6 · Tools',b:'tools',a:'tools',
+  now:'28 tools plus 13 in FSO Tools. Developer names (c_checklist_custom, checklist_unrefactor_…), grey placeholder icons, duplicates.',
+  prop:'About 22 tools grouped by job stage (Before you go · On site · Escalate · Me), plain names, one icon style. Manager tools only for supervisors.',
+  insp:'IBM Maximo, ServiceTitan (role-based mobile menus)',kpi:'Time to find a tool (usability test)'},
+ {t:'7 · Safety: EHS and certificates',b:'ehs',a:'me',
+  now:'EHS Commitment form with no back button. Name, office and supervisor retyped. Certificates in accordions with no status. A long legal letter.',
+  prop:'A certificate wallet with status and expiry (renew, upload by photo), checked automatically before work at height. EHS signed once a year, summary first.',
+  insp:'SafetyCulture Credentials',kpi:'Expired certificates found on site (target 0)'},
+ {t:'8 · Escalating a site problem',b:'ticket',a:'issue',
+  now:'“Membuat Tiket”: long prefilled blocks, typed title, a flat list of 9 case types with only a Clear button, Indonesian in an English app.',
+  prop:'Report issue from the site: prefilled and collapsed, grouped categories with icons, automatic title, one-tap site status, photo or voice evidence.',
+  insp:'Zinier mobile forms; general mobile form best practice',kpi:'Time to raise a ticket; tickets returned for missing info'}
+];
+function makeMini(src,isNew,prep){
+  const box=document.createElement('div');box.className='mini-box';
+  const ph=document.createElement('div');ph.className='phone';
+  const w=document.createElement('div');w.className='wrap'+(isNew?' nwrap':'');
+  const sb=document.createElement('div');sb.className='sbar';sb.innerHTML='<span>09:41</span><span style="font-size:12px">▂▄▆ 5G 🔋</span>';
+  const c=src.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.classList.add('active');
+  if(prep)prep(c);
+  w.append(sb,c);ph.append(w);box.append(ph);return box;
+}
+function buildCompare(){
+  renderAll();
+  const L=document.getElementById('cmpList');L.innerHTML='';
+  CMP.forEach(x=>{
+    const sec=document.createElement('section');sec.className='cmp';
+    sec.innerHTML=`<h3>${x.t}</h3>`;
+    const b=document.createElement('div');b.innerHTML=`<div class="mini-l b">CURRENT${x.binf?' (INFERRED)':''}</div>`;b.append(makeMini(document.getElementById('s-'+x.b),false));
+    const a=document.createElement('div');a.innerHTML='<div class="mini-l a">PROPOSED</div>';a.append(makeMini(document.getElementById('n-'+x.a),true,x.aprep));
+    const t=document.createElement('div');t.className='cmp-txt';
+    t.innerHTML=`<div class="row2"><span class="k">Today</span><span>${x.now}</span></div><div class="row2"><span class="k">Proposed</span><span>${x.prop}</span></div><div class="row2"><span class="k">Inspired by</span><span>${x.insp}</span></div><div class="row2"><span class="k">Measure</span><span>${x.kpi}</span></div>`;
+    sec.append(b,a,t);L.append(sec);
+  });
+}
+if(location.hash){const b=document.querySelector(`#tabs button[data-p="${location.hash.slice(1)}"]`);if(b)b.click();}
 </script>
 </body>
 </html>
