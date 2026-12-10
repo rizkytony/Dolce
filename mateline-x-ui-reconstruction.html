@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mateline X — Inferred UI Reconstruction (sample)</title>
+<style>
+  :root{
+    --blue:#0a59f7; --blue-d:#0041c2; --blue-l:#e8f0ff;
+    --ink:#1a1d24; --ink2:#5b6270; --ink3:#9aa1ad; --line:#e6e8ec;
+    --bg:#f2f3f5; --card:#fff;
+    --red:#e5484d; --red-l:#fdecec; --amber:#d9822b; --amber-l:#fdf3e6; --green:#1f9d57; --green-l:#e6f6ec;
+    --c-listed:#1f9d57; --c-inferred:#6b7280; --c-review:#e5484d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#dfe3ea;color:var(--ink);min-height:100vh}
+  .page{max-width:1180px;margin:0 auto;padding:28px 20px 40px}
+  .disclaimer{background:#fff8e6;border:1px solid #f3d48a;color:#6b4e00;border-radius:10px;padding:12px 16px;font-size:13px;line-height:1.5;margin-bottom:20px}
+  .disclaimer b{color:#4a3500}
+  h1{font-size:22px;margin-bottom:4px}
+  .sub{color:var(--ink2);font-size:14px;margin-bottom:18px}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+  .toggle{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;user-select:none}
+  .toggle input{accent-color:var(--blue)}
+  .layout{display:grid;grid-template-columns:400px 1fr;gap:32px;align-items:start}
+  @media (max-width:900px){.layout{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+  /* ---------- Phone ---------- */
+  .phone{width:390px;height:820px;background:#111;border-radius:46px;padding:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);position:relative}
+  .screen-wrap{width:100%;height:100%;background:var(--bg);border-radius:36px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+  .statusbar{height:40px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:13px;font-weight:600;background:#fff;flex-shrink:0}
+  .statusbar .sig{display:flex;gap:6px;align-items:center;font-size:12px}
+  .net-off{color:var(--red)}
+  .screen{display:none;flex:1;flex-direction:column;overflow:hidden}
+  .screen.active{display:flex}
+  .scroll{flex:1;overflow-y:auto;padding-bottom:12px}
+  .scroll::-webkit-scrollbar{width:0}
+  .appbar{height:52px;background:#fff;display:flex;align-items:center;padding:0 16px;gap:12px;border-bottom:1px solid var(--line);flex-shrink:0}
+  .appbar h2{font-size:17px;font-weight:600;flex:1}
+  .appbar .back{font-size:22px;color:var(--ink);cursor:pointer;width:24px}
+  .appbar .ic{font-size:18px;color:var(--ink2)}
+  .tabbar{height:64px;background:#fff;border-top:1px solid var(--line);display:flex;flex-shrink:0}
+  .tabbar .t{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:var(--ink3);cursor:pointer}
+  .tabbar .t .i{font-size:20px;line-height:1}
+  .tabbar .t.on{color:var(--blue)}
+  .badge-dot{position:relative}
+  .badge-dot::after{content:"3";position:absolute;top:-4px;right:-10px;background:var(--red);color:#fff;font-size:9px;border-radius:8px;padding:1px 4px;font-weight:700}
+
+  .offline-bar{display:none;background:var(--amber-l);color:#8a4b00;font-size:12px;padding:8px 16px;border-bottom:1px solid #f3d6b0;flex-shrink:0}
+  body.offline .offline-bar{display:block}
+
+  /* cards */
+  .sec{margin:12px 12px 0;background:var(--card);border-radius:14px;padding:14px}
+  .sec-title{font-size:13px;color:var(--ink2);font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between}
+  .sec-title a{color:var(--blue);font-weight:500;cursor:pointer}
+
+  .hero{margin:12px;border-radius:16px;padding:16px;background:linear-gradient(135deg,#0a59f7,#3d7bff);color:#fff}
+  .hero .hi{font-size:13px;opacity:.85}
+  .hero .name{font-size:18px;font-weight:600;margin:2px 0 12px}
+  .clock{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.16);border-radius:12px;padding:10px 12px}
+  .clock .lbl{font-size:12px;opacity:.85}
+  .clock .time{font-size:20px;font-weight:700}
+  .clock button{background:#fff;color:var(--blue);border:0;border-radius:999px;padding:9px 16px;font-weight:700;font-size:13px;cursor:pointer}
+  .clock button.done{background:rgba(255,255,255,.3);color:#fff}
+
+  .counters{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .counter{text-align:center;padding:8px 0;border-radius:10px;background:var(--bg);cursor:pointer}
+  .counter .n{font-size:22px;font-weight:700}
+  .counter .l{font-size:11px;color:var(--ink2)}
+  .counter.red .n{color:var(--red)}
+
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 4px}
+  .gi{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--ink);cursor:pointer;text-align:center}
+  .gi .ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--blue-l)}
+
+  .notice{display:flex;gap:10px;align-items:flex-start;font-size:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .notice:last-child{border:0}
+  .notice .tag{font-size:10px;padding:2px 6px;border-radius:4px;font-weight:700;white-space:nowrap}
+
+  /* tasks */
+  .seg{display:flex;background:#fff;padding:0 8px;border-bottom:1px solid var(--line);flex-shrink:0}
+  .seg div{flex:1;text-align:center;padding:12px 0;font-size:14px;color:var(--ink2);cursor:pointer;border-bottom:2px solid transparent}
+  .seg div.on{color:var(--blue);border-color:var(--blue);font-weight:600}
+  .filters{display:flex;gap:8px;padding:10px 12px 0;overflow-x:auto}
+  .chip{font-size:12px;padding:5px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);white-space:nowrap;cursor:pointer}
+  .chip.on{background:var(--blue-l);border-color:var(--blue);color:var(--blue)}
+  .refresh{font-size:11px;color:var(--ink3);text-align:center;padding:8px 0 0}
+  .task{margin:10px 12px 0;background:#fff;border-radius:14px;padding:14px;cursor:pointer;border-left:4px solid var(--blue)}
+  .task.over{border-left-color:var(--red)}
+  .task.warn{border-left-color:var(--amber)}
+  .task .row1{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .task .wo{font-size:12px;color:var(--ink2);font-family:ui-monospace,Menlo,monospace}
+  .type{font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px}
+  .type.cm{background:var(--red-l);color:var(--red)}
+  .type.pm{background:var(--green-l);color:var(--green)}
+  .type.pl{background:var(--blue-l);color:var(--blue)}
+  .type.hs{background:#f1e8ff;color:#7a3ee0}
+  .task .title{font-size:15px;font-weight:600;margin-bottom:4px}
+  .task .site{font-size:12px;color:var(--ink2);margin-bottom:10px}
+  .task .row3{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+  .sla{font-weight:700;padding:3px 8px;border-radius:6px;font-size:11px}
+  .sla.r{background:var(--red-l);color:var(--red)}
+  .sla.a{background:var(--amber-l);color:var(--amber)}
+  .sla.g{background:var(--green-l);color:var(--green)}
+  .st{color:var(--ink2)}
+
+  /* detail */
+  .steps{display:flex;justify-content:space-between;position:relative;padding:4px 4px 0}
+  .steps::before{content:"";position:absolute;top:16px;left:24px;right:24px;height:2px;background:var(--line)}
+  .stp{display:flex;flex-direction:column;align-items:center;gap:6px;z-index:1;width:56px}
+  .stp .dot{width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--ink3)}
+  .stp .nm{font-size:11px;color:var(--ink3)}
+  .stp.done .dot{background:var(--blue);border-color:var(--blue);color:#fff}
+  .stp.done .nm{color:var(--ink)}
+  .stp.cur .dot{border-color:var(--blue);color:var(--blue)}
+  .stp.cur .nm{color:var(--blue);font-weight:600}
+  .stptime{font-size:11px;color:var(--ink3);text-align:center;margin-top:10px}
+
+  .kv{display:grid;grid-template-columns:96px 1fr;gap:8px 10px;font-size:13px}
+  .kv .k{color:var(--ink2)}
+  .alarm{background:var(--red-l);color:#a1262a;border-radius:8px;padding:8px 10px;font-size:12px;margin-top:10px}
+  .hist{font-size:12px;padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+  .hist:last-child{border:0}
+  .photos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .ph{aspect-ratio:1;border-radius:8px;background:linear-gradient(135deg,#c9d3e3,#a8b6cc);display:flex;align-items:flex-end;justify-content:flex-start;font-size:9px;color:#fff;padding:4px}
+  .ph.add{background:var(--bg);border:1.5px dashed var(--ink3);color:var(--ink3);font-size:24px;align-items:center;justify-content:center;cursor:pointer}
+  textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;font-family:inherit;font-size:13px;resize:none;height:64px;margin-top:10px}
+  .actions{display:flex;gap:10px;padding:10px 12px;background:#fff;border-top:1px solid var(--line);flex-shrink:0}
+  .btn{flex:1;height:44px;border-radius:999px;border:0;font-size:15px;font-weight:600;cursor:pointer}
+  .btn.pri{background:var(--blue);color:#fff}
+  .btn.pri:disabled{background:#b9c8e6;cursor:default}
+  .btn.sec{background:var(--blue-l);color:var(--blue);flex:0 0 96px}
+  .queue{display:none;font-size:11px;color:#8a4b00;text-align:center;padding:6px 0 0;background:#fff}
+  body.offline .queue.has{display:block}
+
+  /* map */
+  .map{flex:1;position:relative;background:#e9efe6;overflow:hidden}
+  .map svg{position:absolute;inset:0;width:100%;height:100%}
+  .pin{position:absolute;transform:translate(-50%,-100%);font-size:30px}
+  .me{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 6px rgba(10,89,247,.2)}
+  .gpsring{position:absolute;border-radius:50%;background:rgba(10,89,247,.08);border:1px dashed rgba(10,89,247,.4)}
+  .mapcard{position:absolute;left:12px;right:12px;bottom:12px;background:#fff;border-radius:16px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+  .mapcard .t{font-weight:600;font-size:15px}
+  .mapcard .s{font-size:12px;color:var(--ink2);margin:4px 0 12px}
+
+  /* chat */
+  .chat{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+  .msg{max-width:76%;padding:9px 12px;border-radius:14px;font-size:13px;line-height:1.4}
+  .msg.them{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}
+  .msg.me{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+  .msg .who{font-size:10px;color:var(--ink3);margin-bottom:2px}
+  .msg.me .who{color:#cfe0ff}
+  .composer{display:flex;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid var(--line);align-items:center;flex-shrink:0}
+  .composer input{flex:1;height:38px;border:1px solid var(--line);border-radius:999px;padding:0 14px;font-size:13px}
+  .composer .ic{font-size:20px;cursor:pointer}
+
+  /* me */
+  .prof{display:flex;align-items:center;gap:12px}
+  .avatar{width:52px;height:52px;border-radius:50%;background:var(--blue-l);display:flex;align-items:center;justify-content:center;font-size:22px}
+  .rank{display:flex;align-items:center;gap:10px;font-size:13px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .rank:last-child{border:0}
+  .rank .pos{width:22px;font-weight:700;color:var(--ink2)}
+  .rank.mine{color:var(--blue);font-weight:600}
+  .bar{height:6px;background:var(--bg);border-radius:4px;flex:1;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--blue)}
+  .att{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:11px}
+  .att div{padding:6px 0;border-radius:6px;background:var(--bg)}
+  .att .ok{background:var(--green-l);color:var(--green)}
+  .att .miss{background:var(--red-l);color:var(--red)}
+  .list-row{display:flex;justify-content:space-between;font-size:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .list-row:last-child{border:0}
+  .list-row span:last-child{color:var(--ink3)}
+
+  /* ---------- Hotspots ---------- */
+  body.hotspots .screen-wrap [data-note]{outline:1px dashed rgba(10,89,247,.35);outline-offset:2px;border-radius:6px}
+  .screen-wrap [data-note].hl{outline:2px solid var(--blue) !important;outline-offset:2px;background-clip:padding-box}
+  [data-pain]{position:relative}
+  body.pain [data-pain]::after{content:"!";position:absolute;top:-7px;right:-7px;width:18px;height:18px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;z-index:5;box-shadow:0 0 0 2px #fff}
+
+  /* ---------- Panel ---------- */
+  .panel{position:sticky;top:20px}
+  .card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 6px rgba(0,0,0,.05);margin-bottom:16px}
+  .card h3{font-size:15px;margin-bottom:10px}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--ink2)}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .sw{width:10px;height:10px;border-radius:3px;display:inline-block}
+  .note-src{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;margin-bottom:10px;color:#fff}
+  .note-title{font-size:18px;font-weight:700;margin-bottom:8px}
+  .note-body{font-size:14px;line-height:1.55;color:var(--ink);margin-bottom:12px}
+  .note-quote{font-size:13px;line-height:1.5;background:var(--red-l);color:#8b1d21;border-radius:8px;padding:10px 12px;margin-bottom:12px}
+  .note-gap{font-size:13px;line-height:1.55;background:var(--blue-l);color:#0b3a9e;border-radius:8px;padding:10px 12px}
+  .note-gap b,.note-quote b{display:block;margin-bottom:3px;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+  .empty{color:var(--ink3);font-size:14px;line-height:1.6}
+  .screens-nav{display:flex;flex-wrap:wrap;gap:8px}
+  .screens-nav button{font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  .screens-nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .foot{font-size:12px;color:var(--ink2);line-height:1.6}
+</style>
+</head>
+<body class="hotspots">
+<div class="page">
+
+  <div class="disclaimer">
+    <b>Inferred reconstruction, not the real app.</b> I had no access to actual Mateline X screenshots.
+    Features come from Huawei's public App Store / APK descriptions and user reviews. Layout, colours, icons and labels are
+    a best guess based on typical Huawei enterprise apps. No Huawei branding is used. For internal UX discussion only.
+  </div>
+
+  <h1>Mateline X: field engineer app (sample UI)</h1>
+  <p class="sub">Hover over any element on the phone to see where it comes from and which UX gaps it has. Click to move through the app.</p>
+
+  <div class="controls">
+    <label class="toggle"><input type="checkbox" id="tHot" checked> Show hotspots</label>
+    <label class="toggle"><input type="checkbox" id="tPain"> Show pain points from reviews</label>
+    <label class="toggle"><input type="checkbox" id="tOff"> Simulate no signal (offline)</label>
+  </div>
+
+  <div class="layout">
+    <!-- ================= PHONE ================= -->
+    <div class="phone">
+      <div class="screen-wrap" id="phone">
+        <div class="statusbar">
+          <span>09:41</span>
+          <span class="sig"><span id="netLbl">4G ▂▄▆</span> <span data-note="battery" data-pain style="padding-right:8px">🔋 38%</span></span>
+        </div>
+        <div class="offline-bar" data-note="offline">⚠ No network. Updates are saved on the phone and will upload when the signal returns.</div>
+
+        <!-- HOME / WORKBENCH -->
+        <section class="screen active" id="s-home">
+          <div class="scroll">
+            <div class="hero" data-note="clockin" data-pain>
+              <div class="hi">Good morning</div>
+              <div class="name">Engineer · Team South-3</div>
+              <div class="clock">
+                <div><div class="lbl">Attendance · not clocked in</div><div class="time" id="clockTime">--:--</div></div>
+                <button id="clockBtn">Clock in</button>
+              </div>
+            </div>
+
+            <div class="sec" data-note="counters">
+              <div class="sec-title">My tasks today</div>
+              <div class="counters">
+                <div class="counter" onclick="go('tasks')"><div class="n">4</div><div class="l">To do</div></div>
+                <div class="counter" onclick="go('tasks')"><div class="n">1</div><div class="l">In progress</div></div>
+                <div class="counter red" onclick="go('tasks')" data-note="sla"><div class="n">1</div><div class="l">SLA overdue</div></div>
+              </div>
+            </div>
+
+            <div class="sec" data-note="workbench">
+              <div class="sec-title">Workbench</div>
+              <div class="grid">
+                <div class="gi" onclick="go('tasks')" data-note="taskmod"><div class="ico">📋</div>Tasks</div>
+                <div class="gi" data-note="inspection"><div class="ico">🔍</div>Inspection</div>
+                <div class="gi" onclick="go('me')" data-note="attendance"><div class="ico">⏰</div>Attendance</div>
+                <div class="gi" data-note="sop"><div class="ico">📘</div>SOP</div>
+                <div class="gi" data-note="speed"><div class="ico">📶</div>Speed Test</div>
+                <div class="gi" data-note="logistics" data-pain><div class="ico">📦</div>Logistics</div>
+                <div class="gi" onclick="go('me')" data-note="ranking"><div class="ico">🏆</div>Ranking</div>
+                <div class="gi" data-note="scan" data-pain><div class="ico">▦</div>Scan</div>
+              </div>
+            </div>
+
+            <div class="sec" data-note="notices">
+              <div class="sec-title">Notifications</div>
+              <div class="notice"><span class="tag" style="background:var(--red-l);color:var(--red)">SLA</span>WO-240917 will breach SLA in 35 min</div>
+              <div class="notice"><span class="tag" style="background:var(--blue-l);color:var(--blue)">NEW</span>New PM task assigned: JKT-S-0412</div>
+              <div class="notice"><span class="tag" style="background:var(--bg);color:var(--ink2)">SYS</span>Please report location every 15 min</div>
+            </div>
+          </div>
+          <nav class="tabbar">
+            <div class="t on" onclick="go('home')"><span class="i">⌂</span>Home</div>
+            <div class="t" onclick="go('tasks')"><span class="i">☰</span>Tasks</div>
+            <div class="t" onclick="go('chat')"><span class="i badge-dot">💬</span>Messages</div>
+            <div class="t" onclick="go('me')"><span class="i">👤</span>Me</div>
+          </nav>
+        </section>
+
+        <!-- TASK LIST -->
+        <section class="screen" id="s-tasks">
+          <div class="appbar"><h2>Tasks</h2><span class="ic" data-note="search">🔍</span><span class="ic">⚲</span></div>
+          <div class="seg" data-note="tasktabs">
+            <div class="on">To do (4)</div><div>In progress (1)</div><div>Done</div>
+          </div>
+          <div class="filters" data-note="filters">
+            <span class="chip on">All</span><span class="chip">Corrective</span><span class="chip">Preventive</span><span class="chip">Planned</span><span class="chip">Home service</span>
+          </div>
+          <div class="scroll">
+            <div class="refresh" data-note="loadfail" data-pain>↓ Pull to refresh · last sync 09:32</div>
+
+            <div class="task over" onclick="go('detail')" data-note="taskcard">
+              <div class="row1"><span class="wo">WO-240917</span><span class="type cm">CORRECTIVE</span></div>
+              <div class="title">Cell down: 3 sectors out of service</div>
+              <div class="site">📍 JKT-S-0388 · Jl. Margonda Raya · 4.2 km</div>
+              <div class="row3"><span class="sla r" data-note="sla">SLA ⏱ 00:35 left</span><span class="st">Accepted ›</span></div>
+            </div>
+
+            <div class="task warn" onclick="go('detail')">
+              <div class="row1"><span class="wo">WO-240921</span><span class="type hs">HOME SERVICE</span></div>
+              <div class="title">FTTH no internet: customer complaint</div>
+              <div class="site">📍 Cust. #88213 · Cibubur · 9.8 km</div>
+              <div class="row3"><span class="sla a">SLA ⏱ 02:10 left</span><span class="st">Pending accept ›</span></div>
+            </div>
+
+            <div class="task" onclick="go('detail')">
+              <div class="row1"><span class="wo">PM-118204</span><span class="type pm">PREVENTIVE</span></div>
+              <div class="title">Quarterly site inspection</div>
+              <div class="site">📍 JKT-S-0412 · Depok Timur · 6.1 km</div>
+              <div class="row3"><span class="sla g">Due 15 Dec</span><span class="st">Pending ›</span></div>
+            </div>
+
+            <div class="task" onclick="go('detail')">
+              <div class="row1"><span class="wo">PL-55710</span><span class="type pl">PLANNED</span></div>
+              <div class="title">Battery bank replacement</div>
+              <div class="site">📍 JKT-S-0290 · Beji · 3.3 km</div>
+              <div class="row3"><span class="sla g">Window 13:00–17:00</span><span class="st">Pending ›</span></div>
+            </div>
+          </div>
+          <nav class="tabbar">
+            <div class="t" onclick="go('home')"><span class="i">⌂</span>Home</div>
+            <div class="t on" onclick="go('tasks')"><span class="i">☰</span>Tasks</div>
+            <div class="t" onclick="go('chat')"><span class="i badge-dot">💬</span>Messages</div>
+            <div class="t" onclick="go('me')"><span class="i">👤</span>Me</div>
+          </nav>
+        </section>
+
+        <!-- TASK DETAIL -->
+        <section class="screen" id="s-detail">
+          <div class="appbar"><span class="back" onclick="go('tasks')">‹</span><h2>WO-240917</h2><span class="ic" onclick="go('chat')" data-note="chat">💬</span></div>
+          <div class="scroll">
+            <div class="sec" data-note="steps" data-pain>
+              <div class="sec-title">Progress</div>
+              <div class="steps" id="steps"></div>
+              <div class="stptime" id="stpTime">Accepted 09:12 · SLA 00:35 left</div>
+            </div>
+
+            <div class="sec" data-note="fault">
+              <div class="sec-title">Fault information</div>
+              <div class="kv">
+                <span class="k">Type</span><span>Corrective maintenance</span>
+                <span class="k">Priority</span><span style="color:var(--red);font-weight:600">P1 · Critical</span>
+                <span class="k">Description</span><span>3 sectors OOS after power fluctuation. NOC suspects rectifier failure.</span>
+                <span class="k">Dispatcher</span><span>NOC Shift B</span>
+              </div>
+              <div class="alarm" data-note="alarm">🔴 Alarm at dispatch: RF Unit Maintenance Link Failure (x3) · 08:47</div>
+            </div>
+
+            <div class="sec" data-note="site">
+              <div class="sec-title">Site <a onclick="go('map')" data-note="map">Map &amp; navigate ›</a></div>
+              <div class="kv">
+                <span class="k">Site ID</span><span>JKT-S-0388</span>
+                <span class="k">Address</span><span>Jl. Margonda Raya No. 12, Depok</span>
+                <span class="k">Distance</span><span>4.2 km · ~14 min</span>
+              </div>
+            </div>
+
+            <div class="sec" data-note="history">
+              <div class="sec-title">Site history <a>All ›</a></div>
+              <div class="hist"><span>WO-239102 · Rectifier alarm</span><span style="color:var(--ink3)">12 Nov</span></div>
+              <div class="hist"><span>PM-117980 · Quarterly PM</span><span style="color:var(--ink3)">02 Oct</span></div>
+              <div class="hist"><span>WO-236551 · Link down</span><span style="color:var(--ink3)">19 Aug</span></div>
+            </div>
+
+            <div class="sec" data-note="sopdetail">
+              <div class="sec-title">SOP / Checklist <a>Open ›</a></div>
+              <div style="font-size:13px;color:var(--ink2)">SOP-CM-Power-v3 · 12 items</div>
+            </div>
+
+            <div class="sec" data-note="feedback" data-pain>
+              <div class="sec-title">On-site feedback</div>
+              <div class="photos" id="photos">
+                <div class="ph">before</div>
+                <div class="ph add" id="addPhoto">+</div>
+              </div>
+              <textarea data-note="remarks" placeholder="Enter processing remarks…"></textarea>
+            </div>
+          </div>
+          <div class="queue" id="queue" data-note="offline"></div>
+          <div class="actions">
+            <button class="btn sec" onclick="go('chat')">Contact</button>
+            <button class="btn pri" id="stepBtn" data-note="stepbtn"></button>
+          </div>
+        </section>
+
+        <!-- MAP -->
+        <section class="screen" id="s-map">
+          <div class="appbar"><span class="back" onclick="go('detail')">‹</span><h2>Site location</h2></div>
+          <div class="map" data-note="mapview" data-pain>
+            <svg viewBox="0 0 366 640" preserveAspectRatio="none">
+              <path d="M0 120 L366 180" stroke="#fff" stroke-width="14"/>
+              <path d="M90 0 L140 640" stroke="#fff" stroke-width="18"/>
+              <path d="M0 420 L366 360" stroke="#fff" stroke-width="10"/>
+              <path d="M260 0 L240 640" stroke="#fff" stroke-width="8"/>
+              <rect x="170" y="210" width="60" height="90" fill="#d8e3d0"/>
+              <rect x="20" y="230" width="50" height="70" fill="#d8e3d0"/>
+              <path d="M118 470 C 130 360, 200 300, 236 200" stroke="#0a59f7" stroke-width="5" fill="none" stroke-dasharray="2 0"/>
+            </svg>
+            <div class="gpsring" style="left:78px;top:430px;width:80px;height:80px"></div>
+            <div class="me" style="left:110px;top:462px"></div>
+            <div class="pin" style="left:236px;top:205px">📍</div>
+            <div class="mapcard">
+              <div class="t">JKT-S-0388</div>
+              <div class="s">Jl. Margonda Raya No. 12 · 4.2 km · ~14 min</div>
+              <button class="btn pri" style="width:100%" data-note="navigate">Navigate</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- CHAT -->
+        <section class="screen" id="s-chat">
+          <div class="appbar"><span class="back" onclick="go('detail')">‹</span><h2>Dispatcher · NOC Shift B</h2><span class="ic">⋯</span></div>
+          <div class="chat" data-note="chat">
+            <div class="msg them"><div class="who">Dispatcher</div>WO-240917 assigned to you. P1, please depart ASAP.</div>
+            <div class="msg me"><div class="who">Me</div>Received. Preparing spare rectifier from van.</div>
+            <div class="msg them"><div class="who">Dispatcher</div>Noted. SLA 35 min left. Update arrival when on site.</div>
+            <div class="msg me"><div class="who">Me</div>Do you have the access key contact for this site?</div>
+            <div class="msg them"><div class="who">Dispatcher</div>Pak Budi (landlord). Number will be sent shortly.</div>
+          </div>
+          <div class="composer">
+            <span class="ic">＋</span>
+            <input placeholder="Type a message…">
+            <span class="ic" data-note="voice">🎤</span>
+          </div>
+        </section>
+
+        <!-- ME -->
+        <section class="screen" id="s-me">
+          <div class="appbar"><h2>Me</h2><span class="ic">⚙</span></div>
+          <div class="scroll">
+            <div class="sec"><div class="prof"><div class="avatar">👷</div><div><div style="font-weight:600">Field Engineer</div><div style="font-size:12px;color:var(--ink2)">Team South-3 · FME</div></div></div></div>
+
+            <div class="sec" data-note="attendance" data-pain>
+              <div class="sec-title">Attendance · this week</div>
+              <div class="att">
+                <div class="ok">Mon<br>✓</div><div class="ok">Tue<br>✓</div><div class="miss">Wed<br>✕</div><div class="ok">Thu<br>✓</div><div>Fri<br>–</div><div>Sat<br>–</div><div>Sun<br>–</div>
+              </div>
+            </div>
+
+            <div class="sec" data-note="ranking">
+              <div class="sec-title">Performance ranking · December</div>
+              <div class="rank"><span class="pos">1</span><span style="width:90px">Engineer A</span><div class="bar"><i style="width:96%"></i></div><span>96</span></div>
+              <div class="rank"><span class="pos">2</span><span style="width:90px">Engineer B</span><div class="bar"><i style="width:91%"></i></div><span>91</span></div>
+              <div class="rank mine"><span class="pos">7</span><span style="width:90px">Me</span><div class="bar"><i style="width:78%"></i></div><span>78</span></div>
+            </div>
+
+            <div class="sec" data-note="locreport" data-pain>
+              <div class="list-row"><span>Location reporting</span><span>On · every 15 min</span></div>
+              <div class="list-row"><span>Offline data</span><span id="offCount">0 pending</span></div>
+              <div class="list-row"><span>Language</span><span>English</span></div>
+              <div class="list-row"><span>Version</span><span>26.x (assumed)</span></div>
+            </div>
+          </div>
+          <nav class="tabbar">
+            <div class="t" onclick="go('home')"><span class="i">⌂</span>Home</div>
+            <div class="t" onclick="go('tasks')"><span class="i">☰</span>Tasks</div>
+            <div class="t" onclick="go('chat')"><span class="i badge-dot">💬</span>Messages</div>
+            <div class="t on" onclick="go('me')"><span class="i">👤</span>Me</div>
+          </nav>
+        </section>
+      </div>
+    </div>
+
+    <!-- ================= PANEL ================= -->
+    <div class="panel">
+      <div class="card">
+        <h3>Jump to screen</h3>
+        <div class="screens-nav" id="snav">
+          <button data-s="home" class="on">Home / Workbench</button>
+          <button data-s="tasks">Task list</button>
+          <button data-s="detail">Task detail</button>
+          <button data-s="map">Map</button>
+          <button data-s="chat">Dispatcher chat</button>
+          <button data-s="me">Me</button>
+        </div>
+      </div>
+
+      <div class="card" id="note">
+        <div class="legend" style="margin-bottom:14px">
+          <span><i class="sw" style="background:var(--c-listed)"></i>Confirmed in store listing</span>
+          <span><i class="sw" style="background:var(--c-inferred)"></i>Inferred / assumed</span>
+          <span><i class="sw" style="background:var(--c-review)"></i>Problem reported by users</span>
+        </div>
+        <div id="noteBody" class="empty">Hover over any outlined element on the phone.<br>You'll see:<br>• where the information comes from<br>• what users complained about<br>• the UX gap compared with leading field-service apps</div>
+      </div>
+
+      <div class="card foot">
+        <b>Sources:</b> Mateline X App Store listing (Huawei Technologies), Mateline Android listings (APKPure / APKCombo), AppBrain &amp; Apptail review data.
+        Comparison benchmarks: Salesforce Field Service (Agentforce), Dynamics 365 Field Service (Copilot), ServiceNow FSM (Now Assist), IFS, Zinier, ServiceTitan.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- Annotation data ---------- */
+const SRC = {
+  listed:  {label:"Confirmed in store listing", color:"var(--c-listed)"},
+  inferred:{label:"Inferred / assumed",          color:"var(--c-inferred)"},
+  mixed:   {label:"Listed feature · user complaints", color:"var(--c-review)"},
+};
+const NOTES = {
+  clockin:{src:"mixed",title:"Attendance clock-in",
+    body:"The listing mentions attendance clocking. Placing it on the home hero card is an assumption.",
+    quote:"Users report the app logs out right after login, so they cannot clock in.",
+    gap:"Allow clock-in offline (sync later), or clock in automatically when the engineer enters the depot or first site geofence. Never block attendance on a login error."},
+  counters:{src:"inferred",title:"Task summary counters",
+    body:"A to-do / in-progress / overdue count is typical for Huawei workbench apps. Not shown in public sources.",
+    gap:"Show SLA risk, not just counts. 'Leave in 10 min to make SLA' is more useful than 'Overdue: 1'."},
+  workbench:{src:"inferred",title:"Workbench grid of modules",
+    body:"The listing names many separate functions (tasks, attendance, SOP, speed test, ranking, logistics). A grid of entry icons is the usual Huawei pattern.",
+    gap:"Modules are fragmented. The engineer jumps between them during one job. Better: bring SOP, scan, parts and speed test into the job screen when relevant."},
+  taskmod:{src:"listed",title:"Task module",
+    body:"'Provides a task module to receive work orders from the OWS server.'",
+    gap:"Fine as an entry point. The value is in what the task screen contains (see Task detail)."},
+  inspection:{src:"listed",title:"Inspection",
+    body:"Site inspection work orders are listed, with inspection feedback via photos or scans.",
+    gap:"Inspection forms should change by site and equipment type (as Zinier does) instead of using one generic form."},
+  attendance:{src:"mixed",title:"Attendance records",
+    body:"Attendance clocking is listed. The weekly view is assumed.",
+    quote:"A login loop means a missed clock-in, which can show as an absence the engineer did not cause.",
+    gap:"Let the engineer flag 'app problem' on a missed day so supervisors can see the cause."},
+  sop:{src:"listed",title:"SOP templates",
+    body:"The listing mentions SOP.",
+    gap:"Static documents. Leaders offer guided, step-by-step troubleshooting by alarm or equipment type, sometimes with an AI assistant (IFS, ServiceTitan)."},
+  sopdetail:{src:"listed",title:"SOP / checklist in the job",
+    body:"SOP templates are listed. Linking them from the job is assumed.",
+    gap:"Make the checklist part of the flow (cannot complete until mandatory items are done) and store it offline with the job pack."},
+  speed:{src:"listed",title:"Speed test",
+    body:"'Speed measurement software' is mentioned in the listing.",
+    gap:"Attach the result to the work order automatically as closure evidence for home-service jobs."},
+  logistics:{src:"mixed",title:"Logistics / spare parts",
+    body:"A logistics module is implied by user reviews.",
+    quote:"'Stuck on logistics homepage… can't use barcode scanner.'",
+    gap:"Show 'parts needed for this job vs what's in your van' before departure (IFS and Dynamics do this)."},
+  ranking:{src:"listed",title:"Performance ranking",
+    body:"'Performance ranking' is in the listing.",
+    gap:"A league table feels like surveillance. Show personal goals, trends and what to improve, with the ranking as optional."},
+  scan:{src:"mixed",title:"Barcode scan",
+    body:"Scanning is part of inspection feedback ('photos or scans').",
+    quote:"'Can't use barcode scanner.'",
+    gap:"Scan should work offline, with OCR fallback for worn labels, and fill serial numbers into the form automatically."},
+  notices:{src:"listed",title:"Notifications / SLA alerts",
+    body:"The listing mentions SLA-overdue reminders and regular location reporting.",
+    gap:"Group by job and make them actionable (tap → open the job at the right step)."},
+  sla:{src:"listed",title:"SLA status",
+    body:"The listing mentions querying work order SLA status and overdue alerts.",
+    gap:"Combine SLA with travel time: 'At current traffic you will breach by 8 min. Call dispatcher?'"},
+  search:{src:"inferred",title:"Search",body:"Assumed standard search by WO number or site ID.",
+    gap:"Add scan-to-search (scan the site QR or label to open its open jobs)."},
+  tasktabs:{src:"inferred",title:"Task status tabs",
+    body:"To do / In progress / Done tabs are assumed from the step-based flow.",
+    gap:"Add a 'Today' map or day-plan view with the best order of jobs."},
+  filters:{src:"listed",title:"Work order types",
+    body:"Listed: corrective maintenance, preventive maintenance, planned tasks, home/customer service orders, for mobile and fixed networks.",
+    gap:"Good coverage. Each type should get its own tailored form and checklist."},
+  loadfail:{src:"mixed",title:"Loading / syncing work orders",
+    body:"A pull-to-refresh is assumed.",
+    quote:"'Very often fails to load work orders.' 'Frequently freezes.'",
+    gap:"Download the day's jobs at clock-in so the list loads from the phone, not the network. Show the last successful sync time clearly."},
+  taskcard:{src:"listed",title:"Work order card",
+    body:"Work orders arrive from the OWS server. The card fields (WO#, type, site, distance, SLA) are assumed.",
+    gap:"Add a one-line 'likely cause / parts needed' hint, like the AI pre-work brief in Salesforce Field Service."},
+  steps:{src:"mixed",title:"Step flow: Prepare → Depart → Arrive → Start → Complete",
+    body:"Exact step names from the Mateline (Android) listing. Each step syncs status and time to the server.",
+    quote:"'Fails to move from one step to the next.'",
+    gap:"Each step should save on the phone first and never block on the network. Auto-suggest 'Arrive' when GPS enters the site geofence."},
+  stepbtn:{src:"mixed",title:"Main action button",
+    body:"One primary button moves the job to the next step (assumed pattern).",
+    quote:"Users report the step change failing or hanging.",
+    gap:"Ask for confirmation before 'Complete'. Before closing, check live alarm status: 'Alarm cleared ✓' to prevent repeat visits."},
+  fault:{src:"inferred",title:"Fault information",
+    body:"The fault description and priority layout is assumed. The source system (OWS/AUTIN) handles alarms and dispatch.",
+    gap:"Add an AI job brief: likely cause, past fixes at this site, parts to bring. It can also be played as audio while driving."},
+  alarm:{src:"inferred",title:"Alarm snapshot",
+    body:"Alarm text shown at dispatch time is assumed.",
+    gap:"Show the alarm as a live status that refreshes on site, so the engineer can confirm it has cleared before leaving."},
+  site:{src:"listed",title:"Site information",
+    body:"'Site location query' is in the listing.",
+    gap:"Add access info: key holder, landlord contact, access hours, permit needed, safety hazards (height, power)."},
+  history:{src:"listed",title:"Site history",
+    body:"'Historical work orders on the same site' is in the listing.",
+    gap:"Go down to equipment level (this RRU or rectifier failed twice) and highlight repeat faults."},
+  feedback:{src:"mixed",title:"On-site photos and attachments",
+    body:"Text, pictures and attachments upload is in the listing.",
+    quote:"Release note: 'Fixed the problem that some pictures were lost during upload.'",
+    gap:"Use a photo checklist ('before, after, label, cabinet'), auto-tag photos with site, GPS and time, detect blurry or dark photos, and show upload progress per photo."},
+  remarks:{src:"inferred",title:"Processing remarks",
+    body:"A free-text remarks box is assumed.",
+    gap:"Typing on site, with gloves and in sun, is slow. Add voice-to-text and an AI-drafted closure summary (ServiceNow Now Assist, Salesforce Post-Work Summary)."},
+  offline:{src:"listed",title:"Offline storage",
+    body:"'When the network is unavailable, task feedback (processing, location, photos) is stored locally and submitted later.'",
+    gap:"Make the queue visible and trustworthy: '3 items waiting · will upload automatically'. Also store documents and SOPs offline, not just feedback."},
+  map:{src:"listed",title:"Map link",
+    body:"'View the map to find the exact location of the site… and navigate to the destination.'",
+    gap:"Fine. Add 'share ETA with customer' for home-service jobs."},
+  mapview:{src:"mixed",title:"Map view",
+    body:"Site location on a map is listed. The visual style is assumed.",
+    quote:"'GPS not accurate.'",
+    gap:"Show GPS accuracy honestly (the dashed ring) and let the engineer correct the site pin, which improves the site database."},
+  navigate:{src:"inferred",title:"Navigate button",
+    body:"Navigation is listed. Handing off to an external maps app is assumed.",
+    gap:"Auto-trigger 'Depart' when navigation starts, so there is one less tap."},
+  chat:{src:"listed",title:"Dispatcher chat",
+    body:"'Communicate with dispatchers online in real time.'",
+    gap:"Text only. Add a one-tap video call or camera share with a senior or remote expert for first-time fix."},
+  voice:{src:"inferred",title:"Voice input",
+    body:"Assumed standard keyboard microphone.",
+    gap:"Voice should work across the whole app (status updates, remarks), not only in chat."},
+  locreport:{src:"mixed",title:"Location reporting",
+    body:"Regular location reporting is listed.",
+    quote:"'App consumes a lot of battery life.'",
+    gap:"Report location more often when moving and less when stopped, and show the engineer what is tracked and when."},
+  battery:{src:"mixed",title:"Battery impact",
+    body:"Background GPS plus photo uploads.",
+    quote:"'App consumes a lot of battery life.'",
+    gap:"Add a battery-saver mode. Engineers on 10-hour shifts cannot lose their phone at 3 pm."},
+};
+
+/* ---------- Hover → panel ---------- */
+const phone = document.getElementById('phone');
+const noteBody = document.getElementById('noteBody');
+let lastHl = null;
+phone.addEventListener('mouseover', e=>{
+  const el = e.target.closest('[data-note]');
+  if(!el || el===lastHl) return;
+  if(lastHl) lastHl.classList.remove('hl');
+  el.classList.add('hl'); lastHl = el;
+  const n = NOTES[el.dataset.note]; if(!n) return;
+  const s = SRC[n.src];
+  noteBody.className='';
+  noteBody.innerHTML =
+    `<span class="note-src" style="background:${s.color}">${s.label}</span>
+     <div class="note-title">${n.title}</div>
+     <div class="note-body">${n.body}</div>
+     ${n.quote?`<div class="note-quote"><b>What users report</b>${n.quote}</div>`:''}
+     <div class="note-gap"><b>UX gap / improvement</b>${n.gap}</div>`;
+});
+phone.addEventListener('mouseleave', ()=>{ if(lastHl){lastHl.classList.remove('hl'); lastHl=null;} });
+
+/* ---------- Navigation ---------- */
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active', s.id==='s-'+id));
+  document.querySelectorAll('#snav button').forEach(b=>b.classList.toggle('on', b.dataset.s===id));
+}
+document.querySelectorAll('#snav button').forEach(b=>b.onclick=()=>go(b.dataset.s));
+
+/* ---------- Steps ---------- */
+const STEPS=['Prepare','Depart','Arrive','Start','Complete'];
+let done=0, pending=0;
+const times=[];
+function now(){const d=new Date();return d.toTimeString().slice(0,5);}
+function renderSteps(){
+  document.getElementById('steps').innerHTML = STEPS.map((s,i)=>
+    `<div class="stp ${i<done?'done':''} ${i===done?'cur':''}"><div class="dot">${i<done?'✓':i+1}</div><div class="nm">${s}</div></div>`).join('');
+  const b=document.getElementById('stepBtn');
+  if(done<STEPS.length){ b.textContent=STEPS[done]; b.disabled=false; }
+  else { b.textContent='Completed ✓'; b.disabled=true; }
+  document.getElementById('stpTime').textContent = done===0 ? 'Accepted 09:12 · SLA 00:35 left'
+    : `${STEPS[done-1]} at ${times[done-1]}${document.body.classList.contains('offline')?' (saved offline)':' · synced'}`;
+  const q=document.getElementById('queue');
+  q.textContent = `⏳ ${pending} update${pending===1?'':'s'} waiting to upload`;
+  q.classList.toggle('has', pending>0);
+  document.getElementById('offCount').textContent = pending+' pending';
+}
+document.getElementById('stepBtn').onclick=()=>{
+  if(done>=STEPS.length) return;
+  times[done]=now(); done++;
+  if(document.body.classList.contains('offline')) pending++;
+  renderSteps();
+};
+renderSteps();
+
+/* ---------- Photos ---------- */
+const labels=['after','label','cabinet','rectifier','extra'];
+let pc=0;
+document.getElementById('addPhoto').onclick=()=>{
+  const d=document.createElement('div'); d.className='ph'; d.textContent=labels[pc++%labels.length];
+  const add=document.getElementById('addPhoto'); add.parentNode.insertBefore(d,add);
+  if(document.body.classList.contains('offline')){pending++;renderSteps();}
+};
+
+/* ---------- Clock in ---------- */
+document.getElementById('clockBtn').onclick=function(){
+  if(this.classList.contains('done')) return;
+  document.getElementById('clockTime').textContent=now();
+  this.textContent='Clocked in ✓'; this.classList.add('done');
+  this.closest('.clock').querySelector('.lbl').textContent='Attendance · clocked in';
+};
+
+/* ---------- Toggles ---------- */
+document.getElementById('tHot').onchange=e=>document.body.classList.toggle('hotspots',e.target.checked);
+document.getElementById('tPain').onchange=e=>document.body.classList.toggle('pain',e.target.checked);
+document.getElementById('tOff').onchange=e=>{
+  document.body.classList.toggle('offline',e.target.checked);
+  const l=document.getElementById('netLbl');
+  l.textContent=e.target.checked?'No signal':'4G ▂▄▆'; l.classList.toggle('net-off',e.target.checked);
+  if(!e.target.checked && pending){ pending=0; }
+  renderSteps();
+};
+</script>
+</body>
+</html>
