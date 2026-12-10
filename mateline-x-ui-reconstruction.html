@@ -253,12 +253,33 @@ body.issues [data-x]::after{content:"!";position:absolute;top:-6px;right:-6px;wi
 .find{font-size:13px;line-height:1.55;color:var(--ink)}
 .find li{margin:0 0 6px 18px}
 .find .good li::marker{color:var(--c-seen)}
+
+/* PG backup */
+.pgcard{background:#fff;border:1px solid #e6e6e6;border-radius:12px;margin:14px 12px;padding:4px 14px 14px}
+.pf{padding:12px 0;border-bottom:1px solid #eee}
+.pl{color:#999;font-size:13px;margin-bottom:10px}.pl b{color:red}
+.pv{font-size:15px;min-height:18px;color:#111}
+.trunc2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pgtime{border:1px solid #e6e6e6;border-radius:12px;margin:12px 6px 0;padding:14px}
+.pgin{border:1px solid #ddd;border-radius:8px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:15px;margin-top:10px}
+.pgin .x{margin-left:auto;background:#555;color:#fff;border-radius:50%;width:18px;height:18px;font-size:10px;display:flex;align-items:center;justify-content:center}
+.pgbtn{width:100%;height:52px;border:0;border-radius:8px;background:#1a8fd8;color:#fff;font-size:18px;letter-spacing:1px;font-family:sans-serif;cursor:pointer}
+/* EHS */
+.ehs-top{height:64px;flex-shrink:0;background:linear-gradient(120deg,#2448d8,#2a5be0 50%,#2a2fc8);color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;letter-spacing:.3px}
+.ef{display:flex;gap:30px;align-items:flex-start;padding:16px 0 0 10px}
+.eic{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.ef>div{flex:1;border-bottom:1px dashed #ccc;height:58px}
+.el{font-family:"Times New Roman",serif;color:#666;font-size:14px}
+.acc{background:#f8f8f8;margin-top:8px;padding:4px 0}
+.acc div{padding:12px 10px;font-family:"Times New Roman",serif;font-size:15px;cursor:pointer}
+.legal{padding:16px 14px 10px;color:#666;font-size:15px;line-height:1.45;font-family:"Times New Roman",serif}
+.legal p{margin-bottom:12px}
 </style>
 </head>
 <body class="hot">
 <div class="page">
   <div class="disclaimer">
-    <b>Rebuilt from your 16 screenshots (Dec 2026).</b> All personal and business data is replaced with placeholders (names, employee ID, phone, email, engineer accounts, vendor domains, site IDs and totals).
+    <b>Rebuilt from your 18 screenshots (Dec 2026).</b> All personal and business data is replaced with placeholders (names, employee ID, phone, email, engineer accounts, vendor domains, site IDs and totals).
     Screens marked <i>inferred</i> were not in the screenshots, so their layout is a guess. Icons and illustrations are simplified. For internal UX discussion only.
   </div>
   <h1>Mateline X: field engineer app (rebuild)</h1>
@@ -382,7 +403,7 @@ body.issues [data-x]::after{content:"!";position:absolute;top:-6px;right:-6px;wi
             <div class="tl" data-toast="Not in screenshots"><div class="c" style="background:#8a5a2b">📒</div>FME Database</div>
             <div class="tl" data-toast="Not in screenshots"><div class="c g"></div>JSA Ticket</div>
             <div class="tl" data-go="alarms"><div class="c g"></div>Mobile Alarm Que…</div>
-            <div class="tl" data-toast="Not in screenshots"><div class="c g"></div>PG Backup</div>
+            <div class="tl" data-go="pgb"><div class="c g"></div>PG Backup</div>
             <div class="tl" data-toast="Not in screenshots"><div class="c" style="background:#3cc3a0;border-radius:4px;font-size:11px">MORCA</div>MORCA</div>
             <div class="tl" data-toast="Not in screenshots"><div class="c g"></div>SPE</div>
             <div class="tl" data-go="ticket"><div class="c" style="background:#fff;color:#1f7cf2;font-size:22px">📡</div>Trouble Ticket TLP</div>
@@ -395,7 +416,7 @@ body.issues [data-x]::after{content:"!";position:absolute;top:-6px;right:-6px;wi
             <div class="tl" data-n="tool_dev" data-x data-toast="Not in screenshots"><div class="c g"></div>checklist_u nrefactor_…</div>
             <div class="tl" data-toast="Not in screenshots"><div class="c" style="background:#fff;color:#c5197a;font-size:22px">💎</div>Diamon</div>
             <div class="tl" data-n="tool_dup" data-x data-toast="Not in screenshots"><div class="c" style="background:#fff;color:#f08a24;font-size:22px">⚙</div>Request Sparepart</div>
-            <div class="tl" data-toast="Not in screenshots"><div class="c" style="background:#fff;font-size:22px">🏅</div>EHS</div>
+            <div class="tl" data-go="ehs"><div class="c" style="background:#fff;font-size:22px">🏅</div>EHS</div>
             <div class="tl" data-n="tool_dup" data-x data-toast="Not in screenshots"><div class="c g"></div>FME Exam</div>
             <div class="tl" data-toast="Not in screenshots"><div class="c g"></div>CM Progress…</div>
           </div>
@@ -535,7 +556,7 @@ body.issues [data-x]::after{content:"!";position:absolute;top:-6px;right:-6px;wi
           <div data-toast="Not in screenshots"><i style="background:#e2f7ef">☰</i>Site List</div>
           <div data-go="outage"><i style="background:#fde6e6">❗</i>Site Down</div>
           <div data-toast="Not in screenshots"><i style="background:#fff6d6">✅</i>JSA My To Do</div>
-          <div data-toast="Not in screenshots"><i style="background:#f0e8ff">🔋</i>PG Backup Pending Ticket</div>
+          <div data-go="pgb"><i style="background:#f0e8ff">🔋</i>PG Backup Pending Ticket</div>
           <div data-toast="Not in screenshots"><i style="background:#f0e8ff">⇄</i>Transfer Work Order</div>
         </div>
         <div style="text-align:center;padding:0 0 18px"><span data-go="tools" style="color:var(--blue);cursor:pointer;font-family:sans-serif;font-size:13px">‹ back to Tools</span></div>
@@ -589,6 +610,46 @@ body.issues [data-x]::after{content:"!";position:absolute;top:-6px;right:-6px;wi
       <div class="empty" data-n="bot_empty" data-x style="padding-top:120px"><div class="ill">✉️</div>Data Not Available</div>
     </section>
 
+    <!-- ========== PG BACKUP (plugin) ========== -->
+    <section class="screen serif" id="s-pgb" style="background:#f2f2f2">
+      <div class="hdr" style="background:#fff;color:#111;justify-content:center;position:relative;border-bottom:4px solid #eee" data-n="pg_hdr" data-x><span class="bk" data-go="tools" style="position:absolute;left:14px;color:#1f7cf2;font-family:sans-serif">←</span><h2 style="text-align:center;font-weight:700;font-size:18px;flex:none">PG Backup</h2></div>
+      <div class="scroll">
+        <div class="pgcard">
+          <div class="pf" data-n="pg_task" data-x><div class="pl">Task ID <b>*</b></div><div class="pv"></div></div>
+          <div class="pf" data-n="pg_order"><div class="pl">Order ID <b>*</b></div><div class="pv">PGB-20261210-000XXXXX</div></div>
+          <div class="pf" data-n="pg_title" data-x><div class="pl">Title</div><div class="pv trunc2">[SMALL HUB SITE] RAN-4G:SITE_NAME_TV:EXTRA_DETAIL_TEXT</div></div>
+          <div class="pf" data-n="pg_ro" data-x><div class="pl">Site ID</div><div class="pv">01XXX0070</div></div>
+          <div class="pf" data-n="pg_ro"><div class="pl">Region</div><div class="pv">REGION B</div></div>
+          <div class="pf" data-n="pg_ro"><div class="pl">FM Office</div><div class="pv">FM Office X</div></div>
+          <div class="pf" data-n="pg_id" data-x><div class="pl">PG ID</div><div class="pv" style="color:#bbb">PG ID</div></div>
+          <div class="pgtime" data-n="pg_time" data-x><div class="pl" style="color:#444;font-size:14px">Start backup with PG Time <b>*</b></div><div class="pgin"><span style="color:#6a4cff">🕒</span><span id="pgT">2026-12-10 20:29:38</span><span class="x">✕</span></div></div>
+        </div>
+      </div>
+      <div style="padding:10px 12px 14px;background:#f2f2f2"><button class="pgbtn" id="pgBtn" data-n="pg_start" data-x>START</button></div>
+    </section>
+
+    <!-- ========== EHS COMMITMENT (plugin) ========== -->
+    <section class="screen" id="s-ehs" style="background:#fff">
+      <div class="ehs-top" data-n="ehs_hdr" data-x>EHS Commitment</div>
+      <div class="scroll">
+        <div class="ef" data-n="ehs_id" data-x><span class="eic" style="background:#1f5fd0">🪪</span><div><div class="el">Name</div></div></div>
+        <div class="ef" data-n="ehs_id"><span class="eic" style="font-size:30px">🏢</span><div><div class="el">FM Office / Unit</div></div></div>
+        <div class="ef" data-n="ehs_id"><span class="eic" style="background:#2fa58a">👔</span><div><div class="el">Supervisor</div></div></div>
+        <div class="acc" data-n="ehs_cert" data-x>
+          <div data-toast="Contents not in screenshots">▸ &nbsp;WAH Certificate</div><div data-toast="Contents not in screenshots">▸ &nbsp;First Aid Certificate</div><div data-toast="Contents not in screenshots">▸ &nbsp;Electrical Certificate</div><div data-toast="Contents not in screenshots">▸ &nbsp;Driver License</div><div data-toast="Contents not in screenshots">▸ &nbsp;WAH License</div>
+        </div>
+        <div class="legal" data-n="ehs_text" data-x>
+          <p>Surat Komitmen Kesadaran Kesehatan dan Keselamatan Lingkungan Kerja</p>
+          <p>Dengan surat ini,</p>
+          <p>Saya berkomitmen untuk memahami dan bertanggung jawab penuh atas aspek keselamatan dan lingkungan, dan akan menerapkannya di tempat kerja sesuai dengan undang-undang dan peraturan perusahaan yang diwajibkan.</p>
+          <p>Mengacu pada :</p>
+          <p>- Undang – undang no. 1 tahun 1970 tentang Keselamatan Kerja …</p>
+          <p style="color:#aaa;font-size:12px;font-family:sans-serif">(rest of the letter and the submit/sign step were not in the screenshots)</p>
+        </div>
+        <div style="text-align:center;padding:0 0 18px"><span data-go="tools" style="color:var(--blue);cursor:pointer;font-size:13px">‹ back to Tools (the real screen has no back button)</span></div>
+      </div>
+    </section>
+
     <!-- ========== TASK DETAIL (INFERRED) ========== -->
     <section class="screen" id="s-detail">
       <div class="hdr"><span class="bk" data-go="tasks">←</span><div class="div"></div><h2>CM-2612-0001</h2><span class="ic" data-go="alarms">⏰</span></div>
@@ -619,6 +680,7 @@ body.issues [data-x]::after{content:"!";position:absolute;top:-6px;right:-6px;wi
         <button data-s="tasks">My tasks</button><button data-s="route">Route planning</button><button data-s="alarms">Query alarms</button>
         <button data-s="outage">Outage stats</button><button data-s="fme">FME Mgmt</button><button data-s="rna">RNA</button>
         <button data-s="fso">FSO Tools</button><button data-s="ticket">TLP ticket</button><button data-s="claim">Battery claim</button><button data-s="bot">BOT ticket</button>
+        <button data-s="pgb">PG Backup</button><button data-s="ehs">EHS Commitment</button>
         <button data-s="detail" class="inf">Task detail (inferred)</button>
       </div>
     </div>
@@ -629,12 +691,13 @@ body.issues [data-x]::after{content:"!";position:absolute;top:-6px;right:-6px;wi
     <div class="pc find">
       <h3>Top findings from the real screens</h3>
       <ol>
-        <li><b>A super-app made of separate plugins.</b> At least 4 visual styles (navy core, red FSO Tools, cyan claim/BOT, black ticket), serif and sans fonts, and mixed English and Indonesian text.</li>
+        <li><b>A super-app made of separate plugins.</b> At least 6 visual styles (navy core, red FSO Tools, cyan claim/BOT, black ticket, white serif PG Backup, blue-gradient EHS), serif and sans fonts, and mixed English and Indonesian text.</li>
         <li><b>Home is built for managers, not engineers.</b> It shows network KPIs, and an engineer's tasks are hidden in Tools → “wfmtask”.</li>
         <li><b>Too many entry points:</b> 28 tools plus 13 FSO menu items, with duplicates (Request Sparepart, FME Exam), developer names (c_checklist_custom, checklist_unrefactor_…) and grey placeholder icons.</li>
         <li><b>Empty states don't explain anything:</b> “--%”, “NA”, “No data”, “Data Not Available”. Is it no work, no permission, or a sync failure?</li>
         <li><b>Data quality:</b> alarms dated 2163, empty Site/BTS fields, emails used as engineer names.</li>
         <li><b>Layout bugs:</b> truncated labels (“Site discon…”, “Current M…”) and Quick Entry text overlapping its icons.</li>
+        <li><b>Forms don't reuse data the app already has:</b> EHS asks for name, office and supervisor; PG Backup requires a Task ID with no picker; the genset ID must be typed.</li>
       </ol>
       <h3 style="margin-top:12px">Already strong (correcting my earlier report)</h3>
       <ul class="good">
@@ -712,6 +775,18 @@ claim_total:["seen","Total Claim","A single number.","No breakdown by status.","
 claim_search:["seen","Site ID search","Search box plus a grey “Search” text button.","The grey button looks disabled.","Search as you type, or scan a site QR."],
 claim_item:["seen","Claim list item","WO-style ID, defect, rectifier brand and type, battery model.","No claim status, date or photo. Mixed language (“Merk”, “Tipe”, “Kurang dari”).","Add a status badge, submission date, photo thumbnail and next action."],
 bot_empty:["seen","My BOT Ticket: empty","“Data Not Available” with an envelope illustration.","It doesn't explain what a BOT ticket is or how to create one, and there is no create button.","Explain it in one line and add a “Create ticket” button."],
+pg_hdr:["seen","PG Backup header","White header, blue back arrow, serif title.","A fifth header style in one app.","Use one shared plugin header (title font, back button, colour)."],
+pg_task:["seen","Task ID (required), empty","Required field with no value, placeholder, picker or hint.","The engineer can't tell how to fill a required field, so it likely blocks START.","Link it automatically to the open Site Down / CM task for this site, or show a picker of “my open tasks at this site”."],
+pg_order:["seen","Order ID (auto-generated)","Generated automatically as PGB-date-sequence.",null,"Good: keep auto IDs. Show them smaller, since engineers rarely need them."],
+pg_title:["seen","Title cut off","A long title truncated with “…”.","Key info (hub type, technology, site name) is lost and there is no way to expand it.","Wrap to 2 lines or split into chips: Small hub · 4G · site name."],
+pg_ro:["seen","Site ID, Region, FM Office (prefilled)","Read-only values, prefilled.","Read-only and editable fields look the same, so users tap fields they can't change.","Group read-only info into a compact grey “Site” card and keep only real inputs in the form."],
+pg_id:["seen","PG ID (optional, typed)","Optional free-text field with a grey placeholder.","Which genset was used matters for fuel and asset tracking, yet it's optional and must be typed.","Scan the genset QR/barcode to fill it, or suggest the genset assigned to the engineer's van."],
+pg_time:["seen","Start time (defaults to now)","Prefilled with the current date and time, with a clear (✕) button.","Good default, but ✕ makes it easy to wipe by accident, and seconds are unnecessary.","Keep the “now” default at minute precision, and edit only through a time picker (“started earlier?”)."],
+pg_start:["seen","START button","Full-width blue button. What happens after START was not captured.","No confirmation, no evidence (photo of the running genset, hour meter, fuel level) and no GPS check that the engineer is at the site.","START = photo + GPS + hour meter, then a running-timer card on the work order and home with a STOP flow. Prompt STOP automatically when the site power alarm clears."],
+ehs_hdr:["seen","EHS Commitment header","Blue gradient header with a bold sans title.","A sixth header style, and no back or close button: the only way out is the phone's back gesture.","Standard header with a back button."],
+ehs_id:["seen","Name, FM Office/Unit, Supervisor","Empty fields with dashed underlines and clip-art icons.","The app already knows these (the TLP ticket form prefills name and contact), but here the engineer must type them. The icons come from 3 different illustration styles.","Prefill from the profile and show it as a read-only identity card."],
+ehs_cert:["seen","Certificates and licences","Collapsible rows: WAH Certificate, First Aid, Electrical, Driver License, WAH License.","Collapsed rows show no status, so the engineer can't see what is valid, missing or expired without opening each one.","A certificate wallet: each row shows “Valid until …”, “Expires in 20 days” or “Missing”, with photo upload and reminders. Check WAH validity automatically before tasks that need climbing."],
+ehs_text:["seen","Commitment letter","A long Indonesian legal letter (citing Law No. 1/1970 on Work Safety).","A wall of serif text on a phone. The rest of the app is in English, and it's unclear how often it must be signed.","A 3-bullet summary + “Read full letter”. Sign once per period (e.g. yearly) with a clear “Signed on …” status."],
 d_steps:["inf","Job steps (real names)","The step names come from the onboarding slide: Download → Accept → Depart → Arrive → Execute → Complete. The layout is assumed.","Older reviews report steps getting stuck.","Save each step on the phone first. Auto-suggest Arrive using the site geofence. Show a pending-sync count."],
 d_fault:["inf","Fault + AI Detection","Assumes the alarm and the AI Detection result appear in the WO.",null,"Show the likely cause and needed parts at the top as a short brief."],
 d_site:["inf","Site + navigate","Links to route planning (real feature).",null,"Add access info: key holder, permit status (linked to Request Site Permit)."],
@@ -802,6 +877,10 @@ document.getElementById('tHot').onchange=e=>document.body.classList.toggle('hot'
 document.getElementById('tIss').onchange=e=>document.body.classList.toggle('issues',e.target.checked);
 document.body.classList.add('issues');
 document.getElementById('tOff').onchange=e=>{document.body.classList.toggle('offline',e.target.checked);if(!e.target.checked)pend=0;rs()};
+
+/* PG backup */
+(function(){const d=new Date(),z=n=>String(n).padStart(2,'0');document.getElementById('pgT').textContent=`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`})();
+document.getElementById('pgBtn').onclick=()=>toast('Next screen after START was not in screenshots');
 </script>
 </body>
 </html>
