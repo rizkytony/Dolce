@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1d2740">
 <title>Mateline X — UI Rebuild from Screenshots (sample)</title>
 <style>
 :root{
@@ -454,12 +458,104 @@ body.hot2 #phone2 [data-m]{outline:1px dashed rgba(124,92,255,.35);outline-offse
 .cmp-txt .row2:first-child{border:0;padding-top:0}
 .cmp-txt .k{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--ink3);padding-top:3px}
 @media (max-width:1100px){.cmp{grid-template-columns:242px 242px}.cmp-txt{grid-column:1/-1}}
+
+/* ===== tab 1: plugin screens added in v5 ===== */
+.sp-search{background:#fff;padding:14px 26px 10px;flex-shrink:0}
+.sp-search .lb{color:#888;font-size:14px;margin-bottom:10px}
+.sp-search .in{display:flex;align-items:center;gap:6px;border-bottom:1px solid #ccc;padding:6px 0;font-size:16px;color:#111}
+.sp-search .in .x{margin-left:auto;color:#888;font-size:16px}
+.sptabs{display:flex;overflow-x:auto;background:#fff;border-bottom:1px solid #ddd;flex-shrink:0}
+.sptabs::-webkit-scrollbar{height:0}
+.sptabs div{padding:12px 9px 9px;font-size:14px;color:#555;white-space:nowrap;cursor:pointer;border-bottom:3px solid transparent}
+.sptabs div.on{color:#111;border-bottom-color:#e5484d}
+.spp{display:none}.spp.on{display:block}
+.rec{background:#fff;padding:12px 16px;border-bottom:1px solid #ddd;font-size:13px;color:#666;line-height:1.75}
+.rec h5{font-size:15px;color:#111;display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.rec h5 span{color:#999;font-weight:400;font-size:12.5px;white-space:nowrap}
+.rec .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec b{color:#111}
+.navc{background:#fff;padding:12px 14px 4px;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+.navc h6{font-size:15px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.navc h6 span{font-size:11px;font-weight:400;display:flex;align-items:center;gap:4px}
+.navc h6 span i{width:16px;height:9px;border-radius:2px;display:inline-block}
+.navbars{display:flex;gap:5px;height:96px;align-items:flex-end;border-left:1px solid #999;border-bottom:1px solid #999;padding:0 4px}
+.navbars b{flex:1;height:100%;color:#fff;font-size:8.5px;font-weight:400;display:flex;align-items:center;justify-content:center}
+.navx{display:flex;justify-content:space-between;font-size:9px;color:#666;padding:3px 0 8px}
+.lt-cnt{background:#fff;padding:12px 16px 4px;color:#888;font-size:13px;flex-shrink:0}
+.lt-cnt div{font-size:15px;margin-top:4px;padding-bottom:8px;border-bottom:1px dashed #ccc}
+.sphs-top{margin:10px 12px;border-radius:16px;background:linear-gradient(120deg,#e8590c,#c2410c 70%,#8a2c0d);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sphs-top h3{font-size:20px}
+.sphs-top small{display:block;font-size:11px;opacity:.9;margin-top:4px}
+.sphs-top>span{border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.15);border-radius:14px;padding:6px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.sphs-sr{margin:0 12px;background:#fff;border-radius:12px;padding:6px 6px 6px 12px;display:flex;align-items:center;gap:8px;font-size:12px;color:#999;border:1px solid #f3e0d4}
+.sphs-sr b{margin-left:auto;background:#fff1e0;color:#333;border-radius:10px;padding:7px 10px;font-size:12px;white-space:nowrap}
+.sphs-ch{display:flex;gap:6px;margin:10px 12px}
+.sphs-ch span{border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:700;font-family:sans-serif}
+.sphs-c{margin:0 12px 12px;background:#fff1e3;border:1px solid #f6c9a8;border-left:4px solid #c2410c;border-radius:14px;padding:12px;cursor:pointer}
+.sphs-c h4{font-size:14px;color:#7c2d12;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.sphs-c h4 span{border:1px solid #f0a46e;border-radius:999px;color:#c2410c;font-size:10px;padding:3px 8px;letter-spacing:.05em}
+.sphs-part{border:1px dashed #f0a46e;border-radius:8px;padding:8px 10px;margin:10px 0;font-size:12px;color:#c2410c;letter-spacing:.04em}
+.sphs-part b{color:#7c2d12;margin-left:6px}
+.sphs-g{display:grid;grid-template-columns:1fr 1fr;background:#f7f8fa;border-radius:10px;overflow:hidden}
+.sphs-g div{padding:7px 9px;border-bottom:1px solid #eceef2;font-size:11.5px;color:#222;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sphs-g div:nth-child(odd){border-right:1px solid #eceef2}
+.sphs-g small{display:block;font-size:9px;color:#999;letter-spacing:.06em;font-weight:400;margin-bottom:2px}
+.sphs-c .more{display:flex;justify-content:space-between;font-size:12.5px;color:#333;padding-top:10px;border-top:1px dashed #f0c4a3;margin-top:10px}
+.dt-tabs{display:flex;background:#fff;font-size:14px;flex-shrink:0}
+.dt-tabs div{flex:1;text-align:center;padding:12px 0;color:#777;cursor:pointer}
+.dt-tabs div.on{color:#111}
+.dtc{background:#fff;margin:8px 10px;border:1px solid #ddd;border-radius:10px;padding:10px 12px;box-shadow:0 2px 0 #eee}
+.dtc h4{font-size:17px;font-weight:400;margin-bottom:6px}
+.dtc .r{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:3px 0;color:#888}
+.dtc .r span:last-child{color:#222;text-align:right;word-break:break-all}
+.evg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.evg div{aspect-ratio:4/3;border-radius:4px;background:linear-gradient(180deg,#1d3f8c 0 10%,#e63b3b 10% 14%,#f4f5f8 14%);font-size:9px;color:#556;display:flex;align-items:flex-end;justify-content:center;padding:4px;font-family:sans-serif;border:1px solid #ddd}
+.evg div.chat{background:linear-gradient(180deg,#0b3d2e,#1f5f45);color:#d6f5e6}
+.fe-tabs{display:flex;background:#fff;font-size:14px;flex-shrink:0}
+.fe-tabs div{flex:1;text-align:center;padding:13px 0;color:#555;cursor:pointer;border-bottom:2px solid transparent}
+.fe-tabs div.on{color:#111;border-bottom-color:#e5484d}
+.fe-row{background:#fff;padding:10px 16px 6px;font-size:13px;color:#222;flex-shrink:0}
+.fless{margin:0 14px 16px;border:1px solid #dfe3f5;border-radius:16px;text-align:center;padding:12px;color:#4f5bd5;font-family:sans-serif;font-weight:700;background:#fff;cursor:pointer}
+
+/* ===== tab 2 additions (v5) ===== */
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.n-spark{display:inline-flex;gap:2px;align-items:flex-end;height:14px;margin-right:6px;vertical-align:middle}
+.n-spark i{width:4px;background:#12965a;border-radius:1px}
+.n-spark i.bad{background:#d93636}
+.n-pinchk{margin-top:10px;background:#fff8e8;border:1px solid #f0d49a;border-radius:12px;padding:10px;font-size:12.5px;color:#7a4a00;line-height:1.45}
+.n-pinchk .n-b{height:40px;font-size:13px;flex:1;padding:0 8px}
+.n-pinok{margin-top:8px;font-size:12px;color:#0f6b40;font-weight:700}
+.n-preq{margin-top:4px}
+
+/* ===== full-screen app mode ===== */
+.fsbtn{background:#1f6fe5!important;color:#fff!important;border-color:#1f6fe5!important;font-weight:700}
+.fsdock,.fsfab{display:none}
+body.fs{overflow:hidden;background:#000;overscroll-behavior:none}
+body.fs .page{padding:0;max-width:none}
+body.fs .disclaimer,body.fs .tabs,body.fs .pane>h1,body.fs .pane>.sub,body.fs .controls,body.fs .panel{display:none!important}
+body.fs .pane.on .phone{position:fixed;top:0;bottom:0;left:0;right:0;margin:0 auto;width:100%;max-width:520px;height:auto;padding:0;border-radius:0;box-shadow:none;background:#000;z-index:1000;touch-action:manipulation}
+body.fs .pane.on .wrap{border-radius:0;padding-bottom:env(safe-area-inset-bottom,0px);-webkit-user-select:none;user-select:none}
+body.fs .pane.on .sbar{height:env(safe-area-inset-top,0px);padding:0;overflow:hidden}
+body.fs .pane.on .sbar>*{display:none}
+body.fs .scroll{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+body.fs *{-webkit-tap-highlight-color:transparent}
+body.fs .fsdock{display:flex;position:fixed;right:0;top:42%;z-index:1100;align-items:center}
+#fsMenuBtn{width:18px;height:54px;border:0;border-radius:10px 0 0 10px;background:rgba(20,22,28,.38);color:#fff;font-size:18px;cursor:pointer;padding:0}
+.fsmenu{display:none;position:absolute;right:28px;top:50%;transform:translateY(-50%);background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);padding:8px;width:230px}
+.fsmenu.open{display:block}
+.fsmenu b{display:block;font-size:11px;color:#8a93a6;letter-spacing:.06em;text-transform:uppercase;padding:6px 8px}
+.fsmenu button{display:block;width:100%;text-align:left;border:0;background:none;padding:12px 8px;font-size:14px;font-weight:600;border-radius:8px;cursor:pointer;color:#121826}
+.fsmenu button:hover{background:#f1f3f7}
+.fsfab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:900;border:0;border-radius:999px;background:#1f6fe5;color:#fff;font-weight:800;font-size:14px;padding:13px 18px;box-shadow:0 8px 20px rgba(31,111,229,.45);cursor:pointer}
+@media (max-width:920px){.fsfab{display:block}}
+body.fs .fsfab,body.p3 .fsfab{display:none!important}
+@media (max-width:440px){.page{padding:14px 8px 70px}.pane>.layout>.phone{width:100%;max-width:390px;height:780px;border-radius:40px;padding:8px}.pane>.layout>.phone>.wrap{border-radius:32px}}
 </style>
 </head>
 <body class="hot">
 <div class="page">
   <div class="disclaimer">
-    <b>Tab 1 is rebuilt from your 18 screenshots (Dec 2026). Tab 2 is a proposed concept with fictional data. Tab 3 compares them.</b> All personal and business data is replaced with placeholders (names, employee ID, phone, email, engineer accounts, vendor domains, site IDs and totals).
+    <b>Tab 1 is rebuilt from your 30 screenshots (Dec 2026). Tab 2 is a proposed concept with fictional data. Tab 3 compares them.</b> All personal and business data is replaced with placeholders (names, employee ID, phone, email, engineer accounts, vendor and tower-company names, site IDs and names, coordinates, addresses, serial numbers and totals).
     Screens marked <i>inferred</i> were not in the screenshots, so their layout is a guess. Icons and illustrations are simplified. For internal UX discussion only.
   </div>
   <nav class="tabs" id="tabs">
@@ -471,6 +567,7 @@ body.hot2 #phone2 [data-m]{outline:1px dashed rgba(124,92,255,.35);outline-offse
   <h1>Mateline X: field engineer app (rebuild)</h1>
   <p class="sub">Hover over any element to see what it is, the UX issue and a suggested improvement. Click to move through the app, the same way as on the phone.</p>
   <div class="controls">
+    <button class="toggle fsbtn" data-fs="1">⛶ Full screen (use on your phone)</button>
     <label class="toggle"><input type="checkbox" id="tHot" checked> Show hotspots</label>
     <label class="toggle"><input type="checkbox" id="tIss" checked> Mark UX issues</label>
     <label class="toggle"><input type="checkbox" id="tSample"> Fill “My tasks” with sample work orders (inferred)</label>
@@ -601,7 +698,7 @@ body.hot2 #phone2 [data-m]{outline:1px dashed rgba(124,92,255,.35);outline-offse
             <div class="tl" data-toast="Not in screenshots"><div class="c g"></div>Checklist</div>
             <div class="tl" data-n="tool_dev" data-x data-toast="Not in screenshots"><div class="c g"></div>checklist_u nrefactor_…</div>
             <div class="tl" data-toast="Not in screenshots"><div class="c" style="background:#fff;color:#c5197a;font-size:22px">💎</div>Diamon</div>
-            <div class="tl" data-n="tool_dup" data-x data-toast="Not in screenshots"><div class="c" style="background:#fff;color:#f08a24;font-size:22px">⚙</div>Request Sparepart</div>
+            <div class="tl" data-n="tool_dup" data-x data-go="sphs"><div class="c" style="background:#fff;color:#f08a24;font-size:22px">⚙</div>Request Sparepart</div>
             <div class="tl" data-go="ehs"><div class="c" style="background:#fff;font-size:22px">🏅</div>EHS</div>
             <div class="tl" data-n="tool_dup" data-x data-toast="Not in screenshots"><div class="c g"></div>FME Exam</div>
             <div class="tl" data-toast="Not in screenshots"><div class="c g"></div>CM Progress…</div>
@@ -731,21 +828,121 @@ body.hot2 #phone2 [data-m]{outline:1px dashed rgba(124,92,255,.35);outline-offse
         <div class="fnowo" data-n="fso_nowo" data-x>No assigned Work Orders.</div>
         <div class="mm">Main Menu</div>
         <div class="fgrid" data-n="fso_menu" data-x>
-          <div data-n="fso_acr" data-x data-toast="Not in screenshots"><i style="background:#e5f0ff">Aͦ</i>SIPRUS</div>
-          <div data-toast="Not in screenshots"><i style="background:#e5f0ff">📍</i>Location Tagging</div>
+          <div data-n="fso_acr" data-x data-go="siprus"><i style="background:#e5f0ff">Aͦ</i>SIPRUS</div>
+          <div data-go="loctag"><i style="background:#e5f0ff">📍</i>Location Tagging</div>
           <div data-go="ticket"><i style="background:#e5f0ff">📝</i>Escalate to TLP</div>
-          <div data-toast="Not in screenshots"><i style="background:#fff0e0">📦</i>Request Sparepart</div>
+          <div data-go="sphs" data-n="sphs_entry"><i style="background:#fff0e0">📦</i>Request Sparepart</div>
           <div data-toast="Not in screenshots"><i style="background:#f0e8ff">🪪</i>Request Site Permit</div>
           <div data-toast="Not in screenshots"><i style="background:#e2f7ef">📋</i>FME Exam</div>
           <div data-toast="Not in screenshots"><i style="background:#f0e8ff">🏢</i>FM Office</div>
-          <div data-toast="Not in screenshots"><i style="background:#fff0e0">👷</i>FM Engineer</div>
+          <div data-go="fmeng"><i style="background:#fff0e0">👷</i>FM Engineer</div>
           <div data-toast="Not in screenshots"><i style="background:#e2f7ef">☰</i>Site List</div>
           <div data-go="outage"><i style="background:#fde6e6">❗</i>Site Down</div>
           <div data-toast="Not in screenshots"><i style="background:#fff6d6">✅</i>JSA My To Do</div>
           <div data-go="pgb"><i style="background:#f0e8ff">🔋</i>PG Backup Pending Ticket</div>
           <div data-toast="Not in screenshots"><i style="background:#f0e8ff">⇄</i>Transfer Work Order</div>
         </div>
+        <div class="fless" data-toast="Collapses the menu (seen in screenshot)">Show Less ↑</div>
         <div style="text-align:center;padding:0 0 18px"><span data-go="tools" style="color:var(--blue);cursor:pointer;font-family:sans-serif;font-size:13px">‹ back to Tools</span></div>
+      </div>
+    </section>
+
+
+    <!-- ========== SIPRUS (site lookup) ========== -->
+    <section class="screen serif" id="s-siprus" style="background:#f4f4f4">
+      <div class="hdr cyan" data-n="sip_all" data-x><span class="bk" data-go="fso" style="position:absolute;left:14px;color:#1f7cf2">←</span><h2>Siprus</h2><span class="right" style="font-family:sans-serif;cursor:pointer" data-toast="Reloads the current tab">⟳Refresh</span></div>
+      <div class="sp-search" data-n="sip_search" data-x><div class="lb">Site ID</div><div class="in">🔍 01XXX0008 <span class="x">✕</span></div></div>
+      <div class="sptabs" id="sptabs" data-n="sip_tabs" data-x><div data-sp="nav">NAV</div><div data-sp="site" class="on">Site</div><div data-sp="alarm">Alarm</div><div data-sp="wo">WO</div><div data-sp="tt">TT</div><div data-sp="punch">Punc…</div><div data-sp="pg">PG</div><div data-sp="jsa">JSA</div><div data-sp="sap">SAP</div><div data-sp="rma">RMA</div></div>
+      <div class="scroll">
+        <div class="spp" data-spp="nav" data-n="sip_nav" data-x><div class="navc"><h6>NAV 01XXX0008 <span><i style="background:#1f6ff2"></i>2G</span></h6><div class="navbars"><b style="background:#1f6ff2">100%</b><b style="background:#1f6ff2">100%</b><b style="background:#1f6ff2">100%</b><b style="background:#1f6ff2">100%</b><b style="background:#1f6ff2">100%</b><b style="background:#1f6ff2">100%</b><b style="background:#1f6ff2">100%</b></div><div class="navx"><span>12-03</span><span>12-05</span><span>12-07</span><span>12-09</span></div></div><div class="navc"><h6>NAV 01XXX0008 <span><i style="background:#4ea800"></i>4G</span></h6><div class="navbars"><b style="background:#4ea800">100%</b><b style="background:#4ea800">100%</b><b style="background:#4ea800">100%</b><b style="background:#4ea800">100%</b><b style="background:#4ea800">100%</b><b style="background:#4ea800">100%</b><b style="background:#4ea800">100%</b></div><div class="navx"><span>12-03</span><span>12-05</span><span>12-07</span><span>12-09</span></div></div><div class="navc"><h6>NAV 01XXX0008 <span><i style="background:#4bb8d0"></i>5G</span></h6><p style="font-size:11px;color:#999;padding-bottom:10px">(5G chart continues below; not in the screenshot)</p></div></div>
+        <div class="spp on" data-spp="site">
+          <div class="rec" style="color:#aaa;font-size:12px;text-align:center;line-height:1.4">(the top of this tab was not in the screenshots)</div>
+          <div class="rec" data-n="sip_fme" data-x><h5>FM Engineer</h5>eng.one@vendor-a.example [offline] PM<br>eng.two@vendor-a.example [offline] PM<br>eng.three@vendor-a.example [offline] CME,TE<br>eng.four@vendor-a.example [busy] CME,TE<br>eng.five@vendor-a.example [online] CME,TE</div>
+          <div class="rec" data-n="sip_genset" data-x><h5>GENSET</h5></div>
+          <div class="rec" data-n="sip_power" data-x><h5>PLN</h5>KWH Record : 2350xx.75<br>Voltage 1 : 224.2<br>Voltage 2 : 216.7<br>Voltage 3 : 220.9<br>Load R : 8.34<br>Load S : 6.86<br>Load T : 4.07<br>MCB Capacity : 20<br>Phase : 3</div>
+          <div class="rec" data-n="sip_power"><h5>Rectifier</h5>Brand : Brand A<br>Type Module : Model R-4850<br>Module Qty : 5<br>DC Voltage : 53.5<br>Load (A) : 90.3</div>
+          <div class="rec" data-n="sip_power"><h5>Battery</h5>Number of Bank : 2<br>Bank 1 Brand : Brand A<br>Bank 1 Model : Lithium<br>Bank 1 Capacity : 150<br>Bank 2 Brand : Brand A<br>Bank 2 Model : Lithium<br>Bank 2 Capacity : 150<br>Status : 2 - 4H</div>
+        </div>
+        <div class="spp" data-spp="alarm"><div class="empty" data-n="sip_empty" style="padding:70px 0"><div class="ill">🔍</div>This tab was not in the screenshots</div></div>
+        <div class="spp" data-spp="wo">
+          <div class="rec" data-n="sip_wo" data-x><h5>1. CM <span>CM-20261201-000XXXXX</span></h5><div class="t">title: [SMALL HUB SITE] RAN-4G:GLT_SITE_NAME_X_…</div>current_phase: complete<br>operate_type: dispatch<br>wo_status: dispatched<br>fme_account: eng.six@vendor-b.example<br>fme_name: Engineer Six<br>associate_ticket : INC-20261201-000XXXXX<br>running_ticket : INC-20261201-000XXXXX<br>create_time: 2026-12-01 02:26:13</div>
+          <div class="rec" data-n="sip_wo"><h5>2. CM <span>CM-20261020-000XXXXX</span></h5><div class="t">title: [HYGIENE] RTWP</div>current_phase: complete<br>operate_type: dispatch<br>wo_status: dispatched<br>fme_account: eng.six@vendor-b.example<br>fme_name: Engineer Six<br>associate_ticket : INC-20261020-000XXXXX<br>running_ticket : INC-20261020-000XXXXX<br>create_time: 2026-10-20 16:22:41</div>
+        </div>
+        <div class="spp" data-spp="tt">
+          <div class="rec" data-n="sip_tt" data-x><h5>1. INC-20261201-000XXXXX</h5><div class="t">title: [SMALL HUB SITE] RAN-4G:GLT_SITE_NAME_X_…</div>associate_wo : CM-20261201-000XXXXX<br>alarm_id: 7116<br><div class="t">alarm_name: BASE STATION SERVICE PROBLEM-RSSI differe…</div>create_time: 2026-12-01 02:26:09</div>
+          <div class="rec" data-n="sip_tt"><h5>2. INC-20261020-000XXXXX</h5>title: [HYGIENE] RTWP<br>associate_wo : CM-20261020-000XXXXX<br>alarm_id:<br>alarm_name: [HYGIENE] RTWP<br>create_time: 2026-10-20 16:22:39</div>
+        </div>
+        <div class="spp" data-spp="punch"><div class="empty" data-n="sip_empty" style="padding:70px 0"><div class="ill">🔍</div>This tab was not in the screenshots</div></div>
+        <div class="spp" data-spp="pg"><div class="empty" data-n="sip_empty" style="padding:70px 0"><div class="ill">🔍</div>This tab was not in the screenshots</div></div>
+        <div class="spp" data-spp="jsa">
+          <div class="rec" data-n="sip_jsa" data-x><h5>1. JSA-20261119-000XXXXX</h5>order_status: completed<br>task_id: PM-20261101-000XXXXX<br>creator: user:eng.seven@vendor-a.example<br>create_time: 2026-11-19 10:37:10<br>current_phase_name:<br>current_operator:<br>cl_approver: awx1xxxxxx<br><div class="t">cl_approver_area: WXxxxxxx;aWXxxxxxxx;awx1xxxxxx;dwx129…</div></div>
+          <div class="rec" data-n="sip_jsa"><h5>2. JSA-20261119-000XXXXX</h5>order_status: completed<br>task_id: PM-20261101-000XXXXX<br>creator: user:eng.eight@vendor-a.example<br>create_time: 2026-11-19 09:17:17<br>current_phase_name:<br>current_operator:<br>cl_approver: awx1xxxxxx<br><div class="t">cl_approver_area: WXxxxxxx;aWXxxxxxxx;awx1xxxxxx;dwx129…</div></div>
+        </div>
+        <div class="spp" data-spp="sap">
+          <div class="rec" data-n="sip_sap" data-x><h5>1. SAP-20261208-000XXXXX</h5>Detail Activity: Survey Untuk Site RFI<br>TLP: TOWERCO A<br>Visitor: 3rd_vendorc_AName<br>Type: Operation<br>Phase: RTS Approval<br>ROH Status:<br>Status: running<br>Process: Pending for Approval<br>Creator: user:3rd_vendorc_AName<br>Create Time: 2026-12-08 00:27:56<br>Valid: 2026-12-08 07:26:12<br>Until: 2027-01-06 17:26:12</div>
+          <div class="rec" data-n="sip_sap"><h5>2. SAP-20261202-000XXXXX</h5>Detail Activity: Site Audit under Team X<br>TLP: TOWERCO A<br>Visitor: 3rd_vendorc_BName<br>Type: Operation<br>Phase: Access Site Logbook<br>ROH Status: <b style="color:#12965a">✅ Accept</b><br>Status: running<br>Process: In Progress<br>Creator: user:3rd_vendorc_BName<br>Create Time: 2026-12-02 07:13:35<br>Valid: 2026-12-02 07:12:13<br>Until: 2026-12-31 17:12:13</div>
+          <div class="rec"><h5>3. SAP-20261119-000XXXXX</h5><span style="color:#aaa">(cut off in the screenshot)</span></div>
+        </div>
+        <div class="spp" data-spp="rma"><div class="empty" data-n="sip_empty" style="padding:70px 0"><div class="ill">🔍</div>This tab was not in the screenshots</div></div>
+      </div>
+    </section>
+
+    <!-- ========== LOCATION TAGGING ========== -->
+    <section class="screen serif" id="s-loctag" style="background:#fff">
+      <div class="hdr cyan" data-n="loc_all" data-x><span class="bk" data-go="fso" style="position:absolute;left:14px;color:#1f7cf2">←</span><h2>Location Tagging</h2><span class="right" style="font-family:sans-serif;background:#f5962a;color:#fff;padding:9px 12px;right:0;cursor:pointer" data-toast="Create flow not in screenshots">Create</span></div>
+      <div class="lt-cnt" data-n="loc_cnt" data-x>Row || Total<div>10 || 2180</div></div>
+      <div class="csearch" style="font-family:sans-serif;border:0"><div>🔍 Site ID</div><span>Search</span></div>
+      <div class="scroll">
+        <div class="rec" data-n="loc_row" data-x><h5>1. 13XXX0562 <span>SITE_NAME_A_ST</span></h5>Location : Tengah Tower/Monopole<br>Description : Tower relokasi<br><b>Lat</b> : -6.92xxxxx <b>Lon</b> : 107.62xxxxx<br><span data-n="loc_off" data-x style="display:inline-block;padding-right:16px">CMDB Offset : 231 m</span><br>Create Operator : eng.a@vendor-b.example<br>Create Time : 2026-12-10 15:50:24</div>
+        <div class="rec" data-n="loc_row"><h5>2. 02XXX0072 <span>SITE_NAME_B_PL</span></h5>Location : Tengah Tower/Monopole<br>Description : Ok<br><b>Lat</b> : 1.76xxxxx <b>Lon</b> : 98.79xxxxx<br>CMDB Offset : 253 m<br>Create Operator : eng.b@vendor-b.example<br>Create Time : 2026-12-10 15:39:54</div>
+        <div class="rec" data-n="loc_row"><h5>3. 09XXX0299 <span>SITE_NAME_C_PL</span></h5>Location : Tengah Tower/Monopole<br>Description : LOKASI TIDAK SESUAI DENGAN TOWER<br><b>Lat</b> : -4.81xxxxx <b>Lon</b> : 105.47xxxxx<br>CMDB Offset : 6 m<br>Create Operator : eng.c@vendor-c.example<br>Create Time : 2026-12-10 15:19:24</div>
+        <div class="rec" data-n="loc_row"><h5>4. 13XXX0296 <span>SITE_NAME_D_ST</span></h5>Location : Tengah Tower/Monopole<br>Description : Lokasi Tidak Akurat<br><b>Lat</b> : -7.03xxxxx <b>Lon</b> : 107.98xxxxx<br>CMDB Offset : 207 m<br>Create Operator : eng.d@vendor-b.example</div>
+      </div>
+    </section>
+
+    <!-- ========== SPHS QUERY (spare parts) ========== -->
+    <section class="screen serif" id="s-sphs" style="background:#fdf6f1">
+      <div class="hdr black" style="border-bottom:0"><span class="bk" data-go="fso" style="position:absolute;left:14px;color:#1f7cf2">←</span><h2>Query Page</h2></div>
+      <div class="scroll">
+        <div class="sphs-top" data-n="sphs_hdr" data-x><div><h3>SPHS Query</h3><small>Search &amp; monitor sparepart / consumable orders</small></div><span data-n="sphs_cnt" data-x>10 / 18400</span></div>
+        <div class="sphs-sr" data-n="sphs_search" data-x>🔍 Search Order ID / SPHS ID / TT ID… <b>☰ Filters</b></div>
+        <div class="sphs-ch"><span style="background:#ffe8d1;color:#c2410c">Order: running ⓧ</span><span style="background:#fde2e2;color:#dc2626">Reset all</span></div>
+        <div class="sphs-c" data-n="sphs_card" data-x data-go="sphsd"><h4>DFSP-20261210-000XXXXX <span>RUNNING</span></h4>
+          <div class="sphs-part">PART: <b>FRGU</b></div>
+          <div class="sphs-g"><div><small>WO ID</small>-</div><div><small>TT ID</small>INC-20261210-000XXXXX</div><div><small>SITE ID</small>23XXX0095</div><div><small>REGION</small>REGION C</div><div><small>SPAREPART ID</small>SP-20261210-000XXXXX</div><div><small>ID RMA</small>-</div><div><small>CIRCLE</small>CIRCLE X</div><div><small>PHASE</small>Draft Handling</div><div><small>SPHS STATUS</small>Review</div><div><small>SEVERITY</small>Minor</div></div>
+          <div class="more">Tap to view details <span>›</span></div></div>
+        <div class="sphs-c" data-n="sphs_card" data-go="sphsd"><h4>DFSP-20261210-000XXXXX <span>RUNNING</span></h4>
+          <div class="sphs-part">PART: <b>FSMF</b></div>
+          <div class="sphs-g"><div><small>WO ID</small>-</div><div><small>TT ID</small>INC-20261210-000XXXXX</div><div><small>SITE ID</small>02XXX0040</div><div><small>REGION</small>REGION A</div></div>
+          <div class="more">Tap to view details <span>›</span></div></div>
+      </div>
+    </section>
+
+    <!-- ========== SPARE-PART DETAIL TICKET ========== -->
+    <section class="screen serif" id="s-sphsd" style="background:#fff">
+      <div class="hdr black" style="border-bottom:0"><span class="bk" data-go="sphs" style="position:absolute;left:14px;color:#1f7cf2">←</span><h2>Detail Ticket</h2></div>
+      <div class="dt-tabs" data-n="sd_tabs"><div class="on">Basic Information</div><div data-toast="Workflow Details not in screenshots">Workflow Details</div></div>
+      <div class="scroll">
+        <div class="dtc" data-n="sd_basic"><h4>Basic Information</h4><div class="r"><span>TT ID</span><span>INC-20261210-000XXXXX</span></div><div class="r"><span>WO ID</span><span>-</span></div><div class="r"><span>Site ID</span><span>23XXX0095</span></div><div class="r"><span>Site Name</span><span>23XXX0095_SITE_NAME_EP</span></div><div class="r"><span>Circle</span><span>CIRCLE X</span></div><div class="r"><span>Region Name</span><span>REGION C</span></div><div class="r"><span>DFSP ID</span><span>DFSP-20261210-000XXXXX</span></div><div class="r"><span>Status ticket DFSP</span><span>Draft Handling</span></div></div>
+        <div class="dtc" data-n="sd_sp"><h4>Sparepart Ticket Information</h4><div class="r"><span>SP ID</span><span>SP-20261210-000XXXXX</span></div><div class="r"><span>Status SP ticket</span><span>Review</span></div><div class="r"><span>IDDPC</span><span>-</span></div></div>
+        <div class="dtc" data-n="sd_fme" data-x><h4>FME Information</h4><div class="r"><span>Name</span><span>undefined</span></div><div class="r"><span>FME Account</span><span>undefined</span></div></div>
+        <div class="dtc" data-n="sd_cons" data-x><h4>Consignee Information</h4><div class="r"><span>Name</span><span>Consignee Name .</span></div><div class="r"><span>Email Address</span><span></span></div><div class="r"><span>Phone</span><span></span></div></div>
+        <div class="dtc" data-n="sd_dop" data-x><h4>DOP Information</h4><div class="r"><span>DOP</span><span>Jl. Example No. 20B, District X, City Y, Province Z 70xxx</span></div><div class="r"><span>DOP City</span><span>City Y</span></div><div class="r"><span>State</span><span>Province Z</span></div><div class="r"><span>Address</span><span>Jl. Example No. 20B, District X, City Y…</span></div></div>
+        <div class="dtc" data-n="sd_part"><h4>Request Part Information</h4><div class="r"><span>Part Item</span><span>472956A</span></div><div class="r"><span>Part Name</span><span>FRGU</span></div><div class="r"><span>Vendor</span><span>VENDOR-N</span></div><div class="r"><span>Domain Vendor</span><span>RAN</span></div><div class="r"><span>Service Type</span><span>SPHS</span></div><div class="r"><span>Qty</span><span>1</span></div><div class="r"><span>Unit</span><span>PCS</span></div><div class="r"><span>Is Consumable</span><span>N</span></div><div class="r"><span>Consumable Category</span><span>Proprietary</span></div><div class="r"><span>Apply Faulty SN</span><span>K91xxxxxxx</span></div></div>
+        <div class="dtc" data-n="sd_evid" data-x><h4>Evidence</h4><div class="evg"><div>EMS alarm list</div><div>EMS board view</div><div>EMS board view</div><div>EMS board view</div><div>EMS board view</div><div>EMS board view</div><div class="chat">chat screenshot</div></div></div>
+      </div>
+    </section>
+
+    <!-- ========== FM ENGINEER ========== -->
+    <section class="screen serif" id="s-fmeng" style="background:#fff">
+      <div class="hdr cyan"><span class="bk" data-go="fso" style="position:absolute;left:14px;color:#1f7cf2">←</span><h2>FM Engineer</h2></div>
+      <div class="fe-tabs" data-n="fe_tabs"><div class="on">Last 30 Days</div><div data-toast="Today view not in screenshots">Today</div></div>
+      <div class="fe-row" data-n="fe_cnt" data-x>Row || Total : 10 || 2150</div>
+      <div class="csearch" style="font-family:sans-serif;border:0"><div>🔍 FME / FMO</div><span>Search</span></div>
+      <div class="scroll">
+        <div class="rec" data-n="fe_funnel" data-x><h5><span data-n="fe_who" data-x style="color:#111;font-size:15px;font-weight:700">1. eng.a@vendor-c.example</span><span>offline</span></h5>FMO : AREA 1<br>Full Name : Engineer A<br>Skills : PM,TE<br>Task Type : CM,PM,PLM<br>WO Dispatched : 205<br>WO Rejected : 148 - 72.2%<br>WO Canceled : 0 - 0%<br>WO Accepted : 56 - 27.3%<br>WO Departed : 45 - 22.0%<br>WO Arrived : 43 - 21.0%<br>WO Completed : 37 - 18.0%</div>
+        <div class="rec" data-n="fe_funnel"><h5>2. eng.b@vendor-d.example <span>offline</span></h5>FMO : AREA 2<br>Full Name : Engineer B<br>Skills : PM,TE<br>Task Type : CM,PM,PLM<br>WO Dispatched : 180<br>WO Rejected : 122 - 67.8%<br>WO Canceled : 0 - 0%<br>WO Accepted : 7 - 3.9%<br>WO Departed : 6 - 3.3%<br>WO Arrived : 6 - 3.3%<br>WO Completed : 4 - 2.2%</div>
+        <div class="rec"><h5>3. eng.c@vendor-c.example <span>offline</span></h5>FMO : AREA 3<br>Full Name : Engineer C<br>Skills : CME,TE<br><span style="color:#aaa">(cut off in the screenshot)</span></div>
       </div>
     </section>
 
@@ -867,6 +1064,7 @@ body.hot2 #phone2 [data-m]{outline:1px dashed rgba(124,92,255,.35);outline-offse
         <button data-s="outage">Outage stats</button><button data-s="fme">FME Mgmt</button><button data-s="rna">RNA</button>
         <button data-s="fso">FSO Tools</button><button data-s="ticket">TLP ticket</button><button data-s="claim">Battery claim</button><button data-s="bot">BOT ticket</button>
         <button data-s="pgb">PG Backup</button><button data-s="ehs">EHS Commitment</button>
+        <button data-s="siprus">Siprus (site lookup)</button><button data-s="loctag">Location tagging</button><button data-s="sphs">Spare-part query</button><button data-s="sphsd">Spare-part detail</button><button data-s="fmeng">FM Engineer</button>
         <button data-s="detail" class="inf">Task detail (inferred)</button>
       </div>
     </div>
@@ -877,11 +1075,13 @@ body.hot2 #phone2 [data-m]{outline:1px dashed rgba(124,92,255,.35);outline-offse
     <div class="pc find">
       <h3>Top findings from the real screens</h3>
       <ol>
-        <li><b>A super-app made of separate plugins.</b> At least 6 visual styles (navy core, red FSO Tools, cyan claim/BOT, black ticket, white serif PG Backup, blue-gradient EHS), serif and sans fonts, and mixed English and Indonesian text.</li>
+        <li><b>Siprus already shows everything about one site</b> (availability, power, engineers, alarms, WO, TT, punch list, PG, JSA, permits, RMA). The site-first idea mostly <b>reuses data that already exists</b>.</li>
+        <li><b>A super-app made of separate plugins.</b> At least 7 visual styles (navy core, red FSO Tools, cyan claim/BOT/Siprus, black ticket, white serif PG Backup, blue-gradient EHS, orange-card spare-part query), serif and sans fonts, and mixed English and Indonesian text.</li>
         <li><b>Home is built for managers, not engineers.</b> It shows network KPIs, and an engineer's tasks are hidden in Tools → “wfmtask”.</li>
         <li><b>Too many entry points:</b> 28 tools plus 13 FSO menu items, with duplicates (Request Sparepart, FME Exam), developer names (c_checklist_custom, checklist_unrefactor_…) and grey placeholder icons.</li>
         <li><b>Empty states don't explain anything:</b> “--%”, “NA”, “No data”, “Data Not Available”. Is it no work, no permission, or a sync failure?</li>
-        <li><b>Data quality:</b> alarms dated 2163, empty Site/BTS fields, emails used as engineer names.</li>
+        <li><b>Data quality:</b> alarms dated 2163, empty Site/BTS fields, emails used as engineer names, raw database fields (current_phase, wo_status, cl_approver), “FME Name: undefined”, and CMDB site pins 200+ m off (about 2,200 manual location tags).</li>
+        <li><b>Dispatch funnel (FM Engineer):</b> in the sample about 70% of dispatched WOs are rejected and under 20% completed. Worth confirming what “rejected” counts.</li>
         <li><b>Layout bugs:</b> truncated labels (“Site discon…”, “Current M…”) and Quick Entry text overlapping its icons.</li>
         <li><b>Forms don't reuse data the app already has:</b> EHS asks for name, office and supervisor; PG Backup requires a Task ID with no picker; the genset ID must be typed.</li>
       </ol>
@@ -890,6 +1090,7 @@ body.hot2 #phone2 [data-m]{outline:1px dashed rgba(124,92,255,.35);outline-offse
         <li>Route planning, alarm query (active and history), offline mode with a Download step</li>
         <li>Intelligent filling from history, prefilled site and engineer info in tickets</li>
         <li>Spare-part request, site-permit request, JSA/EHS safety, escalate to TLP, AI Detection filter</li>
+        <li>Site power data (mains, rectifier, battery), permit validity, a location-correction workflow, spare-part tracking with evidence, and a per-engineer WO funnel</li>
       </ul>
     </div>
   </div>
@@ -901,8 +1102,9 @@ body.hot2 #phone2 [data-m]{outline:1px dashed rgba(124,92,255,.35);outline-offse
   <!-- ================================================================== -->
   <div class="pane" id="pane2">
   <h1>Proposed: site-first Mateline X (concept)</h1>
-  <p class="sub">The engineer works on a <b>site</b>. Every job at that site (CM, PM, PG backup, battery claim…) sits inside it as a task. Tickets stay in OWS for SLA, KPI and billing, and appear only as small references.<br>Try the flow: <b>Navigate &amp; depart → I've arrived → open the CM task → complete it → Leave site.</b> All data is fictional.</p>
+  <p class="sub">The engineer works on a <b>site</b>. Every job at that site (CM, PM, PG backup, battery claim…) sits inside it as a task. Tickets stay in OWS for SLA, KPI and billing, and appear only as small references.<br>Try the flow: <b>Navigate &amp; depart → I've arrived → open the CM task → complete it → Leave site.</b> All data is fictional.<br><b>New from your latest screenshots:</b> pin check on arrival, power / availability / team on the site page, and a parts request inside the CM task.</p>
   <div class="controls">
+    <button class="toggle fsbtn" data-fs="2">⛶ Full screen (use on your phone)</button>
     <label class="toggle"><input type="checkbox" id="tHot2"> Show hotspots</label>
     <label class="toggle"><input type="checkbox" id="tOff2"> Simulate no signal</label>
     <button class="toggle" id="reset2">↺ Reset demo</button>
@@ -964,15 +1166,25 @@ body.hot2 #phone2 [data-m]{outline:1px dashed rgba(124,92,255,.35);outline-offse
           <div class="n-al" style="opacity:.75"><span class="n-sev" style="background:#12965a"></span><div style="flex:1"><b>Optical alarm</b> <span class="nc ok">Cleared</span><div class="tm2">Transport · cleared 2 h ago</div></div></div>
         </div>
         <div class="n-segpane" data-pane="assets">
+          <div class="n-card" style="margin-top:8px" data-m="power"><div class="n-ct">Power <span class="nc crit">Mains off since 08:47</span></div>
+            <div class="n-row" style="border-top:0"><span>Mains (PLN)</span><span>3-phase · 20 A MCB · <b style="color:#b42318">off</b></span></div>
+            <div class="n-row"><span>Batteries</span><span>2 × 150 Ah lithium · <b style="color:#9a5b00">≈2 h left</b></span></div>
+            <div class="n-row"><span>Rectifier</span><span>5 modules (1 faulty) · 53.5 V · 90 A</span></div>
+            <div class="n-row"><span>Genset on site</span><span>None · bring a portable one</span></div>
+          </div>
           <div class="n-card" style="margin-top:8px" data-m="assets"><div class="n-ct">Equipment at this site <small>tap for history</small></div>
-            <div class="n-row"><span>Rectifier R-4850 ×3</span><span style="color:#b42318">Module 2 fault</span></div>
+            <div class="n-row"><span>Rectifier R-4850 ×5</span><span style="color:#b42318">Module 2 fault</span></div>
             <div class="n-row"><span>Lithium battery ×2</span><span style="color:#9a5b00">SOH 68% · claim open</span></div>
             <div class="n-row"><span>RRU 4G ×3</span><span style="color:#b42318">Down</span></div>
-            <div class="n-row"><span>Genset</span><span>None · bring portable</span></div>
             <div class="n-row"><span>Tower</span><span>42 m · work at height</span></div>
           </div>
         </div>
         <div class="n-segpane" data-pane="history">
+          <div class="n-card" style="margin-top:8px" data-m="nav7"><div class="n-ct">Availability · last 7 days <small>target 99.5%</small></div>
+            <div class="n-row" style="border-top:0"><span>2G</span><span><span class="n-spark"><i style="height:100%"></i><i style="height:100%"></i><i style="height:100%"></i><i style="height:100%"></i><i style="height:100%"></i><i style="height:100%"></i><i style="height:100%"></i></span>100%</span></div>
+            <div class="n-row"><span>4G</span><span style="color:#b42318"><span class="n-spark"><i style="height:100%"></i><i style="height:100%"></i><i style="height:100%"></i><i style="height:100%"></i><i style="height:100%"></i><i style="height:100%"></i><i class="bad" style="height:45%"></i></span>96.1% · down today</span></div>
+            <div class="n-row"><span>5G</span><span><span class="n-spark"><i style="height:100%"></i><i style="height:100%"></i><i style="height:100%"></i><i style="height:100%"></i><i style="height:100%"></i><i style="height:100%"></i><i style="height:100%"></i></span>100%</span></div>
+          </div>
           <div class="n-card" style="margin-top:8px" data-m="history2"><div class="n-ct">Past visits <span class="nc warn">Repeat fault</span></div>
             <div class="n-row"><span>12 Nov · CM</span><span>Rectifier alarm · module reset</span></div>
             <div class="n-row"><span>02 Oct · PM</span><span>Quarterly PM · done</span></div>
@@ -983,9 +1195,14 @@ body.hot2 #phone2 [data-m]{outline:1px dashed rgba(124,92,255,.35);outline-offse
         <div class="n-access" data-m="access"><h4>Access &amp; safety <span class="nc ok">Permit approved</span></h4>
           <div class="n-row"><span>Key holder</span><span>Landlord <button class="n-call" data-toast2="Calling key holder…">📞 Call</button></span></div>
           <div class="n-row"><span>Access hours</span><span>24 h</span></div>
-          <div class="n-row"><span>Permit</span><span>SP-2612-033 · valid today</span></div>
+          <div class="n-row"><span>Site permit (TowerCo A)</span><span>✓ Approved · valid to 31 Dec</span></div>
           <div class="n-row"><span>Hazards</span><span>Work at height · high voltage</span></div>
           <div class="n-row"><span>Notes</span><span>Gate code by phone · guard dog</span></div>
+        </div>
+        <div class="n-access" style="margin-top:0" data-m="team"><h4>Team nearby <small style="font-weight:500;color:#5a6478;font-size:11.5px">cluster South-3</small></h4>
+          <div class="n-row"><span><i class="dot" style="background:#12965a"></i>Engineer B · CME, TE</span><span>2.1 km <button class="n-call" data-toast2="Calling Engineer B…">📞</button></span></div>
+          <div class="n-row"><span><i class="dot" style="background:#e58a00"></i>Engineer C · busy at JKT-0412</span><span>6 km <button class="n-call" data-toast2="Calling Engineer C…">📞</button></span></div>
+          <div class="n-row"><span><i class="dot" style="background:#b7c0d1"></i>Engineer D · PM</span><span>offline · 2 h</span></div>
         </div>
       </div>
       <div class="n-foot" id="siteFoot" data-m="visitbtn"></div>
@@ -1007,6 +1224,10 @@ body.hot2 #phone2 [data-m]{outline:1px dashed rgba(124,92,255,.35);outline-offse
           <div class="n-chk first" data-req><span class="bx"></span>Check rectifier alarms on the controller</div>
           <div class="n-chk" data-req><span class="bx"></span>Replace faulty module · scan new serial</div>
           <div class="n-chk" data-req><span class="bx"></span>Verify 4G cells back on air <span class="n-live">live check</span></div>
+        </div>
+        <div class="n-card" data-m="parts"><div class="n-ct">Parts <small>from the brief and site history</small></div>
+          <div class="n-row" style="border-top:0"><span>R-4850 rectifier module</span><span style="color:#12965a">2 in your van ✓</span></div>
+          <div class="n-pbox" id="partBox"></div>
         </div>
         <div class="n-card" data-m="photos"><div class="n-ct">Photos <small>auto-tagged: site · GPS · time</small></div>
           <div class="n-ph"><div class="on"><span class="ico">📷</span>Before ✓</div><div data-req><span class="ico">📷</span>After</div><div data-req><span class="ico">🏷️</span>Serial label</div><div><span class="ico">🗄️</span>Cabinet<br>(optional)</div></div>
@@ -1131,6 +1352,13 @@ body.hot2 #phone2 [data-m]{outline:1px dashed rgba(124,92,255,.35);outline-offse
         <li><b>Full context in one place:</b> alarms, assets, history, access and permit lead to better first-time fixes.</li>
         <li><b>Mateline already has the data:</b> Site ID is on every form, and alarms, site list and permits already exist as tools.</li>
       </ul>
+      <h4>New evidence from your latest screenshots</h4>
+      <ul>
+        <li><b>The data is already joined by site.</b> Siprus shows availability, power, engineers, alarms, WO, TT, punch list, PG, JSA, permits and RMA for one Site ID. Step 1 of the roll-out is mostly front-end work.</li>
+        <li><b>Pushing tickets one by one looks noisy.</b> In the FM Engineer sample, about 70% of dispatched WOs are rejected and under 20% are completed. If “rejected” means declined, assigning work by site/cluster should help. Please confirm what it counts.</li>
+        <li><b>Site pins are often wrong.</b> About 2,200 location tags, many 200+ m off the CMDB. Clean pilot-site pins first, and add the pin check at arrival.</li>
+        <li><b>Part requests leave the app.</b> Evidence is PC and chat screenshots, and the requester shows as “undefined”. Request parts from the task instead.</li>
+      </ul>
       <h4>Watch-outs</h4>
       <ul>
         <li><b>Priority must follow the most urgent task (SLA)</b>, not alphabetical or route order.</li>
@@ -1172,6 +1400,10 @@ body.hot2 #phone2 [data-m]{outline:1px dashed rgba(124,92,255,.35);outline-offse
       <tr><td>Closing</td><td class="bad">Complete button per WO</td><td class="good">Leave-site check: live alarm clear, pending tasks, uploads, AI report</td><td class="srcc">Salesforce post-work summary + Mateline's own alarm data</td></tr>
       <tr><td>Tools</td><td class="bad">28 + 13 icons, developer names, duplicates</td><td class="good">~22 tools grouped by job stage; manager tools by role</td><td class="srcc">Maximo, ServiceTitan</td></tr>
       <tr><td>Safety &amp; certificates</td><td class="bad">EHS form, retype name, accordions without status</td><td class="good">Certificate wallet with expiry, auto check before work at height</td><td class="srcc">SafetyCulture Credentials</td></tr>
+      <tr><td>Site information</td><td class="bad">Siprus: exact Site ID, 10 abbreviated tabs, raw field names, numbers without units</td><td class="good">Site page: open work first, power and permit in plain words, team nearby</td><td class="srcc">Mateline's own Siprus data; Sitetracker; Maximo</td></tr>
+      <tr><td>Spare parts</td><td class="bad">Separate query of all orders; requester “undefined”; evidence as PC and chat screenshots</td><td class="good">Request inside the task: suggested part, scanned SN, alarm evidence attached</td><td class="srcc">ServiceTitan, Maximo</td></tr>
+      <tr><td>Site location</td><td class="bad">Separate tagging tool; CMDB pins often 200+ m off</td><td class="good">Pin check at arrival, sent to CMDB approval</td><td class="srcc">Sitetracker geofencing, ArcGIS Field Maps</td></tr>
+      <tr><td>Dispatch</td><td class="bad">WOs pushed one by one; sample: ≈70% rejected, under 20% completed</td><td class="good">Work follows site/cluster ownership; accept the visit, not each ticket</td><td class="srcc">Sitetracker, Dynamics 365 scheduling (confirm in the pilot)</td></tr>
       <tr><td>Look &amp; language</td><td class="bad">6 header styles, 2 fonts, English/Indonesian mixed</td><td class="good">One design system, one language setting, outdoor contrast</td><td class="srcc">—</td></tr>
       <tr><td>Taps to start the most urgent job</td><td class="bad">≈6: Home → Tools → wfmtask → WO → Download/Accept → Depart <i>(estimate)</i></td><td class="good">1: “Navigate &amp; depart”</td><td class="srcc">Measure in the pilot</td></tr>
     </table></div>
@@ -1182,12 +1414,22 @@ body.hot2 #phone2 [data-m]{outline:1px dashed rgba(124,92,255,.35);outline-offse
       <div><b>Assignment → depart time</b>One-tap start from “Today”</div>
       <div><b>Admin minutes per visit</b>Prefill, voice, photo checklist</div>
       <div><b>PM compliance</b>“Nearby overdue” suggestions</div>
+      <div><b>WO rejection rate</b>Should fall when work follows site ownership</div>
+      <div><b>Sites with pin offset &gt; 100 m</b>Pin check at arrival fixes them over time</div>
     </div>
     <div id="cmpList"></div>
   </div><!-- /pane3 -->
 
 </div>
 
+<button class="fsfab" id="fsfab">⛶ Full screen</button>
+<div class="fsdock" id="fsdock"><button id="fsMenuBtn" aria-label="Prototype menu">⋮</button>
+  <div class="fsmenu" id="fsmenu"><b>Prototype</b>
+    <button data-fsact="switch">⇄ Switch to <span id="fsOther">proposed</span></button>
+    <button data-fsact="reset">↺ Restart demo</button>
+    <button data-fsact="exit">✕ Exit full screen</button>
+  </div>
+</div>
 <script>
 const SRC={seen:["Seen in screenshots","var(--c-seen)"],inf:["Inferred","var(--c-inf)"]};
 const N={
@@ -1240,7 +1482,40 @@ fso_hdr:["seen","FSO TOOLS plugin header","Red–orange gradient, its own logo, 
 fso_user:["seen","User card with roles and account expiry","Shows ADMIN, DISP and FME roles and the account expiry date.",null,"Good. Warn 14 days before expiry so the engineer isn't locked out in the field."],
 fso_nowo:["seen","“No assigned Work Orders.”","A second work-order list inside FSO Tools.","There are now two places for work orders: wfmtask and FSO Tools. Which one is the truth?","Keep a single task inbox. FSO priority rules can feed into it."],
 fso_menu:["seen","FSO Main Menu (13 items)","Location Tagging, Escalate to TLP, Request Sparepart, Request Site Permit, Site Down, JSA, Transfer WO and more.","Overlaps the Tools grid. Engineers must remember which menu holds what.","Fold these into the job flow (e.g. “Request permit” inside the WO before Depart)."],
-fso_acr:["seen","SIPRUS","An unexplained acronym.","New engineers can't guess what it is.","Add a subtitle under acronyms."],
+fso_acr:["seen","SIPRUS","Opens Siprus, the site lookup (tap it).","An unexplained acronym. New engineers can't guess that it means “everything about a site”.","Name it by what it does, such as “Site info”, or better, make it the engineer's site page."],
+sphs_entry:["inf","Request Sparepart → SPHS Query","I linked this to the spare-part query screen from your screenshots. The real entry point was not visible.",null,"Tell me if the query page is reached from somewhere else."],
+sip_all:["seen","Siprus: everything about one site","Type one Site ID and see 10 record types joined: NAV (availability), Site (power, engineers), Alarm, WO, TT, Punch list, PG, JSA, SAP (site access permit) and RMA. <b>This is already a site-first view of the data.</b>","Built as a lookup for admins: cyan header with serif font (another style), raw field names, nothing to act on, and 2 levels deep (Tools → FSO Tools → SIPRUS).","Use the same data to build the engineer's site page (tab 2): open work first, power and permit in plain words, actions inline. Roll-out step 1 then becomes mostly front-end work."],
+sip_search:["seen","Search by exact Site ID","One text field. The engineer must know and type the full ID (e.g. 01XXX0008).","No recent sites, no “near me”, no search by site name, no scan of the site label.","Search by ID or name fragment, show recent and nearby sites (GPS), scan the site QR label."],
+sip_tabs:["seen","10 tabs of abbreviations","NAV · Site · Alarm · WO · TT · Punc… · PG · JSA · SAP · RMA, scrolled sideways. Tap them.","Jargon and a cut-off label (“Punc…”). No counts, so you open every tab to find out if anything is open. RMA is off-screen.","4 groups with counts, open items first: Work (WO, TT, punch list, PG) · Health (alarms, availability) · Access &amp; safety (permit, JSA) · Parts (RMA)."],
+sip_nav:["seen","NAV: network availability, 7 days","One bar chart per technology (2G, 4G, 5G), each bar labelled 100%.","Three full-width charts to say “all 100%”. A tooltip covers the bars, and you scroll a lot to reach anything else.","One line: “Availability 7 days: 2G 100% · 4G 100% · 5G 100%”. Expand only when a day dips below target."],
+sip_fme:["seen","Engineers for this site","Accounts with status ([offline] / [busy] / [online]) and skills (PM, CME, TE).","Email addresses instead of names. No call or chat button, no distance, no last-seen time.","Names, status dot, distance and a call button. Useful for help or handover (tab 2: “Team nearby”)."],
+sip_genset:["seen","GENSET (empty)","The heading is shown with nothing under it.","Empty is ambiguous: no genset at this site, or no data?","Say it: “No genset at this site. Bring a portable one.” Use it in the PG backup task."],
+sip_power:["seen","Power: PLN, rectifier, battery","Mains meter, voltage and load per phase, MCB size, rectifier modules, DC voltage and load, battery banks and capacity.","Numbers without units (Load R 8.34: amps or kW?), no normal range, and “Status : 2 - 4H” is cryptic.","Units and plain words: “Batteries 2 × 150 Ah lithium · backup ≈ 2–4 h · load 90 A”. Show it on the site page and use it to estimate time left in a mains failure."],
+sip_wo:["seen","WO tab: database fields","Each WO lists title, current_phase, operate_type, wo_status, fme_account, fme_name, associate_ticket, running_ticket and create_time.","Raw snake_case field names. Title cut off. “current_phase: complete” next to “wo_status: dispatched” contradict each other. Open and closed WOs are mixed. Tapping does nothing.","Human labels and one status chip, open WOs first, tap to open the WO."],
+sip_tt:["seen","TT tab: tickets","Each ticket shows title, associate_wo, alarm_id, alarm_name and create_time.","Repeats the WO tab (one ticket per WO here). alarm_id is empty on one; the alarm name is cut off.","Merge ticket and WO into one work item, with the ticket number as a small reference."],
+sip_jsa:["seen","JSA tab: job safety analyses","JSA records linked to PM tasks, with creator and approver.","Empty fields still shown (current_phase_name, current_operator). Approvers appear as staff IDs (awx…) in a cut-off list.","Show approver names and hide empty fields. Better: the JSA is a step inside the task (tab 2)."],
+sip_sap:["seen","SAP tab: site access permits","Permits from the tower provider (TLP): activity, visitor, phase, ROH status, valid from and until. Rich and useful.","Three overlapping statuses (Phase: RTS Approval · Status: running · Process: Pending for Approval). Visitor shown as an account name. Dates without “expires in 23 days”.","One chip (“Pending approval” / “Valid until 31 Dec”) on the site page before departure, with a Request button when none is valid."],
+sip_empty:["inf","Tab not captured","This tab exists in the app but was not in your screenshots.",null,"Send a screenshot if you want it rebuilt."],
+loc_all:["seen","Location Tagging: fixing site GPS pins","Engineers record where the tower really is. The list shows site, position, description, coordinates and the offset from the CMDB position.","A separate tool, with a cyan header and an orange Create button (another style).","Ask at arrival instead: if GPS is far from the saved pin, offer “Update pin here” in one tap (tab 2)."],
+loc_cnt:["seen","Row || Total: 10 || 2180","How many tags exist and how many are shown.","Developer-style label. More important: about 2,200 corrections means many CMDB site positions are wrong.","“Showing 10 of 2,180”. Track “sites with pin offset over 100 m” as a data-quality KPI."],
+loc_row:["seen","A location tag","Site ID and name, position (“Tengah Tower/Monopole”), free-text description, lat/lon, CMDB offset, creator and time.","Free text contradicts the numbers: “Ok” with a 253 m offset, “location doesn't match the tower” with 6 m. No map, and no status (approved? applied to CMDB?).","A mini map with both pins, a reason picked from a list, and a status: Waiting approval → Applied to CMDB."],
+loc_off:["seen","CMDB Offset: 231 m","Distance between the tagged position and the CMDB position.","Offsets of 200+ m are common in the sample. A 100 m geofence for automatic arrival would fail at these sites.","Fix pins for pilot sites before relying on geofence arrival, and let the engineer confirm arrival when the pin is far off."],
+sphs_hdr:["seen","SPHS Query: spare-part orders","Search and monitor spare-part and consumable orders. Orange gradient card, modern card layout.","A modern design, but yet another style (black header plus orange cards).","Use this card style as a starting point for one shared design system."],
+sphs_cnt:["seen","10 / 18400","All orders in the system, 10 shown.","An engineer doesn't need 18,000 orders. The default isn't “my requests” or “this site”.","Default filter: My requests, then This site. Group by status: Waiting · On the way · Delivered."],
+sphs_search:["seen","Search by Order / SPHS / TT ID","Search plus a Filters button and removable filter chips.","Search needs an ID the engineer rarely remembers.","Search by site, part name or serial number. The filter chips are good: keep them."],
+sphs_card:["seen","Order card (tap it)","Order ID, RUNNING chip, part name, then a 10-field grid (WO ID, TT ID, site, region, spare-part ID, RMA ID, circle, phase, status, severity).","Three statuses at once (RUNNING · Phase: Draft Handling · SPHS status: Review). WO ID is “-”, so the part isn't linked to the job.","Show the request inside the task and on the site page: “FRGU · in review · requested 10 Dec”, one status, linked to the WO."],
+sd_tabs:["seen","Basic Information / Workflow Details","Two tabs. Workflow Details was not in the screenshots.",null,"Show the workflow as a short timeline at the top: Requested → Reviewed → Shipped → Delivered."],
+sd_basic:["seen","Basic information","Ticket, WO, site, circle, region, order ID and status.","WO ID is “-” again.","Link every part request to the WO/task it is for."],
+sd_sp:["seen","Spare-part ticket","SP ID, status and IDDPC.","IDDPC is an unexplained code, shown as “-”.","Hide empty codes and explain the ones engineers need."],
+sd_fme:["seen","FME Information: “undefined”","Name and FME Account both show the word “undefined”.","A visible bug: the requester isn't mapped, so whoever ships the part can't see who asked for it.","Fill it from the logged-in engineer, and never show “undefined” (use “Not set”)."],
+sd_cons:["seen","Consignee (who receives the part)","Name only. Email and phone are empty.","The courier or warehouse can't reach the receiver.","Prefill from the profile and make the phone number required."],
+sd_dop:["seen","DOP: delivery point","Delivery address, city, state, then the address again.","The address is shown twice, and in the app words break in the middle (“K ota”).","Show it once, with a map link and opening hours."],
+sd_part:["seen","Requested part","Part number, name, vendor, domain, service type, qty, unit, consumable flags and the faulty serial number.","Good, complete data. The faulty SN is probably typed by hand.","Scan the serial label (barcode or OCR) so the SN is never mistyped."],
+sd_evid:["seen","Evidence","Screenshots of a desktop element manager (EMS) and of a chat message.","Evidence is collected outside the app (PC and chat) and re-uploaded as pictures. It can't be searched or checked automatically.","Attach the alarm record from NMS automatically (alarm, time, board, slot), plus a photo of the faulty board with its SN read by OCR."],
+fe_tabs:["seen","Last 30 Days / Today","Two time ranges.",null,"Add This week, and let supervisors sort by any number."],
+fe_cnt:["seen","Row || Total : 10 || 2150","About 2,150 engineers in one text list.","Developer-style label. A long text list is hard to compare.","A sortable table or bars, filtered to my team or my area."],
+fe_who:["seen","Engineer identity","Email as the title, then FMO, full name, skills and task types.","Email instead of name. “offline” without a last-seen time. No call button.","Name first, status with last seen, and a call button."],
+fe_funnel:["seen","WO funnel per engineer","Dispatched → Rejected → Canceled → Accepted → Departed → Arrived → Completed, with %.","In the sample about 70% of dispatched WOs are rejected and under 20% completed. For engineer B, 51 of 180 WOs have no outcome at all. The page doesn't explain either.","First confirm what “Rejected” counts (declined, timed out or reassigned). If engineers decline, the ticket-push model is noisy: assign work by site/cluster ownership so it lands on the right route (tab 2). Show the funnel as bars with flags, for supervisors only."],
 tk_site:["seen","Site information (prefilled)","Site ID, name, circle, region, hub type, MC cluster, tower provider.",null,"Strong: no typing needed. Keep this pattern everywhere."],
 tk_fme:["seen","Engineer information (prefilled)","Name, phone, email, NIK.",null,"Good prefill. Collapse it by default, since the engineer already knows who they are."],
 tk_nik:["seen","NIK empty","The NIK field is empty in the profile.","Missing master data. It may block approval later.","Flag missing profile data once, in the profile, not inside every form."],
@@ -1327,6 +1602,12 @@ const alA=document.getElementById('alA'),alH=document.getElementById('alH');
 alA.onclick=()=>{alA.classList.add('on');alH.classList.remove('on')};
 alH.onclick=()=>{alH.classList.add('on');alA.classList.remove('on');toast('History list not in screenshots')};
 
+/* siprus tabs */
+document.getElementById('sptabs').addEventListener('click',e=>{const t=e.target.closest('[data-sp]');if(!t)return;
+  document.querySelectorAll('#sptabs [data-sp]').forEach(x=>x.classList.toggle('on',x===t));
+  document.querySelectorAll('#s-siprus [data-spp]').forEach(p=>p.classList.toggle('on',p.dataset.spp===t.dataset.sp));
+  document.querySelector('#s-siprus .scroll').scrollTop=0;});
+
 /* ticket picker */
 const OPTS=['Stolen Issue','Vandalism Issue','Access Issue','CME Issue','Force Majeure Issue','UL RSSI Issue','Backup Genset','Governance Regulation Issue','Hygiene IBC'];
 const opts=document.getElementById('opts'),picker=document.getElementById('picker'),dim=document.getElementById('dim'),selCase=document.getElementById('selCase');
@@ -1365,6 +1646,7 @@ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
   if(b.dataset.p==='pane3')buildCompare();
+  document.body.classList.toggle('p3',b.dataset.p==='pane3');
   history.replaceState(null,'','#'+b.dataset.p);window.scrollTo(0,0);
 });
 
@@ -1383,7 +1665,12 @@ visit:["insp:Sitetracker (geofenced site visits)","The visit: unit of travel","D
 visitbtn:["prin","One main button that changes with the visit","Navigate & depart → I've arrived → Leave site. The engineer always knows the next step.","Step buttons per WO, which reviews say get stuck.","Fewer errors and less confusion."],
 seg:["insp:ServiceTitan equipment history · Maximo assets","Tasks · Alarms · Assets · History","Everything about the site in one place.","Separate tools: alarm, Site List, FME Database, BCG, history.","Better first-time fix. Less switching between tools."],
 taskcard:["prin","Ticket number becomes a reference","Each task shows what to do and its SLA. The ticket number is small (still searchable and copyable) for NOC conversations.","The WO number as the headline (e.g. PM-20260901-00013651_…).","Easier to read and scan."],
-access:["prin","Access & safety before arrival","Key holder (one tap to call), hours, permit status (from Request Site Permit), hazards.","Asking the dispatcher by chat; permit in another plugin.","No waiting at a locked gate."],
+access:["prin","Access & safety before arrival","Key holder (one tap to call), hours, the tower provider's site permit with its validity, hazards.","Asking the dispatcher by chat. Permit status in Siprus → SAP (three overlapping statuses) or in Request Site Permit.","No waiting at a locked gate, no expired permit on arrival."],
+power:["insp:Mateline's own Siprus power data · Maximo asset hierarchy","Power in plain words","Mains state, battery backup time, rectifier load and whether there is a genset on site, all with units.","Siprus → Site tab: numbers without units (Load R 8.34, “Status : 2 - 4H”) and an empty GENSET heading.","Decide before leaving: bring a genset? How long until the batteries run out?"],
+nav7:["insp:Mateline's own Siprus NAV data","Availability in one card","7-day availability per technology as a mini bar, with only the dips highlighted.","Siprus NAV tab: three full-screen bar charts that all say 100%.","Spot a degrading site at a glance."],
+team:["insp:Siprus engineer list · ServiceNow / Salesforce crew view","Team nearby","Engineers in the same cluster with status, distance and a call button.","Siprus: email addresses with [offline] / [busy] text and no way to call.","Faster help and handover, fewer duplicate visits. Covers the “several FMEs at one site” watch-out."],
+pincheck:["insp:Sitetracker geofencing · Mateline Location Tagging data","Pin check at arrival","If GPS is far from the saved site pin, the app asks once: update the pin here? The correction goes to CMDB approval.","A separate Location Tagging tool (about 2,200 manual tags, offsets of 200+ m from CMDB).","Site pins get fixed as part of normal work, so automatic arrival becomes reliable."],
+parts:["insp:ServiceTitan / IBM Maximo (parts from the work order)","Parts inside the task","What to bring, plus a part request prefilled from the job: suggested part, scanned faulty SN, alarm evidence attached, delivery point and contact from your profile.","SPHS Query (all 18,400 orders) and a detail page with “FME Name: undefined”, an empty consignee phone, and evidence as PC and chat screenshots.","Fewer returned requests, faster delivery, and the status is visible where the engineer works."],
 alarms2:["prin","Alarms linked to tasks","Relative time (“54 min ago”), standard severity colours, and each alarm points to the task that fixes it.","Alarm cards with empty BTS/site fields, dates in the year 2163, Cleared alarms in the Active tab.","Engineers trust and understand alarm data."],
 assets:["insp:ServiceMax / Maximo asset-centric service","Equipment at the site","Health per asset (e.g. battery SOH 68%) with the open claim linked.","Lithium Battery Claim as a separate list by WO ID.","Claims start from the asset, with fewer typing errors."],
 history2:["insp:Dynamics 365 asset service history","History with repeat-fault flag","Past visits, plus an automatic warning when the same fault repeats.","Not visible to the engineer on site.","Fix the root cause, not just the symptom."],
@@ -1434,7 +1721,7 @@ const TK=[
  {id:'bc',cls:'',chip:'<span class="nc">Battery claim</span>',title:'Lithium SOH below 70%: photo + serial',meta:'Claim waiting for evidence',ref:'Claim BCG-2612-0687',go:null}
 ];
 let S;
-function resetS(){S={visit:'planned',dep:null,arr:null,left:null,tasks:{cm:'todo',pg:'todo',pm:'todo',bc:'todo'},queue:0,pgScan:false,pgPhoto:false,pgStart:null,near:false,issue:null};
+function resetS(){S={visit:'planned',dep:null,arr:null,left:null,tasks:{cm:'todo',pg:'todo',pm:'todo',bc:'todo'},queue:0,pgScan:false,pgPhoto:false,pgStart:null,near:false,issue:null,pin:null,part:null,partSN:false,partAt:null};
   document.querySelectorAll('#n-task [data-req]').forEach(e=>e.classList.remove('on'));
   const sb=document.getElementById('pgScan');sb.classList.remove('on');sb.textContent='▦ Scan genset QR';
   const ph=document.getElementById('pgPh');ph.classList.remove('on');ph.innerHTML='<span class="ico">📷</span>Genset running + hour meter';
@@ -1475,8 +1762,8 @@ function renderSite(){
   if(S.visit==='planned'){v.innerHTML=`<div class="vt">VISIT · PLANNED</div><div class="vs">4.2 km · ~14 min drive</div><div class="vm">Leave by 09:50 to meet the CM SLA · 4 tasks at this site</div>`;
     f.innerHTML=`<button class="n-b pri" data-act="navigate">Navigate &amp; depart</button><small>Opens Maps and records Depart for all 4 tasks</small>`;}
   else if(S.visit==='enroute'){v.innerHTML=`<div class="vt">VISIT · ON THE WAY</div><div class="vs">ETA 09:55</div><div class="vm">Departed ${S.dep} · arrival is detected automatically within 100 m</div>`;
-    f.innerHTML=`<button class="n-b pri" data-act="arrive">I've arrived</button><small>Demo: tap to simulate the GPS geofence</small>`;}
-  else if(S.visit==='onsite'){v.innerHTML=`<div class="vt">VISIT · ON SITE</div><div class="vs">On site since ${S.arr}</div><div class="vm">${d} of 4 tasks done</div><div class="n-prog"><i style="width:${d*25}%"></i></div>`;
+    f.innerHTML=`<button class="n-b pri" data-act="arrive">I've arrived</button><small>Demo: tap to simulate arrival (GPS geofence or manual)</small>`;}
+  else if(S.visit==='onsite'){v.innerHTML=visitOnsite(S.pin);
     f.innerHTML=`<button class="n-b ok" data-go2="leave">Leave site</button><small>Checks alarms and open tasks before you go</small>`;}
   else {v.innerHTML=`<div class="vt">VISIT · COMPLETED</div><div class="vs">Left site at ${S.left}</div><div class="vm">${d} of 4 tasks done · report sent to NOC</div><div class="n-prog"><i style="width:${d*25}%"></i></div>`;
     f.innerHTML=`<button class="n-b sec" data-go2="today">Back to Today</button>`;}
@@ -1516,7 +1803,21 @@ function renderLeave(){
   if(S.tasks.pm==='done')parts.push('quarterly PM done');if(S.tasks.bc==='done')parts.push('battery claim evidence submitted');
   document.getElementById('leaveSum').textContent=`Visit JKT-0388, ${S.arr||'--:--'}–${now2()}: `+(parts.length?parts.join('; ')+'.':'no tasks completed yet.');
 }
-function renderAll(){renderToday();renderSite();renderCM();renderPG();}
+function visitOnsite(pin){const d=doneCount();
+  let p='';
+  if(pin==='ask')p=`<div class="n-pinchk" data-m="pincheck">📍 Your GPS is <b>231 m</b> from the saved site pin. Are you at the tower now?<div class="n-btns" style="margin-top:8px"><button class="n-b sec" data-act="pinfix">Update pin here</button><button class="n-b sec" style="background:#eef1f6;color:#374151" data-act="pinok">Not at the tower</button></div></div>`;
+  if(pin==='fixed')p=`<div class="n-pinok" data-m="pincheck">📍 New site pin sent to CMDB for approval</div>`;
+  return `<div class="vt">VISIT · ON SITE</div><div class="vs">On site since ${S.arr||now2()}</div><div class="vm">${d} of 4 tasks done</div><div class="n-prog"><i style="width:${d*25}%"></i></div>${p}`;}
+function partForm(sn){return `<div class="n-preq"><div class="n-lbl">Part · suggested from the repeat fault</div><div class="n-input">Rectifier shelf R-4850 · qty 1</div>
+  <div class="n-lbl">Faulty serial number</div>${sn?'<div class="n-input" style="color:#0f6b40;font-weight:700">✓ SN K91•••••• read from the label</div>':'<button class="n-scanbtn" data-act="partsn">▦ Scan serial label</button>'}
+  <div class="n-lbl">Evidence · attached automatically</div><div class="n-input" style="color:#0f6b40;font-size:13px">✓ NMS alarm record (LINK_DOWN, rectifier slot 2)<br>✓ Photos from this task</div>
+  <div class="n-lbl">Deliver to</div><div class="n-input" style="font-size:13px">FM Office South-3 · contact: you (+62 8xx…)</div>
+  <button class="n-b pri" style="width:100%;margin-top:10px" data-act="partsend">Send request</button></div>`;}
+function renderParts(){const b=document.getElementById('partBox');
+  if(S.part==='sent')b.innerHTML=`<div class="n-row"><span>Rectifier shelf R-4850</span><span style="color:#9a5b00">Requested ${S.partAt} · in review</span></div><p class="tm2">Status updates appear here and on the site page. Linked to ticket CM-2612-0001.</p>`;
+  else if(S.part==='open')b.innerHTML=partForm(S.partSN);
+  else b.innerHTML='<button class="n-scanbtn" data-act="partopen" style="margin-top:8px">＋ Request a part</button>';}
+function renderAll(){renderToday();renderSite();renderCM();renderPG();renderParts();}
 
 function go2(id){
   document.querySelectorAll('#phone2 .screen').forEach(s=>s.classList.toggle('active',s.id==='n-'+id));
@@ -1533,7 +1834,12 @@ phone2.addEventListener('click',e=>{
   const act=e.target.closest('[data-act]');
   if(act){const a=act.dataset.act;
     if(a==='navigate'){S.visit='enroute';S.dep=now2();bump();toast2('🧭 Opening Maps · Depart recorded once for 4 tasks');go2('site');}
-    if(a==='arrive'){S.visit='onsite';S.arr=now2();bump();toast2('📍 Arrived (geofence) · recorded once for all tasks');renderAll();}
+    if(a==='arrive'){S.visit='onsite';S.arr=now2();S.pin='ask';bump();toast2('📍 Arrival recorded once for all tasks');renderAll();}
+    if(a==='pinfix'){S.pin='fixed';bump();toast2('📍 Pin update sent to CMDB for approval');renderAll();}
+    if(a==='pinok'){S.pin='ok';toast2('OK · pin kept. Arrival still recorded');renderAll();}
+    if(a==='partopen'){S.part='open';renderParts();}
+    if(a==='partsn'){S.partSN=true;toast2('▦ Serial read from the label');renderParts();}
+    if(a==='partsend'){if(!S.partSN){toast2('Scan the faulty serial label first');return}S.part='sent';S.partAt=now2();bump();toast2('📦 Part request sent · linked to CM-2612-0001');renderParts();}
     return}
   const tk=e.target.closest('[data-task]');
   if(tk){const t=TK.find(x=>x.id===tk.dataset.task);
@@ -1616,8 +1922,21 @@ const CMP=[
  {t:'8 · Escalating a site problem',b:'ticket',a:'issue',
   now:'“Membuat Tiket”: long prefilled blocks, typed title, a flat list of 9 case types with only a Clear button, Indonesian in an English app.',
   prop:'Report issue from the site: prefilled and collapsed, grouped categories with icons, automatic title, one-tap site status, photo or voice evidence.',
-  insp:'Zinier mobile forms; general mobile form best practice',kpi:'Time to raise a ticket; tickets returned for missing info'}
+  insp:'Zinier mobile forms; general mobile form best practice',kpi:'Time to raise a ticket; tickets returned for missing info'},
+ {t:'9 · Site information: Siprus → site page',b:'siprus',a:'site',aprep:c=>{segOn(c,'assets');const v=c.querySelector('.n-visit');if(v)v.style.display='none';},
+  now:'Siprus: type the exact Site ID, then 10 abbreviated tabs (NAV, TT, Punc…, JSA, SAP, RMA). Raw field names (current_phase, wo_status), numbers without units, an empty GENSET heading.',
+  prop:'The same data on the site page, written for the engineer: open work first, power in plain words (backup ≈ 2 h, no genset), permit validity, team nearby with a call button, 7-day availability in one card.',
+  insp:'Mateline\'s own Siprus data; Sitetracker site record; Maximo asset hierarchy',kpi:'Time to answer “what do I need for this site?” before departure'},
+ {t:'10 · Spare parts: SPHS query → request inside the task',b:'sphsd',a:'task',aprep:c=>{['brief','safety','steps'].forEach(k=>{const e=c.querySelector(`[data-m="${k}"]`);if(e)e.style.display='none'});const p=c.querySelector('.n-pbox');if(p)p.innerHTML=partForm(true);},
+  now:'A separate SPHS query lists all 18,400 orders. The detail page shows “FME Name: undefined”, an empty consignee phone, and evidence as screenshots from a PC and a chat app.',
+  prop:'Request the part from the task: part suggested from the fault history, faulty SN scanned, NMS alarm record attached automatically, delivery point and contact prefilled. The status stays visible in the task.',
+  insp:'ServiceTitan and IBM Maximo (parts from the work order); barcode / OCR scanning',kpi:'Part requests returned for missing info; time from request to delivery'},
+ {t:'11 · Site location: Location Tagging → pin check at arrival',b:'loctag',a:'site',aprep:c=>{const v=c.querySelector('.n-visit');if(v)v.innerHTML=visitOnsite('ask');},
+  now:'A separate tool with about 2,200 manual tags. CMDB offsets of 200+ m are common, and free-text notes contradict the numbers (“Ok” with 253 m).',
+  prop:'At arrival the app compares GPS with the saved pin and asks once: “Update pin here?” The correction goes to CMDB approval, so automatic (geofence) arrival gets more reliable over time.',
+  insp:'Sitetracker geofencing; ArcGIS Field Maps',kpi:'Sites with pin offset over 100 m; share of arrivals detected automatically'}
 ];
+function segOn(c,name){c.querySelectorAll('[data-seg]').forEach(x=>x.classList.toggle('on',x.dataset.seg===name));c.querySelectorAll('[data-pane]').forEach(p=>p.classList.toggle('on',p.dataset.pane===name));}
 function makeMini(src,isNew,prep){
   const box=document.createElement('div');box.className='mini-box';
   const ph=document.createElement('div');ph.className='phone';
@@ -1640,7 +1959,40 @@ function buildCompare(){
     sec.append(b,a,t);L.append(sec);
   });
 }
-if(location.hash){const b=document.querySelector(`#tabs button[data-p="${location.hash.slice(1)}"]`);if(b)b.click();}
+
+/* ================= FULL-SCREEN APP MODE ================= */
+let fsSaved=null;
+function enterFS(n){
+  const btn=document.querySelector(`#tabs button[data-p="pane${n}"]`);if(btn&&!btn.classList.contains('on'))btn.click();
+  if(!fsSaved)fsSaved=['hot','issues','hot2'].filter(c=>document.body.classList.contains(c));
+  document.body.classList.remove('hot','issues','hot2');
+  document.body.classList.add('fs');document.body.dataset.fs=n;
+  document.getElementById('fsOther').textContent=n===1?'proposed app (tab 2)':'current app (tab 1)';
+  const de=document.documentElement,rq=de.requestFullscreen||de.webkitRequestFullscreen;
+  if(rq&&!document.fullscreenElement&&!document.webkitFullscreenElement){try{const p=rq.call(de);if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+  history.replaceState(null,'','#app'+n);
+}
+function exitFS(){
+  document.body.classList.remove('fs');delete document.body.dataset.fs;
+  (fsSaved||[]).forEach(c=>document.body.classList.add(c));fsSaved=null;
+  document.getElementById('fsmenu').classList.remove('open');
+  const ex=document.exitFullscreen||document.webkitExitFullscreen;
+  if((document.fullscreenElement||document.webkitFullscreenElement)&&ex){try{const p=ex.call(document);if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+  const on=document.querySelector('#tabs button.on');history.replaceState(null,'','#'+(on?on.dataset.p:'pane1'));
+}
+document.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>enterFS(+b.dataset.fs));
+document.getElementById('fsfab').onclick=()=>{const on=document.querySelector('#tabs button.on');enterFS(on&&on.dataset.p==='pane2'?2:1)};
+document.getElementById('fsMenuBtn').onclick=e=>{e.stopPropagation();document.getElementById('fsmenu').classList.toggle('open')};
+document.getElementById('fsmenu').onclick=e=>{const b=e.target.closest('[data-fsact]');if(!b)return;const a=b.dataset.fsact,n=+document.body.dataset.fs;
+  document.getElementById('fsmenu').classList.remove('open');
+  if(a==='exit')exitFS();
+  if(a==='switch')enterFS(n===1?2:1);
+  if(a==='reset'){if(n===1)go('home');else document.getElementById('reset2').click();}
+};
+document.addEventListener('click',e=>{if(!e.target.closest('#fsdock'))document.getElementById('fsmenu').classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('fs'))exitFS()});
+if(location.hash){const b=document.querySelector(`#tabs button[data-p="${location.hash.slice(1)}"]`);if(b)b.click();
+  const m=location.hash.match(/^#app([12])$/);if(m)enterFS(+m[1]);}
 </script>
 </body>
 </html>
