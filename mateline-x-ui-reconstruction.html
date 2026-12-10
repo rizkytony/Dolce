@@ -549,19 +549,184 @@ body.fs .fsdock{display:flex;position:fixed;right:0;top:42%;z-index:1100;align-i
 .fsfab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:900;border:0;border-radius:999px;background:#1f6fe5;color:#fff;font-weight:800;font-size:14px;padding:13px 18px;box-shadow:0 8px 20px rgba(31,111,229,.45);cursor:pointer}
 @media (max-width:920px){.fsfab{display:block}}
 body.fs .fsfab,body.p3 .fsfab{display:none!important}
+/* ===== tab 4: extreme simple ===== */
+#note4{min-height:330px}
+.x-h2{font-size:18px;margin:28px 0 10px}
+.sumtable td.mid{color:#1f3a8a}
+.sumtable td i{font-style:normal;color:var(--ink3);font-size:11.5px}
+.rules{margin:0 0 6px 18px;padding:0}
+.rules li{margin:0 0 8px}
+.rules i{display:block;font-style:normal;font-size:11.5px;color:var(--ink3);margin-top:1px}
+.pnote{background:#fff7e6;border:1px dashed #f0a54a;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.5;color:#7a4a00;margin-bottom:8px}
+.tiers4{display:grid;gap:6px}
+.tiers4 div{border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.45}
+.tiers4 b{display:block;font-size:12.5px}
+.tiers4 .t3{background:#fde8e7;color:#7a1a12}.tiers4 .t2{background:#fff3dc;color:#6b4200}.tiers4 .t1{background:#eef1f6;color:#374151}
+.nbase{font-size:13px;line-height:1.5;background:#fff3e6;color:#7a3300;border-radius:8px;padding:9px 12px}
+.nbase b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+
+.xwrap{background:#fff!important;color:#0b0f19;font-size:16px}
+.xwrap .sbar{background:#fff;color:#0b0f19}
+body.fs .xwrap .sbar{background:#0b0f19}
+.xwrap button{font-family:inherit;-webkit-tap-highlight-color:transparent}
+.x-scr{display:none;flex:1;flex-direction:column;overflow:hidden;position:relative;min-height:0}
+.x-scr.on{display:flex}
+.x-body{flex:1;overflow-y:auto;padding:14px 16px 18px;overscroll-behavior:contain}
+.x-body::-webkit-scrollbar{width:0}
+.x-foot{flex-shrink:0;padding:10px 16px 14px;display:flex;flex-direction:column;gap:10px;background:#fff;border-top:1px solid #e5e7eb}
+.x-row{display:flex;gap:10px}
+.x-btn{height:64px;border:0;border-radius:16px;background:#0b5cff;color:#fff;font-size:20px;font-weight:900;width:100%;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;line-height:1.1;text-align:center}
+.x-btn.ok{background:#0a7d3b}
+.x-btn.ghost{background:#fff;color:#0b0f19;border:2px solid #0b0f19}
+.x-btn.dark{background:#0b0f19}
+.x-btn.sm{height:56px;font-size:17px}
+.x-btn.help{width:40%;flex-shrink:0;background:#fff3e6;color:#9a3d00;border:2px solid #ea6a12;font-size:18px}
+.x-btn.link{background:none;color:#0b5cff;height:48px;font-size:16px;font-weight:800;text-decoration:underline}
+.x-btn:disabled{background:#c7ccd6;color:#fff;border-color:#c7ccd6;cursor:not-allowed}
+.x-hdr{height:62px;flex-shrink:0;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid #e5e7eb;background:#fff}
+.x-sync{flex:1;font-size:14px;font-weight:800;color:#0a7d3b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x-sync.off{color:#b45309}
+.x-back{width:48px;height:48px;flex-shrink:0;border:0;background:#f1f3f7;border-radius:14px;font-size:24px;font-weight:900;cursor:pointer;color:#0b0f19}
+.x-ht{flex:1;font-size:18px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x-lang{height:40px;min-width:50px;flex-shrink:0;border:2px solid #0b0f19;background:#fff;border-radius:999px;font-weight:900;font-size:14px;cursor:pointer;color:#0b0f19}
+.x-av{width:48px;height:48px;flex-shrink:0;border-radius:50%;border:0;background:#eef1f6;font-size:24px;cursor:pointer}
+.x-greet{font-size:16px;color:#374151;margin-bottom:12px}
+.x-greet b{color:#0b0f19}
+.x-card{border:2px solid #0b0f19;border-radius:20px;padding:16px;margin-bottom:16px}
+.x-lab{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#d92d20;margin-bottom:8px}
+.x-score{border:0;background:#fff1e6;color:#9a3d00;font-weight:900;font-size:14px;border-radius:999px;padding:0 14px;height:40px;cursor:pointer;letter-spacing:0;text-transform:none;white-space:nowrap}
+.x-site{font-size:15px;font-weight:700;color:#374151}
+.x-title{font-size:25px;font-weight:900;line-height:1.2;margin:4px 0 12px;color:#0b0f19}
+.x-chips{display:flex;flex-wrap:wrap;gap:6px}
+.x-chips span{background:#f1f3f7;border-radius:999px;padding:7px 11px;font-size:14px;font-weight:800}
+.x-chips span.red{background:#fde8e7;color:#b42318}
+.x-later>b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#6b7280;margin:2px 0 4px}
+.x-li{display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid #eef0f4;font-size:16px}
+.x-li .tm{font-weight:900;width:52px;flex-shrink:0}
+.x-li .wh{flex:1;line-height:1.3}
+.x-li .wh small{display:block;color:#6b7280;font-size:13px}
+.x-li .sc{font-size:12px;font-weight:900;color:#6b7280;background:#f1f3f7;border-radius:999px;padding:4px 8px}
+.x-banner{background:#fff7e6;border:2px solid #f59e0b;border-radius:16px;padding:12px 14px;margin-bottom:14px;font-size:16px;font-weight:700;display:flex;gap:10px;align-items:center;line-height:1.35}
+.x-banner .x-btn{width:auto;height:52px;padding:0 14px;font-size:16px;flex-shrink:0}
+.x-banner.good{background:#e8f6ee;border-color:#0a7d3b;color:#0a5a2b}
+.x-banner .tx{flex:1}
+.x-banner small{display:block;font-weight:600;font-size:13.5px;margin-top:2px}
+.x-q{font-size:23px;font-weight:900;line-height:1.25;margin:4px 0 6px}
+.x-p{font-size:16px;color:#374151;line-height:1.45;margin-bottom:14px}
+.x-opt{display:flex;align-items:center;gap:12px;min-height:60px;border:2px solid #d0d5dd;border-radius:16px;padding:8px 14px;margin-bottom:10px;font-size:17px;font-weight:800;background:#fff;width:100%;text-align:left;cursor:pointer;color:#0b0f19}
+.x-opt .ic{font-size:24px;width:30px;text-align:center;flex-shrink:0}
+.x-opt small{display:block;font-size:13px;font-weight:600;color:#6b7280}
+.x-opt.on{border-color:#0b5cff;background:#eef4ff}
+.x-opt.on::after{content:"✓";margin-left:auto;color:#0b5cff;font-size:22px;font-weight:900}
+.x-nx{background:#eef4ff;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.4;color:#1e3a8a;font-weight:700;margin:-2px 0 12px}
+.x-tchips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.x-tchips button{height:52px;border:2px solid #d0d5dd;border-radius:14px;background:#fff;font-size:16px;font-weight:800;cursor:pointer;color:#0b0f19}
+.x-tchips button.on{border-color:#0b5cff;background:#eef4ff;color:#0b5cff}
+.x-sub{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:#6b7280;margin:6px 0 8px}
+.x-tier{border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.45;margin:4px 0 2px;font-weight:600}
+.x-tier b{display:block}
+.x-tier.t3{background:#fde8e7;color:#7a1a12}.x-tier.t2{background:#fff7e6;color:#7a4a00}.x-tier.t1{background:#eef1f6;color:#374151}
+.x-steps{display:flex;gap:6px;padding:12px 16px 0;flex-shrink:0}
+.x-steps i{flex:1;height:8px;border-radius:4px;background:#e5e7eb}
+.x-steps i.d{background:#0a7d3b}.x-steps i.c{background:#0b5cff}
+.x-ill{height:120px;border-radius:20px;background:#f3f5f9;display:flex;align-items:center;justify-content:center;font-size:64px;margin-bottom:14px}
+.x-photo{height:160px;border:3px dashed #0b5cff;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:18px;font-weight:900;color:#0b5cff;background:#f5f8ff;cursor:pointer;width:100%}
+.x-photo .big{font-size:46px;line-height:1}
+.x-photo.taken{border-style:solid;border-color:#0a7d3b;background:#e8f6ee;color:#0a5a2b}
+.x-ocr{font-size:16px;font-weight:800;color:#0a5a2b;margin-top:10px;background:#e8f6ee;border-radius:12px;padding:10px 12px}
+.x-live{border-radius:20px;padding:22px 16px;text-align:center;font-size:19px;font-weight:900;background:#f3f5f9;line-height:1.35}
+.x-live small{display:block;font-size:14px;font-weight:600;margin-top:6px}
+.x-live.ok{background:#e8f6ee;color:#0a5a2b}
+.x-live.wait{background:#fff7e6;color:#7a4a00}
+.x-spin{width:40px;height:40px;border:5px solid #c7d2fe;border-top-color:#0b5cff;border-radius:50%;margin:0 auto 10px;animation:xsp 1s linear infinite}
+@keyframes xsp{to{transform:rotate(360deg)}}
+.x-ctx{font-size:15px;background:#e8f6ee;color:#0a5a2b;border-radius:12px;padding:10px 12px;font-weight:700;margin-bottom:10px;line-height:1.4}
+.x-mini{font-size:14.5px;color:#4b5563;line-height:1.45;margin:10px 0}
+.x-more{border:2px dashed #9aa3b2;border-radius:16px;padding:10px 14px 4px;margin-bottom:14px}
+.x-more h5{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#6b7280;margin-bottom:2px}
+.x-mr{display:flex;align-items:center;gap:10px;min-height:56px;font-size:16px;font-weight:700;line-height:1.3}
+.x-mr small{display:block;font-weight:600;color:#6b7280;font-size:13px}
+.x-mr button{margin-left:auto;height:48px;min-width:76px;padding:0 12px;border-radius:12px;border:2px solid #0b5cff;background:#fff;color:#0b5cff;font-weight:900;font-size:15px;cursor:pointer;flex-shrink:0}
+.x-mr button.on{background:#0a7d3b;border-color:#0a7d3b;color:#fff}
+.x-task{border:2px solid #0b0f19;border-radius:20px;padding:14px 16px;margin-bottom:14px}
+.x-task .x-title{font-size:22px;margin:2px 0 6px}
+.x-road{height:210px;border-radius:20px;background:#e8eef7;position:relative;overflow:hidden;margin-bottom:14px}
+.x-road svg{position:absolute;inset:0;width:100%;height:100%}
+.x-eta{position:absolute;left:12px;top:12px;background:#0b0f19;color:#fff;border-radius:12px;padding:8px 12px;font-size:22px;font-weight:900}
+.x-eta small{font-size:14px;font-weight:700;opacity:.8;margin-left:4px}
+.x-brief{background:#f3f5f9;border-radius:16px;padding:12px 14px;margin:12px 0 4px;font-size:15.5px;line-height:1.45}
+.x-brief b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#6b7280;margin-bottom:4px}
+.x-brief div{padding:4px 0}
+.x-pin{border:2px solid #f59e0b;border-radius:16px;padding:12px 14px;margin-bottom:14px;background:#fffaf0}
+.x-pin .x-row{margin-top:10px}
+.x-pin .x-btn{height:56px;font-size:16px}
+.x-pinmap{height:92px;border-radius:12px;background:#e8eef7;position:relative;margin-top:8px;overflow:hidden}
+.x-big{width:96px;height:96px;border-radius:50%;background:#0a7d3b;color:#fff;font-size:54px;display:flex;align-items:center;justify-content:center;margin:6px auto 10px;font-weight:900}
+.x-h{font-size:24px;font-weight:900;text-align:center;margin-bottom:12px}
+.x-ck{display:flex;gap:10px;align-items:center;font-size:16px;font-weight:700;padding:10px 0;border-bottom:1px solid #eef0f4;line-height:1.3}
+.x-ck i{font-style:normal;color:#0a7d3b;font-weight:900;width:20px;flex-shrink:0}
+.x-ck.w i{color:#b45309}
+.x-rep{background:#f3f5f9;border-radius:16px;padding:12px 14px;font-size:15.5px;line-height:1.5;margin:14px 0 4px}
+.x-rep>b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#6b7280;margin-bottom:4px}
+.x-rep .x-row{margin-top:10px}
+.x-rep .x-btn{height:52px;font-size:16px}
+.x-sheet{position:absolute;inset:0;background:rgba(11,15,25,.5);display:none;align-items:flex-end;z-index:40}
+.x-sheet.open{display:flex}
+.x-sheet .in{background:#fff;width:100%;border-radius:24px 24px 0 0;padding:14px 16px 20px;max-height:88%;overflow-y:auto}
+.x-sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px}
+.x-sh b{font-size:21px;font-weight:900;line-height:1.2}
+.x-sh button{width:48px;height:48px;border-radius:50%;border:0;background:#f1f3f7;font-size:20px;cursor:pointer;flex-shrink:0;color:#0b0f19}
+.x-fac{margin:10px 0}
+.x-fac div{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:700;margin-bottom:5px;line-height:1.3}
+.x-fac div span{color:#9a3d00;font-weight:900}
+.x-fac i{display:block;height:10px;border-radius:5px;background:#eef0f4;overflow:hidden}
+.x-fac i s{display:block;height:100%;background:#ea6a12}
+.x-tot{display:flex;justify-content:space-between;font-size:18px;font-weight:900;border-top:2px solid #0b0f19;padding-top:10px;margin-top:12px}
+.x-ph{background:#fff7e6;border:1px dashed #f59e0b;border-radius:12px;padding:10px 12px;font-size:13.5px;color:#7a4a00;margin-top:12px;line-height:1.45}
+.x-chat{display:flex;flex-direction:column;gap:10px}
+.x-bub{max-width:86%;padding:10px 14px;border-radius:18px;font-size:16px;line-height:1.4;background:#f1f3f7;align-self:flex-start}
+.x-bub.mine{background:#d9fdd3;align-self:flex-end}
+.x-bub small{display:block;font-size:12.5px;color:#6b7280;margin-top:5px}
+.x-qs{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.x-qs button{min-height:48px;border:2px solid #0b5cff;border-radius:14px;background:#fff;color:#0b5cff;font-weight:800;font-size:15px;text-align:left;padding:8px 14px;cursor:pointer}
+.x-microw{display:flex;align-items:center;gap:12px}
+.x-microw span{flex:1;font-size:15px;color:#6b7280;font-weight:700}
+.x-mic{width:72px;height:72px;border-radius:50%;background:#0b5cff;color:#fff;border:0;font-size:30px;cursor:pointer;flex-shrink:0}
+.x-mic.rec{background:#d92d20;animation:xpulse 1s ease-in-out infinite}
+@keyframes xpulse{50%{box-shadow:0 0 0 10px rgba(217,45,32,.2)}}
+.x-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.x-tile{min-height:96px;border:2px solid #d0d5dd;border-radius:16px;background:#fff;font-size:15px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:8px;text-align:center;color:#0b0f19;line-height:1.25}
+.x-tile .ic{font-size:30px}
+.x-tile.on{border-color:#0b5cff;background:#eef4ff}
+.x-src{border:2px solid #d0d5dd;border-radius:16px;padding:10px 14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;cursor:pointer;background:#fff;width:100%;text-align:left;font-size:16px;font-weight:800;color:#0b0f19;min-height:64px}
+.x-src small{display:block;font-weight:600;color:#6b7280;font-size:13px}
+.x-src.on{border-color:#0b5cff;background:#eef4ff}
+.x-src .ic{font-size:24px}
+.x-empty{text-align:center;padding:50px 10px 20px;font-size:17px;color:#374151;line-height:1.5}
+.x-empty .big{font-size:64px;margin-bottom:8px}
+.x-empty b{display:block;font-size:22px;color:#0b0f19;margin-bottom:6px}
+.x-undo{position:absolute;left:12px;right:12px;bottom:100px;background:#0b0f19;color:#fff;border-radius:14px;padding:8px 8px 8px 16px;min-height:58px;display:none;align-items:center;gap:10px;font-size:15px;font-weight:700;z-index:30;line-height:1.35;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.x-undo.show{display:flex}
+.x-undo span{flex:1}
+.x-undo button{height:44px;padding:0 16px;border:0;border-radius:10px;background:#fff;color:#0b0f19;font-weight:900;font-size:15px;cursor:pointer;flex-shrink:0}
+body.hot4 #phone4 [data-k]{outline:1px dashed rgba(234,106,18,.55);outline-offset:1px}
+#phone4 [data-k].hl{outline:3px solid #ea6a12!important;outline-offset:1px}
+body.fs #phone4 [data-k].hl{outline:none!important}
+.fsmenu button[hidden]{display:none}
 @media (max-width:440px){.page{padding:14px 8px 70px}.pane>.layout>.phone{width:100%;max-width:390px;height:780px;border-radius:40px;padding:8px}.pane>.layout>.phone>.wrap{border-radius:32px}}
 </style>
 </head>
 <body class="hot">
 <div class="page">
   <div class="disclaimer">
-    <b>Tab 1 is rebuilt from your 30 screenshots (Dec 2026). Tab 2 is a proposed concept with fictional data. Tab 3 compares them.</b> All personal and business data is replaced with placeholders (names, employee ID, phone, email, engineer accounts, vendor and tower-company names, site IDs and names, coordinates, addresses, serial numbers and totals).
+    <b>Tab 1 is rebuilt from your 30 screenshots (Dec 2026). Tabs 2 (site-first) and 4 (extreme simple) are proposed concepts with fictional data. Tab 3 compares tabs 1 and 2; tab 4 has its own comparison.</b> All personal and business data is replaced with placeholders (names, employee ID, phone, email, engineer accounts, vendor and tower-company names, site IDs and names, coordinates, addresses, serial numbers and totals).
     Screens marked <i>inferred</i> were not in the screenshots, so their layout is a guess. Icons and illustrations are simplified. For internal UX discussion only.
   </div>
   <nav class="tabs" id="tabs">
     <button data-p="pane1" class="on">1 · Current app<small>Rebuilt from screenshots</small></button>
     <button data-p="pane2">2 · Proposed: site-first<small>Site is the object, tasks inside</small></button>
     <button data-p="pane3">3 · Compare<small>Current vs proposed, item by item</small></button>
+    <button data-p="pane4">4 · Extreme simple<small>Built for the engineer on site</small></button>
   </nav>
   <div class="pane on" id="pane1">
   <h1>Mateline X: field engineer app (rebuild)</h1>
@@ -1081,7 +1246,7 @@ body.fs .fsfab,body.p3 .fsfab{display:none!important}
         <li><b>Too many entry points:</b> 28 tools plus 13 FSO menu items, with duplicates (Request Sparepart, FME Exam), developer names (c_checklist_custom, checklist_unrefactor_…) and grey placeholder icons.</li>
         <li><b>Empty states don't explain anything:</b> “--%”, “NA”, “No data”, “Data Not Available”. Is it no work, no permission, or a sync failure?</li>
         <li><b>Data quality:</b> alarms dated 2163, empty Site/BTS fields, emails used as engineer names, raw database fields (current_phase, wo_status, cl_approver), “FME Name: undefined”, and CMDB site pins 200+ m off (about 2,200 manual location tags).</li>
-        <li><b>Dispatch funnel (FM Engineer):</b> in the sample about 70% of dispatched WOs are rejected and under 20% completed. Worth confirming what “rejected” counts.</li>
+        <li><b>Dispatch funnel (FM Engineer):</b> in the sample about 70% of dispatched WOs are declined by the engineer (no reason recorded) and under 20% are completed.</li>
         <li><b>Layout bugs:</b> truncated labels (“Site discon…”, “Current M…”) and Quick Entry text overlapping its icons.</li>
         <li><b>Forms don't reuse data the app already has:</b> EHS asks for name, office and supervisor; PG Backup requires a Task ID with no picker; the genset ID must be typed.</li>
       </ol>
@@ -1355,7 +1520,7 @@ body.fs .fsfab,body.p3 .fsfab{display:none!important}
       <h4>New evidence from your latest screenshots</h4>
       <ul>
         <li><b>The data is already joined by site.</b> Siprus shows availability, power, engineers, alarms, WO, TT, punch list, PG, JSA, permits and RMA for one Site ID. Step 1 of the roll-out is mostly front-end work.</li>
-        <li><b>Pushing tickets one by one looks noisy.</b> In the FM Engineer sample, about 70% of dispatched WOs are rejected and under 20% are completed. If “rejected” means declined, assigning work by site/cluster should help. Please confirm what it counts.</li>
+        <li><b>Pushing tickets one by one is noisy.</b> In the FM Engineer sample, engineers decline about 70% of dispatched WOs, with no reason recorded, and under 20% are completed. Assigning work by site/cluster should help, and Reject should become “Can't go” plus a reason (see tab 4).</li>
         <li><b>Site pins are often wrong.</b> About 2,200 location tags, many 200+ m off the CMDB. Clean pilot-site pins first, and add the pin check at arrival.</li>
         <li><b>Part requests leave the app.</b> Evidence is PC and chat screenshots, and the requester shows as “undefined”. Request parts from the task instead.</li>
       </ul>
@@ -1390,7 +1555,7 @@ body.fs .fsfab,body.p3 .fsfab{display:none!important}
   <!-- ================================================================== -->
   <div class="pane" id="pane3">
     <h1>Current vs proposed</h1>
-    <p class="sub">Left: the real screen (tab 1). Right: the site-first proposal (tab 2), shown live in its current demo state. Each row explains what changes, why, which app it's inspired by and what to measure.</p>
+    <p class="sub">Left: the real screen (tab 1). Right: the site-first proposal (tab 2), shown live in its current demo state. Each row explains what changes, why, which app it's inspired by and what to measure. For a much simpler engineer app, see tab 4.</p>
     <div class="tblwrap"><table class="sumtable">
       <tr><th>Area</th><th>Current Mateline X</th><th>Proposed</th><th>Inspired by</th></tr>
       <tr><td>First screen</td><td class="bad">Network KPI dashboard (built for managers)</td><td class="good">“Today”: next site, why it's urgent, one button to depart</td><td class="srcc">Salesforce Pre-Work Brief; Maximo work list + map</td></tr>
@@ -1403,7 +1568,7 @@ body.fs .fsfab,body.p3 .fsfab{display:none!important}
       <tr><td>Site information</td><td class="bad">Siprus: exact Site ID, 10 abbreviated tabs, raw field names, numbers without units</td><td class="good">Site page: open work first, power and permit in plain words, team nearby</td><td class="srcc">Mateline's own Siprus data; Sitetracker; Maximo</td></tr>
       <tr><td>Spare parts</td><td class="bad">Separate query of all orders; requester “undefined”; evidence as PC and chat screenshots</td><td class="good">Request inside the task: suggested part, scanned SN, alarm evidence attached</td><td class="srcc">ServiceTitan, Maximo</td></tr>
       <tr><td>Site location</td><td class="bad">Separate tagging tool; CMDB pins often 200+ m off</td><td class="good">Pin check at arrival, sent to CMDB approval</td><td class="srcc">Sitetracker geofencing, ArcGIS Field Maps</td></tr>
-      <tr><td>Dispatch</td><td class="bad">WOs pushed one by one; sample: ≈70% rejected, under 20% completed</td><td class="good">Work follows site/cluster ownership; accept the visit, not each ticket</td><td class="srcc">Sitetracker, Dynamics 365 scheduling (confirm in the pilot)</td></tr>
+      <tr><td>Dispatch</td><td class="bad">WOs pushed one by one; sample: ≈70% declined with no reason, under 20% completed</td><td class="good">Work follows site/cluster ownership; “Can't go” needs a reason that starts the fix (tab 4)</td><td class="srcc">Sitetracker, Dynamics 365 scheduling (confirm in the pilot)</td></tr>
       <tr><td>Look &amp; language</td><td class="bad">6 header styles, 2 fonts, English/Indonesian mixed</td><td class="good">One design system, one language setting, outdoor contrast</td><td class="srcc">—</td></tr>
       <tr><td>Taps to start the most urgent job</td><td class="bad">≈6: Home → Tools → wfmtask → WO → Download/Accept → Depart <i>(estimate)</i></td><td class="good">1: “Navigate &amp; depart”</td><td class="srcc">Measure in the pilot</td></tr>
     </table></div>
@@ -1414,18 +1579,129 @@ body.fs .fsfab,body.p3 .fsfab{display:none!important}
       <div><b>Assignment → depart time</b>One-tap start from “Today”</div>
       <div><b>Admin minutes per visit</b>Prefill, voice, photo checklist</div>
       <div><b>PM compliance</b>“Nearby overdue” suggestions</div>
-      <div><b>WO rejection rate</b>Should fall when work follows site ownership</div>
+      <div><b>WO decline rate</b>Should fall with site ownership; every decline has a reason</div>
       <div><b>Sites with pin offset &gt; 100 m</b>Pin check at arrival fixes them over time</div>
     </div>
     <div id="cmpList"></div>
   </div><!-- /pane3 -->
+
+  <!-- ================================================================== -->
+  <!-- ==================== PANE 4: EXTREME SIMPLE ====================== -->
+  <!-- ================================================================== -->
+  <div class="pane" id="pane4">
+  <h1>Extreme simple: the engineer's app (concept)</h1>
+  <p class="sub">An engineer on site only asks five things: <b>What now? Can I go? How do I fix it? Who can help? Am I done?</b> Each one gets one screen and one big button. Tickets, KPIs and the 41 tools stay in the system (or in tab 2 for seniors).<br>Try it: <b>Go → I've arrived → Start fix → 5 steps → Finish.</b> Then try <b>Can't go</b>: it asks for a reason and starts the fix, instead of a plain Reject. Tap <b>EN</b> to switch to Bahasa Indonesia. All data is fictional.</p>
+  <div class="controls">
+    <button class="toggle fsbtn" data-fs="4">⛶ Full screen (use on your phone)</button>
+    <label class="toggle"><input type="checkbox" id="tHot4"> Show hotspots</label>
+    <label class="toggle"><input type="checkbox" id="tOff4"> Simulate no signal</label>
+    <button class="toggle" id="reset4">↺ Reset demo</button>
+  </div>
+  <div class="layout">
+  <div class="phone"><div class="wrap xwrap" id="phone4">
+    <div class="sbar"><span>09:41</span><span style="font-size:12px">▂▄▆ 5G 🔋 82%</span></div>
+    <section class="x-scr on" id="x-now"></section>
+    <section class="x-scr" id="x-cant"></section>
+    <section class="x-scr" id="x-go"></section>
+    <section class="x-scr" id="x-site"></section>
+    <section class="x-scr" id="x-step"></section>
+    <section class="x-scr" id="x-done"></section>
+    <section class="x-scr" id="x-ask"></section>
+    <section class="x-scr" id="x-part"></section>
+    <section class="x-scr" id="x-prob"></section>
+    <div class="x-sheet" id="xs-why"><div class="in"></div></div>
+    <div class="x-sheet" id="xs-help"><div class="in"></div></div>
+    <div class="x-sheet" id="xs-me"><div class="in"></div></div>
+    <div class="x-undo" id="xbar" data-k="undo"><span id="xbarT"></span><button id="xbarU">Undo</button></div>
+  </div></div>
+
+  <div class="panel">
+    <div class="pc"><h3>Jump to screen</h3><div class="nav" id="nav4">
+      <button data-x4="now" class="on">Now</button><button data-x4="cant">Can't go</button><button data-x4="go">On the way</button><button data-x4="site">At the site</button><button data-x4="step">A step</button><button data-x4="done">Done</button><button data-x4="ask">Ask</button><button data-x4="part">Need a part</button><button data-x4="prob">Report a problem</button>
+    </div></div>
+    <div class="pc">
+      <div class="legend"><span><i style="background:#ea6a12"></i>Extreme simple</span><span><i style="background:#f1f2f5;border:1px solid #c9ced8"></i>What it removes</span><span><i style="background:#fff3e6;border:1px solid #f3c08f"></i>What it's based on</span></div>
+      <div id="note4" class="hint">Hover over any part of the phone to see why it's there, what it removes and what it's based on.</div>
+    </div>
+    <div class="pc find">
+      <h3>5 questions, 5 screens</h3>
+      <div class="model">
+        <div style="background:#fde8e7;color:#a11a12">What now?<small>one job, one button</small></div><span class="ar">→</span>
+        <div style="background:#fff1dc;color:#9a5b00">Can I go?<small>Go, or Can't go + reason</small></div><span class="ar">→</span>
+        <div style="background:#e6efff;color:#1f5fd0">How do I fix it?<small>1 step per screen</small></div><span class="ar">→</span>
+        <div style="background:#f3e8ff;color:#6b21a8">Who can help?<small>ask · call · video</small></div><span class="ar">→</span>
+        <div style="background:#e3f5ea;color:#0f6b40">Am I done?<small>the network checks</small></div>
+      </div>
+      <div class="verdict"><b>Yes, tab 2 is too heavy for the engineer.</b> It shows everything about a site. On site, the engineer needs the next action, not the whole site. Tab 4 keeps the same data and backend, and shows only the next action.</div>
+      <h4>10 rules behind tab 4</h4>
+      <ol class="rules">
+        <li><b>One job on screen, one big button.</b> No menu, no tab bar, no KPI.<i>GOV.UK “one thing per page”; Gojek driver app clean-up (“Project Konmari”)</i></li>
+        <li><b>The app decides the order, and says why.</b> The priority score picks the job; “Why?” shows the factors.<i>Your WFM prioritization score; Salesforce pre-work brief</i></li>
+        <li><b>Glove and sunlight proof.</b> Buttons 56–64 px, no swipes, black on white, no thin grey text.<i>Field-app touch-target guidance; UTS technician study; Apple accessibility</i></li>
+        <li><b>Never blocked by signal.</b> Everything saves on the phone and syncs later; the screen says so.<i>Dynamics 365 Field Service, Skedulo, Uber driver app offline trip end</i></li>
+        <li><b>Undo instead of “Are you sure?”</b> Go and Finish happen at once, with 5 seconds to undo.<i>Baymard (accidental taps); Uber driver app</i></li>
+        <li><b>Camera and voice, not typing.</b> Serials are read from the photo; notes are spoken.<i>Salesforce voice-to-form; Deloitte on voice inspections</i></li>
+        <li><b>Help on every screen.</b> Ask, call a senior, or let them see your camera.<i>IBM, Aberdeen / Librestream remote assistance; TSIA first-time fix data</i></li>
+        <li><b>“Can't go” needs a reason, and the reason starts the fix.</b><i>Decline reason codes in OctopusPro, Dynamics 365, Oracle; ServiceTitan follow-up SOP</i></li>
+        <li><b>The network says when you're done.</b> A live alarm check, not a form. The report writes itself.<i>Mateline's own NMS alarm data; Salesforce post-work summary</i></li>
+        <li><b>Talk like a colleague, in Bahasa.</b> Short words, chat that looks like WhatsApp.<i>Gojek UX writing; ~9 in 10 Indonesians use WhatsApp monthly (We Are Social 2026)</i></li>
+      </ol>
+      <h4>“Can't go” replaces “Reject”</h4>
+      <p style="margin-bottom:6px">Today about 70% of dispatched WOs are declined, with no reason recorded. In tab 4 the engineer can't just say no. They pick a reason in one tap, and the reason starts the fix:</p>
+      <ul>
+        <li><b>Vehicle / still busy:</b> dispatcher sees it at once, with the time you can go.</li>
+        <li><b>No access / permit:</b> permit team is asked; the SLA gets an “access” flag, not the engineer's name.</li>
+        <li><b>Missing part:</b> a part request starts; the job waits for the part.</li>
+        <li><b>Unsafe:</b> supervisor is told. Refusing unsafe work is always right.</li>
+        <li><b>Sick:</b> all of today's jobs are handed over in one tap.</li>
+      </ul>
+      <p style="margin:6px 0">How hard it is to say no depends on the priority score:</p>
+      <div class="tiers4">
+        <div class="t3"><b>80–100 · urgent</b>Reason required. The job goes to the nearest engineer at once and the supervisor is told.</div>
+        <div class="t2"><b>50–79 · normal</b>Reason and “when can you go” required. The dispatcher decides: wait or reassign.</div>
+        <div class="t1"><b>0–49 · low</b>Reason required. The job moves to a later slot automatically.</div>
+      </div>
+      <p style="margin:8px 0 0">Every reason is counted each week, by site and by engineer. The 70% then becomes a list of problems you can fix: vehicles, permits, parts, workload.</p>
+      <h4>Your WFM prioritization score plugs in here</h4>
+      <div class="pnote">The score in this demo (92, 64, 41) and its factors are <b>placeholders</b>. I couldn't find the model we built in another chat. Share its factors and weights and I'll wire it in.</div>
+      <ul>
+        <li><b>Orders the “Now” card:</b> the highest score is always the next job.</li>
+        <li><b>Explains itself:</b> “Why?” shows the top factors in plain words.</li>
+        <li><b>Sets how hard it is to say no:</b> the 3 tiers above.</li>
+        <li><b>Checks declines later:</b> compare decline reasons with the score each week. Many declines on high-score jobs is a red flag.</li>
+      </ul>
+      <h4>Tab 2 or tab 4?</h4>
+      <div class="verdict" style="margin-bottom:0"><b>Both, for different people.</b> Tab 4 is the engineer's daily app. Tab 2 becomes “More about this site” for seniors, supervisors and complex jobs, one tap away. Same data, same backend. Pilot tab 4 with one cluster first.</div>
+    </div>
+  </div>
+  </div>
+
+  <h2 class="x-h2">Current vs site-first vs extreme simple</h2>
+  <div class="tblwrap"><table class="sumtable">
+    <tr><th>Area</th><th>1 · Current</th><th>2 · Site-first</th><th>4 · Extreme simple</th></tr>
+    <tr><td>First screen</td><td class="bad">Network KPI dashboard</td><td class="mid">“Today”: next site, quick actions, nearby work</td><td class="good">One job card and one “Go” button</td></tr>
+    <tr><td>Navigation</td><td class="bad">2 tabs, 41 tool icons</td><td class="mid">4 tabs, ~22 tools</td><td class="good">No menu. Back, Help and Me only</td></tr>
+    <tr><td>Order of work</td><td class="bad">Engineer picks from a WO list</td><td class="mid">Sites sorted by SLA and drive time</td><td class="good">Priority score picks; “Why?” explains</td></tr>
+    <tr><td>Saying no</td><td class="bad">Reject, no reason (≈70% declined)</td><td class="mid">Accept the visit, not each ticket</td><td class="good">“Can't go” + 1-tap reason that starts the fix</td></tr>
+    <tr><td>Doing the job</td><td class="bad">Static SOP, separate forms</td><td class="mid">Guided steps inside a rich task page</td><td class="good">One step per screen, big answers</td></tr>
+    <tr><td>Getting help</td><td class="bad">Outside the app (calls, chat groups)</td><td class="mid">Report issue, team on site page</td><td class="good">Help on every screen: ask, call, video</td></tr>
+    <tr><td>Site information</td><td class="bad">Siprus: 10 abbreviated tabs</td><td class="mid">Full site page</td><td class="good">Only what this job needs; full page one tap away</td></tr>
+    <tr><td>Finishing</td><td class="bad">Complete button per WO</td><td class="mid">Leave-site check and AI report</td><td class="good">Live alarm check, report written for you, Undo</td></tr>
+    <tr><td>Language</td><td class="bad">English/Indonesian mixed</td><td class="mid">One language setting</td><td class="good">Bahasa or English in 1 tap, plain words</td></tr>
+    <tr><td>Taps to start</td><td class="bad">≈6 <i>(estimate)</i></td><td class="mid">1</td><td class="good">1</td></tr>
+    <tr><td>Typing on site</td><td class="bad">Names, serials, times retyped</td><td class="mid">Prefilled, scan for serials</td><td class="good">Almost none: camera and voice</td></tr>
+    <tr><td>Best for</td><td class="bad">—</td><td class="mid">Seniors, supervisors, complex jobs</td><td class="good">Every engineer, every day</td></tr>
+  </table></div>
+  </div><!-- /pane4 -->
 
 </div>
 
 <button class="fsfab" id="fsfab">⛶ Full screen</button>
 <div class="fsdock" id="fsdock"><button id="fsMenuBtn" aria-label="Prototype menu">⋮</button>
   <div class="fsmenu" id="fsmenu"><b>Prototype</b>
-    <button data-fsact="switch">⇄ Switch to <span id="fsOther">proposed</span></button>
+    <button data-fsact="go1">⇄ Current app (tab 1)</button>
+    <button data-fsact="go2">⇄ Site-first (tab 2)</button>
+    <button data-fsact="go4">⇄ Extreme simple (tab 4)</button>
     <button data-fsact="reset">↺ Restart demo</button>
     <button data-fsact="exit">✕ Exit full screen</button>
   </div>
@@ -1515,7 +1791,7 @@ sd_evid:["seen","Evidence","Screenshots of a desktop element manager (EMS) and o
 fe_tabs:["seen","Last 30 Days / Today","Two time ranges.",null,"Add This week, and let supervisors sort by any number."],
 fe_cnt:["seen","Row || Total : 10 || 2150","About 2,150 engineers in one text list.","Developer-style label. A long text list is hard to compare.","A sortable table or bars, filtered to my team or my area."],
 fe_who:["seen","Engineer identity","Email as the title, then FMO, full name, skills and task types.","Email instead of name. “offline” without a last-seen time. No call button.","Name first, status with last seen, and a call button."],
-fe_funnel:["seen","WO funnel per engineer","Dispatched → Rejected → Canceled → Accepted → Departed → Arrived → Completed, with %.","In the sample about 70% of dispatched WOs are rejected and under 20% completed. For engineer B, 51 of 180 WOs have no outcome at all. The page doesn't explain either.","First confirm what “Rejected” counts (declined, timed out or reassigned). If engineers decline, the ticket-push model is noisy: assign work by site/cluster ownership so it lands on the right route (tab 2). Show the funnel as bars with flags, for supervisors only."],
+fe_funnel:["seen","WO funnel per engineer","Dispatched → Rejected → Canceled → Accepted → Departed → Arrived → Completed, with %. “Rejected” means the engineer declined the WO.","In the sample about 70% of dispatched WOs are declined, with no reason recorded, and under 20% are completed. For engineer B, 51 of 180 WOs have no outcome at all.","Replace Reject with “Can't go” plus a reason that starts the fix (tab 4), and assign work by site/cluster ownership (tab 2). Later, check declines against the WFM priority score. Show the funnel as bars with flags, for supervisors only."],
 tk_site:["seen","Site information (prefilled)","Site ID, name, circle, region, hub type, MC cluster, tower provider.",null,"Strong: no typing needed. Keep this pattern everywhere."],
 tk_fme:["seen","Engineer information (prefilled)","Name, phone, email, NIK.",null,"Good prefill. Collapse it by default, since the engineer already knows who they are."],
 tk_nik:["seen","NIK empty","The NIK field is empty in the profile.","Missing master data. It may block approval later.","Flag missing profile data once, in the profile, not inside every form."],
@@ -1960,14 +2236,621 @@ function buildCompare(){
   });
 }
 
+/* ================= TAB 4: EXTREME SIMPLE ================= */
+const L4={
+ sync_on:["✓ Ready offline","✓ Siap offline"],
+ sync_off:["No signal · saved on phone","Tanpa sinyal · tersimpan di HP"],
+ back:["Back","Kembali"],
+ greet:["Good morning, <b>Engineer A</b>. {d} of {n} jobs done today.","Selamat pagi, <b>Engineer A</b>. {d} dari {n} pekerjaan selesai hari ini."],
+ now_lab:["Now","Sekarang"],
+ on_way:["On the way","Di perjalanan"],
+ at_site:["At the site","Di site"],
+ prio:["Priority","Prioritas"],
+ why:["Why?","Kenapa?"],
+ fixin:["Fix within {t}","Selesaikan dalam {t}"],
+ drive:["{m} min drive","{m} menit"],
+ height:["Work at height","Kerja di ketinggian"],
+ later:["Later today","Nanti hari ini"],
+ go:["Go","Berangkat"],
+ cant:["Can't go","Tidak bisa berangkat"],
+ cont:["Continue","Lanjutkan"],
+ none_t:["No more jobs today","Tidak ada pekerjaan lagi hari ini"],
+ none_p:["Nice work. New jobs appear here by themselves.","Kerja bagus. Pekerjaan baru muncul di sini otomatis."],
+ sick_t:["Get well soon","Semoga cepat sembuh"],
+ sick_p:["Your jobs today went to the team. Your supervisor knows.","Pekerjaan hari ini sudah dialihkan ke tim. Supervisor sudah tahu."],
+ restart:["Restart demo","Ulangi demo"],
+ departed:["Departed {t}. The dispatcher sees you're on the way.","Berangkat {t}. Dispatcher melihat Anda di jalan."],
+ undo:["Undo","Batal"],
+ to_site:["To {n}","Ke {n}"],
+ open_nav:["🧭 Open in Maps","🧭 Buka di Maps"],
+ nav_toast:["Opens Google Maps or Waze at the site pin (demo).","Membuka Google Maps atau Waze ke pin site (demo)."],
+ listen:["🔊 Listen to the brief (30 s)","🔊 Dengarkan brief (30 dtk)"],
+ listening:["▶ Playing the brief…","▶ Memutar brief…"],
+ brief:["Brief","Brief"],
+ autoarr:["📍 You're checked in automatically within 100 m of the site.","📍 Check-in otomatis saat Anda dalam 100 m dari site."],
+ arrive_demo:["I've arrived","Saya sudah sampai"],
+ cant_make:["Can't make it?","Tidak bisa sampai?"],
+ help:["🆘 Help","🆘 Bantuan"],
+ arrived:["Checked in {t} by GPS.","Check-in {t} lewat GPS."],
+ pin_q:["The map puts this site {m} m away. Are you at the tower?","Peta menunjukkan site ini {m} m dari Anda. Anda sudah di tower?"],
+ pin_yes:["Yes, I'm here","Ya, di sini"],
+ pin_no:["Not yet","Belum"],
+ pin_fixed:["✓ Site pin moved to where you stand. Sent for approval.","✓ Pin site dipindah ke posisi Anda. Dikirim untuk persetujuan."],
+ pin_later:["OK. We'll ask again when you reach the tower.","Oke. Kami tanya lagi saat Anda sampai di tower."],
+ power_off:["Mains off. Battery about 2 h.","Listrik PLN mati. Baterai sekitar 2 jam."],
+ gen_start:["Start genset","Nyalakan genset"],
+ gen_on:["Genset on since {t}","Genset nyala sejak {t}"],
+ gen_auto:["Run time is recorded for you.","Waktu nyala dicatat otomatis."],
+ todo:["To do here","Yang dikerjakan di sini"],
+ steps_n:["{n} steps · about {m} min","{n} langkah · sekitar {m} menit"],
+ while_here:["While you're here","Sekalian di sini"],
+ add:["Add","Tambah"],
+ added:["✓ Added","✓ Masuk"],
+ ex_pm:["Quarterly PM due in 5 days","PM kuartalan jatuh tempo 5 hari lagi"],
+ ex_pm_s:["+10 min · saves a trip","+10 menit · hemat 1 perjalanan"],
+ ex_bat:["Battery photo for warranty claim","Foto baterai untuk klaim garansi"],
+ ex_bat_s:["+2 min · the claim is waiting","+2 menit · klaim sedang menunggu"],
+ x_pm:["PM","PM"],
+ x_bat:["battery photo","foto baterai"],
+ start_fix:["Start fix","Mulai perbaikan"],
+ cont_fix:["Continue fix","Lanjutkan perbaikan"],
+ step_of:["Step {a} of {b}","Langkah {a} dari {b}"],
+ cant_step:["Stuck on this step? Get help","Bingung di langkah ini? Minta bantuan"],
+ yes:["Yes","Ya"],
+ no:["No","Tidak"],
+ next:["Next","Lanjut"],
+ safe_ok:["Yes, I'm safe","Ya, saya aman"],
+ take_photo:["Take photo","Ambil foto"],
+ photo_ok:["✓ Photo saved","✓ Foto tersimpan"],
+ retake:["Tap to retake","Ketuk untuk ulang"],
+ live_wait:["Asking the network…","Mengecek ke jaringan…"],
+ live_off:["No signal. We'll confirm when you're back online.","Tanpa sinyal. Kami konfirmasi saat sinyal kembali."],
+ live_off_s:["You can still finish.","Anda tetap bisa selesai."],
+ online_ok:["Back online. Everything synced and the network confirms the fix.","Sinyal kembali. Semua tersinkron dan jaringan konfirmasi perbaikan."],
+ all_ok:["All OK ✓","Semua OK ✓"],
+ sth_wrong:["Something's wrong","Ada masalah"],
+ no_led:["No problem. Ask the assistant or call a senior.","Tidak apa-apa. Tanya asisten atau telepon senior."],
+ done_t:["Done","Selesai"],
+ done_h:["Fixed. Well done!","Beres. Kerja bagus!"],
+ ck_live:["Network confirms the fix ({t})","Jaringan konfirmasi perbaikan ({t})"],
+ ck_live_w:["Network check waits for signal","Cek jaringan menunggu sinyal"],
+ ck_photos:["{n} photos saved","{n} foto tersimpan"],
+ ck_photo1:["1 photo saved","1 foto tersimpan"],
+ ck_gen:["Genset run time recorded","Waktu nyala genset tercatat"],
+ ck_pin:["Site pin fixed","Pin site diperbaiki"],
+ ck_ex:["Also done: {x}","Sekalian selesai: {x}"],
+ report:["Report, written for you","Laporan, sudah ditulis"],
+ edit:["✎ Edit","✎ Ubah"],
+ voice:["🎤 Voice note","🎤 Pesan suara"],
+ voice_ok:["Voice note added (demo).","Pesan suara ditambah (demo)."],
+ edit_toast:["Opens the text to edit (demo).","Membuka teks untuk diubah (demo)."],
+ finish_next:["Finish · next: {n}","Selesai · berikutnya: {n}"],
+ finish_last:["Finish","Selesai"],
+ finished:["Sent. The ticket is closed in the system.","Terkirim. Tiket ditutup di sistem."],
+ cant_t:["Can't go","Tidak bisa"],
+ cant_q:["What's stopping you?","Apa kendalanya?"],
+ cant_p:["One tap. Your reason starts the fix. It isn't a mark against you.","Cukup satu ketuk. Alasan Anda memulai solusi, bukan nilai buruk."],
+ r_vehicle:["Vehicle problem","Kendaraan bermasalah"],
+ r_busy:["Still busy on another job","Masih di pekerjaan lain"],
+ r_access:["No access or permit","Tidak ada akses atau izin"],
+ r_part:["Missing part or tool","Kurang part atau alat"],
+ r_unsafe:["Not safe (weather, security)","Tidak aman (cuaca, keamanan)"],
+ r_sick:["Sick or emergency","Sakit atau darurat"],
+ r_other:["Something else","Lainnya"],
+ nx_vehicle:["The dispatcher sees it now. You keep the jobs you can still reach.","Dispatcher langsung tahu. Pekerjaan yang masih terjangkau tetap milik Anda."],
+ nx_busy:["Your time goes to the dispatcher. They decide: wait for you or send someone else.","Waktu Anda dikirim ke dispatcher. Mereka putuskan: menunggu Anda atau kirim orang lain."],
+ nx_access:["The permit team is asked now. The SLA gets an “access” flag, not your name.","Tim izin langsung dihubungi. SLA diberi tanda “akses”, bukan nama Anda."],
+ nx_part:["A part request starts now. The job waits for the part.","Permintaan part langsung dibuat. Pekerjaan menunggu part."],
+ nx_unsafe:["Your supervisor is told now. Saying no to unsafe work is always right.","Supervisor langsung diberi tahu. Menolak kerja tidak aman selalu benar."],
+ nx_sick:["All your jobs today are handed over. Your supervisor is told.","Semua pekerjaan hari ini dialihkan. Supervisor diberi tahu."],
+ nx_other:["Say it in a voice note. Your supervisor hears it as it is.","Sampaikan lewat pesan suara. Supervisor mendengar langsung."],
+ when_q:["When can you go?","Kapan bisa berangkat?"],
+ t30:["In 30 min","30 menit lagi"],
+ t60:["In 1 hour","1 jam lagi"],
+ t13:["After 13:00","Setelah 13:00"],
+ tno:["Not today","Tidak hari ini"],
+ add_photo:["📷 Add a photo (optional)","📷 Tambah foto (opsional)"],
+ photo_added:["✓ Photo added","✓ Foto ditambah"],
+ rec_voice:["🎤 Record a voice note","🎤 Rekam pesan suara"],
+ voice_added:["✓ Voice note recorded","✓ Pesan suara terekam"],
+ tier3:["Priority {s} · urgent","Prioritas {s} · mendesak"],
+ tier3_p:["If you can't go, the job goes to the nearest engineer at once and your supervisor is told.","Jika Anda tidak bisa, pekerjaan langsung dialihkan ke engineer terdekat dan supervisor diberi tahu."],
+ tier2:["Priority {s} · normal","Prioritas {s} · normal"],
+ tier2_p:["Tell us when you can go. The dispatcher decides: wait or reassign.","Beri tahu kapan bisa berangkat. Dispatcher memutuskan: menunggu atau dialihkan."],
+ tier1:["Priority {s} · low","Prioritas {s} · rendah"],
+ tier1_p:["The job moves to a later slot automatically.","Pekerjaan otomatis dipindah ke jadwal berikutnya."],
+ send:["Send","Kirim"],
+ need_when:["Pick a time first","Pilih waktu dulu"],
+ need_voice:["Record a voice note first","Rekam pesan suara dulu"],
+ need_reason:["Pick a reason","Pilih alasan"],
+ sent3:["Sent. {n} goes to the nearest engineer. Supervisor told.","Terkirim. {n} dialihkan ke engineer terdekat. Supervisor diberi tahu."],
+ sent2:["Sent. The dispatcher decides about {n} by 10:30.","Terkirim. Dispatcher memutuskan soal {n} sebelum 10:30."],
+ sent1:["Sent. {n} moved to a later slot.","Terkirim. {n} dipindah ke jadwal berikutnya."],
+ sent_sick:["Sent. Today's jobs are handed over. Get well soon.","Terkirim. Pekerjaan hari ini dialihkan. Semoga cepat sembuh."],
+ help_t:["How can we help?","Butuh bantuan apa?"],
+ h_ask:["Ask the assistant","Tanya asisten"],
+ h_ask_s:["Knows this site, its history and the manuals","Tahu site ini, riwayatnya dan manualnya"],
+ h_call:["Call a senior","Telepon senior"],
+ h_call_s:["The senior on duty, 1 tap","Senior yang piket, 1 ketuk"],
+ h_video:["Show me (video)","Tunjukkan (video)"],
+ h_video_s:["A senior sees your camera and can draw on it","Senior melihat kamera Anda dan bisa memberi tanda"],
+ h_part:["I need a part","Saya butuh part"],
+ h_part_s:["Photo the old part, we find the nearest one","Foto part lama, kami cari yang terdekat"],
+ h_prob:["Report a problem","Laporkan masalah"],
+ h_prob_s:["Access, hazard, theft, wrong pin…","Akses, bahaya, pencurian, pin salah…"],
+ calling:["Calling the senior on duty… (demo)","Menelepon senior piket… (demo)"],
+ video:["Starting video. The senior sees your camera. (demo)","Memulai video. Senior melihat kamera Anda. (demo)"],
+ why_t:["Why this job first?","Kenapa pekerjaan ini duluan?"],
+ total:["Priority score","Skor prioritas"],
+ why_ph:["Sample factors and points. Your WFM prioritization score goes here: same place, your factors and weights.","Faktor dan poin contoh. Skor prioritas WFM Anda dipasang di sini: tempat yang sama, faktor dan bobot Anda."],
+ f_sla:["SLA: fix within 1 h 35 m","SLA: selesai dalam 1 j 35 m"],
+ f_imp:["About 4,200 customers without 4G","Sekitar 4.200 pelanggan tanpa 4G"],
+ f_sev:["Whole site down","Site mati total"],
+ f_vip:["Hospital in the coverage area","Ada rumah sakit di area cakupan"],
+ f_dist:["Only 12 min away","Hanya 12 menit"],
+ f_fuel:["Genset fuel at 15%","BBM genset 15%"],
+ f_sla2:["SLA: fix within 4 h","SLA: selesai dalam 4 jam"],
+ f_imp2:["Site goes down if mains fail","Site mati jika PLN padam"],
+ f_dist2:["9 min away","9 menit"],
+ f_pm:["PM due in 3 days","PM jatuh tempo 3 hari lagi"],
+ f_low:["No customer impact today","Tidak ada dampak pelanggan hari ini"],
+ f_dist3:["14 min away","14 menit"],
+ me_t:["Engineer A","Engineer A"],
+ me_s:["Cluster 3 · on shift since 07:58","Cluster 3 · masuk sejak 07:58"],
+ cert_h:["Work at height: valid until Mar 2027","Kerja di ketinggian: berlaku s/d Mar 2027"],
+ cert_fa:["First aid: expires in 12 days","P3K: habis dalam 12 hari"],
+ renew:["Renew","Perpanjang"],
+ renew_ok:["Renewal booked. HR will confirm the date.","Perpanjangan dipesan. HR akan konfirmasi tanggalnya."],
+ lang_h:["Language","Bahasa"],
+ sick_btn:["I can't work today","Saya tidak bisa kerja hari ini"],
+ ask_t:["Ask","Tanya"],
+ ask_hi:["Hi! Ask me about {n}. I know its alarms, past fixes and the manuals.","Halo! Tanya saya soal {n}. Saya tahu alarm, riwayat perbaikan dan manualnya."],
+ q1:["The light is still red after the swap","Lampu masih merah setelah diganti"],
+ q2:["Where is the cabinet key?","Kunci kabinet di mana?"],
+ a1:["Check breaker CB3 behind the module. It tripped on the last 2 visits. Switch it on, then look at the light again.","Cek breaker CB3 di belakang modul. Dua kunjungan terakhir breaker ini trip. Nyalakan, lalu lihat lampunya lagi."],
+ a1_src:["From 2 past fixes at this site","Dari 2 perbaikan sebelumnya di site ini"],
+ a2:["In the key box at the security post. The code is on your permit. The guard has a spare.","Di kotak kunci pos satpam. Kodenya ada di izin Anda. Satpam punya cadangan."],
+ a2_src:["From the site access notes","Dari catatan akses site"],
+ hold_talk:["Tap and speak, in Bahasa or English","Ketuk lalu bicara, Bahasa atau Inggris"],
+ listen_demo:["Listening… (demo)","Mendengarkan… (demo)"],
+ still_stuck:["Still stuck? 📞 Call a senior","Masih bingung? 📞 Telepon senior"],
+ part_t:["Need a part","Butuh part"],
+ part_q:["Take a photo of the old part","Foto part yang lama"],
+ part_p:["We read the model and serial from the label.","Model dan serial dibaca dari labelnya."],
+ part_read:["✓ Rectifier module R48 · serial RM48-••••2209","✓ Modul rectifier R48 · serial RM48-••••2209"],
+ part_where:["Nearest one","Yang terdekat"],
+ src_eng:["Engineer C has 1 in the car","Engineer C bawa 1 di mobil"],
+ src_eng_s:["6 km away · about 20 min","6 km · sekitar 20 menit"],
+ src_wh:["Area warehouse","Gudang area"],
+ src_wh_s:["Ready in about 45 min","Siap sekitar 45 menit"],
+ part_ev:["Attached for you: alarm, photo, site, your name","Dilampirkan otomatis: alarm, foto, site, nama Anda"],
+ request:["Request part","Minta part"],
+ requested:["Requested. You'll get a message when it's on the way.","Diminta. Anda dapat pesan saat part dikirim."],
+ prob_t:["Report a problem","Laporkan masalah"],
+ prob_q:["What's the problem?","Masalahnya apa?"],
+ p_access:["Can't get in","Tidak bisa masuk"],
+ p_hazard:["Hazard","Bahaya"],
+ p_theft:["Theft or damage","Pencurian atau rusak"],
+ p_pin:["Wrong site location","Lokasi site salah"],
+ p_land:["Landlord or neighbour","Pemilik lahan atau warga"],
+ p_other:["Something else","Lainnya"],
+ photo_w:["Photo","Foto"],
+ voice_w:["Voice","Suara"],
+ prob_auto:["It goes to the right team automatically.","Otomatis dikirim ke tim yang tepat."],
+ prob_sent:["Sent to the right team. Updates appear here.","Terkirim ke tim yang tepat. Kabar terbaru muncul di sini."],
+ rep_j0:["Rectifier module 2 had failed (red light). Replaced it; new serial read from the photo. 4G cells back on air, confirmed by the live alarm check.","Modul rectifier 2 rusak (lampu merah). Sudah diganti; serial baru dibaca dari foto. Sel 4G kembali on air, dikonfirmasi cek alarm langsung."],
+ rep_j1:["Genset refuelled to 95% (level read from the photo). Fuel alarm cleared.","Genset diisi BBM sampai 95% (level dibaca dari foto). Alarm BBM hilang."],
+ rep_j2:["Quarterly PM done: 6 checks OK. Site photo saved.","PM kuartalan selesai: 6 cek OK. Foto site tersimpan."],
+ j0_prob:["Site down: 4G cells off","Site mati: sel 4G off"],
+ j1_prob:["Genset fuel low","BBM genset rendah"],
+ j2_prob:["Quarterly PM","PM kuartalan"],
+ j0_what:["Rectifier alarm on module 2. All 4G cells off since 08:47.","Alarm rectifier di modul 2. Semua sel 4G off sejak 08:47."],
+ j0_bring:["1 rectifier module R48 (in your car)","1 modul rectifier R48 (ada di mobil)"],
+ j0_access:["Key at the security post. Permit ready ✓","Kunci di pos satpam. Izin siap ✓"],
+ j1_what:["Fuel at 15%. Mains are unstable in this area.","BBM 15%. PLN di area ini tidak stabil."],
+ j1_bring:["Fuel can, 40 L","Jeriken BBM, 40 L"],
+ j1_access:["Open site, no key needed","Site terbuka, tanpa kunci"],
+ j2_what:["Routine quarterly check, no alarm.","Cek rutin kuartalan, tanpa alarm."],
+ j2_bring:["Standard PM kit","Perlengkapan PM standar"],
+ j2_access:["Call the landlord 30 min before","Telepon pemilik lahan 30 menit sebelumnya"],
+ s_safe:["Safety first","Utamakan keselamatan"],
+ s_safe_p:["Work at height today. Harness and helmet on?","Hari ini kerja di ketinggian. Harness dan helm sudah dipakai?"],
+ s_safe2_p:["Engine off and no smoking near the genset?","Mesin mati dan tidak merokok di dekat genset?"],
+ s_safe3_p:["Helmet and gloves on?","Helm dan sarung tangan sudah dipakai?"],
+ cert_ok:["✓ Your work-at-height certificate is valid","✓ Sertifikat kerja di ketinggian Anda masih berlaku"],
+ s_led:["Is the light on module 2 red?","Lampu di modul 2 merah?"],
+ s_led_p:["Cabinet A, middle shelf.","Kabinet A, rak tengah."],
+ s_swap:["Swap module 2, then photo the new label","Ganti modul 2, lalu foto label barunya"],
+ s_swap_p:["We read the serial from the photo. No typing.","Serial dibaca dari foto. Tanpa mengetik."],
+ ocr_swap:["Serial read: RM48-••••7731 ✓","Serial terbaca: RM48-••••7731 ✓"],
+ s_bat:["Photo of the battery label","Foto label baterai"],
+ s_bat_p:["For the warranty claim. Serial and health are read for you.","Untuk klaim garansi. Serial dan kondisi dibaca otomatis."],
+ ocr_bat:["Battery serial read · health 64% ✓","Serial baterai terbaca · kondisi 64% ✓"],
+ s_pm:["Quick PM: 6 checks","PM cepat: 6 cek"],
+ s_pm_p:["Look, then tap All OK.","Lihat, lalu ketuk Semua OK."],
+ pm_items:["Fans running · No water leaks · Door locks OK · Earthing intact · Aircon cooling · Site clean","Kipas jalan · Tidak ada bocor · Kunci pintu OK · Grounding utuh · AC dingin · Site bersih"],
+ s_live:["Live check with the network","Cek langsung ke jaringan"],
+ s_live_p:["We ask the network if the alarm has cleared.","Kami tanya jaringan apakah alarm sudah hilang."],
+ live_ok0:["✓ Alarm cleared · 4G cells on air","✓ Alarm hilang · sel 4G on air"],
+ live_ok1:["✓ Fuel alarm cleared","✓ Alarm BBM hilang"],
+ s_close:["Close the cabinet and take a photo","Tutup kabinet lalu ambil foto"],
+ s_close_p:["The last photo shows the site was left safe.","Foto terakhir menunjukkan site ditinggal dalam kondisi aman."],
+ s_fuel:["Refuel, then photo the fuel gauge","Isi BBM, lalu foto indikatornya"],
+ s_fuel_p:["We read the level from the photo.","Level dibaca dari foto."],
+ ocr_fuel:["Fuel level read: 95% ✓","Level BBM terbaca: 95% ✓"],
+ s_site:["Photo of the whole site","Foto seluruh site"],
+ s_site_p:["One photo, from the gate.","Satu foto, dari gerbang."]
+};
+let lang4=0;
+function t4(k,o){let s=(L4[k]||[k,k])[lang4];if(o)for(const p in o)s=s.split('{'+p+'}').join(o[p]);return s}
+
+const JOBS4=[
+ {site:"JKT-0388",name:"Margonda Hub",prob:"j0_prob",what:"j0_what",bring:"j0_bring",access:"j0_access",fix:["1 h 35 m","1 j 35 m"],drive:12,km:"5.4",height:true,score:92,time:"09:45",pinOff:230,power:true,extras:true,rep:"rep_j0",
+  fac:[["f_sla",30],["f_imp",25],["f_sev",20],["f_vip",10],["f_dist",7]],
+  steps:[{k:"s_safe",p:"s_safe_p",t:"ok",ill:"🦺",cert:1},{k:"s_led",p:"s_led_p",t:"yn",ill:"🔴"},{k:"s_swap",p:"s_swap_p",t:"photo",ill:"🔧",ocr:"ocr_swap"},{k:"s_live",p:"s_live_p",t:"live",ill:"📡",ok:"live_ok0"},{k:"s_close",p:"s_close_p",t:"photo",ill:"🚪"}]},
+ {site:"JKT-0412",name:"Beji",prob:"j1_prob",what:"j1_what",bring:"j1_bring",access:"j1_access",fix:["4 h","4 jam"],drive:9,km:"3.1",height:false,score:64,time:"13:00",rep:"rep_j1",
+  fac:[["f_fuel",25],["f_sla2",20],["f_imp2",12],["f_dist2",7]],
+  steps:[{k:"s_safe",p:"s_safe2_p",t:"ok",ill:"⛽"},{k:"s_fuel",p:"s_fuel_p",t:"photo",ill:"⛽",ocr:"ocr_fuel"},{k:"s_live",p:"s_live_p",t:"live",ill:"📡",ok:"live_ok1"}]},
+ {site:"JKT-0290",name:"Cimanggis",prob:"j2_prob",what:"j2_what",bring:"j2_bring",access:"j2_access",fix:["3 days","3 hari"],drive:14,km:"6.8",height:false,score:41,time:"15:30",rep:"rep_j2",
+  fac:[["f_pm",22],["f_low",10],["f_dist3",9]],
+  steps:[{k:"s_safe",p:"s_safe3_p",t:"ok",ill:"⛑️"},{k:"s_pm",p:"s_pm_p",t:"check",ill:"📋"},{k:"s_site",p:"s_site_p",t:"photo",ill:"🏗️"}]}
+];
+const R4=[["vehicle","🚗"],["busy","⏳"],["access","🔒"],["part","📦"],["unsafe","⚠️"],["sick","🤒"],["other","💬"]];
+const PC4=[["access","🚪"],["hazard","⚠️"],["theft","🚨"],["pin","📍"],["land","🏠"],["other","💬"]];
+const ROAD4=`<svg viewBox="0 0 340 210" preserveAspectRatio="xMidYMid slice"><path d="M0 62H340M0 150H340M90 0V210M236 0V210" stroke="#fff" stroke-width="14"/><path d="M0 105H340M160 0V210" stroke="#fff" stroke-width="6"/><path d="M44 186 C 80 170, 90 160, 90 130 S 120 62, 200 62 L 292 46" stroke="#0b5cff" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="44" cy="186" r="10" fill="#0b5cff" stroke="#fff" stroke-width="4"/><path d="M292 10c-10 0-18 8-18 17 0 13 18 29 18 29s18-16 18-29c0-9-8-17-18-17z" fill="#d92d20"/><circle cx="292" cy="27" r="6" fill="#fff"/></svg>`;
+const PINMAP4=`<div class="x-pinmap"><svg viewBox="0 0 320 92" width="100%" height="92" preserveAspectRatio="xMidYMid slice"><path d="M0 46H320M110 0V92" stroke="#fff" stroke-width="10"/><line x1="80" y1="60" x2="250" y2="30" stroke="#9aa3b2" stroke-width="2" stroke-dasharray="5 5"/><circle cx="80" cy="60" r="11" fill="#0b5cff" stroke="#fff" stroke-width="4"/><text x="64" y="88" font-size="12" font-weight="700" fill="#0b0f19">You</text><path d="M250 8c-7 0-12 5-12 12 0 9 12 20 12 20s12-11 12-20c0-7-5-12-12-12z" fill="#9aa3b2"/><text x="214" y="60" font-size="12" font-weight="700" fill="#4b5563">Old pin</text></svg></div>`;
+
+let X,liveTok4=0,barT4=null,barSnap4=null;
+function freshJob4(){return {dep:false,arr:false,pin:null,started:false,step:0,ss:{},live:0,liveT:null,gen:null,genT:null,ex:{},listen:false}}
+function resetX(){liveTok4++;X=Object.assign({job:0,scr:"now",done:0,skew:0,reason:null,when:null,extra:false,cantFrom:"now",helpFrom:"now",ask:[],part:0,psrc:null,prob:null,pph:false,pvo:false,sheet:null},freshJob4())}
+const snap4=()=>JSON.parse(JSON.stringify(X));
+const off4=()=>document.body.classList.contains('off4');
+const T04=Date.now();
+const hm4=()=>{const m=9*60+41+Math.floor((Date.now()-T04)/60000)+(X&&X.skew||0);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const dur4=ms=>{const s=Math.max(0,Math.floor(ms/1000));return Math.floor(s/3600)+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const tier4=s=>s>=80?3:s>=50?2:1;
+const job4=()=>JOBS4[X.job]||JOBS4[0];
+function steps4(){const j=job4();const s=j.steps.slice();if(j.extras){const ex=[];if(X.ex.bat)ex.push({k:"s_bat",p:"s_bat_p",t:"photo",ill:"🔋",ocr:"ocr_bat"});if(X.ex.pm)ex.push({k:"s_pm",p:"s_pm_p",t:"check",ill:"📋"});s.splice(3,0,...ex)}return s}
+
+function hdr4(title){
+  const off=off4();
+  const left=title?`<button class="x-back" data-a="back" data-k="back" aria-label="${t4('back')}">←</button><b class="x-ht">${title}</b>${off?'<span title="No signal" style="font-size:18px">📵</span>':''}`
+    :`<span class="x-sync${off?' off':''}" data-k="sync">${t4(off?'sync_off':'sync_on')}</span>`;
+  return `<div class="x-hdr">${left}<button class="x-lang" data-a="lang" data-k="lang" aria-label="Language">${lang4?'ID':'EN'}</button><button class="x-av" data-a="me" data-k="me" aria-label="Me">👷</button></div>`;
+}
+const help4=()=>`<button class="x-btn help" data-a="help" data-k="help">${t4('help')}</button>`;
+
+function renderNow4(){
+  const el=document.getElementById('x-now'),j=JOBS4[X.job];
+  if(!j){const sick=X.job===99;
+    el.innerHTML=hdr4()+`<div class="x-body"><div class="x-empty" data-k="empty"><div class="big">${sick?'🤒':'🎉'}</div><b>${t4(sick?'sick_t':'none_t')}</b>${t4(sick?'sick_p':'none_p')}</div></div><div class="x-foot"><button class="x-btn ghost" data-a="restart">${t4('restart')}</button></div>`;return}
+  const later=JOBS4.slice(X.job+1).map(l=>`<div class="x-li"><span class="tm">${l.time}</span><span class="wh">${t4(l.prob)}<small>${l.site} · ${l.name}</small></span><span class="sc">${l.score}</span></div>`).join('');
+  const busy=X.dep;
+  el.innerHTML=hdr4()+`<div class="x-body">
+    <div class="x-greet" data-k="greet">${t4('greet',{d:X.done,n:JOBS4.length})}</div>
+    <div class="x-card" data-k="nowcard">
+      <div class="x-lab"><span>${busy?'● '+t4(X.arr?'at_site':'on_way'):t4('now_lab')}</span><button class="x-score" data-a="why" data-k="score">${t4('prio')} ${j.score} · ${t4('why')}</button></div>
+      <div class="x-site">${j.site} · ${j.name}</div>
+      <div class="x-title">${t4(j.prob)}</div>
+      <div class="x-chips"><span class="${j.score>=80?'red':''}">⏱ ${t4('fixin',{t:j.fix[lang4]})}</span><span>🚗 ${t4('drive',{m:j.drive})}</span>${j.height?`<span>⚠️ ${t4('height')}</span>`:''}</div>
+    </div>
+    ${later?`<div class="x-later" data-k="later"><b>${t4('later')}</b>${later}</div>`:''}
+  </div>
+  <div class="x-foot">${busy?`<button class="x-btn" data-a="cont" data-k="cont">${t4('cont')} →</button>`:`<button class="x-btn" data-a="go" data-k="gobtn">${t4('go')} →</button><button class="x-btn ghost sm" data-a="cant" data-k="cantbtn">${t4('cant')}</button>`}</div>`;
+}
+function renderGo4(){
+  const j=job4(),el=document.getElementById('x-go');
+  el.innerHTML=hdr4(t4('to_site',{n:j.name}))+`<div class="x-body">
+    <div class="x-road" data-k="road">${ROAD4}<div class="x-eta">${j.drive} min<small>${j.km} km</small></div></div>
+    <button class="x-btn dark sm" data-a="nav" data-k="nav">${t4('open_nav')}</button>
+    <div style="height:10px"></div>
+    <button class="x-btn ghost sm" data-a="listen" data-k="listen">${t4(X.listen?'listening':'listen')}</button>
+    <div class="x-brief" data-k="brief"><b>${t4('brief')}</b><div>⚠️ ${t4(j.what)}</div><div>🧰 ${t4(j.bring)}</div><div>🔑 ${t4(j.access)}</div></div>
+    <div class="x-mini" data-k="autoarr">${t4('autoarr')}</div>
+    <button class="x-btn link" data-a="cant" data-k="cantmake">${t4('cant_make')}</button>
+  </div>
+  <div class="x-foot"><div class="x-row">${help4()}<button class="x-btn" data-a="arrive" data-k="arrive">${t4('arrive_demo')}</button></div></div>`;
+}
+function renderSite4(){
+  const j=job4(),el=document.getElementById('x-site'),st=steps4();
+  let pin='',pw='',more='';
+  if(j.pinOff){
+    pin=X.pin===null?`<div class="x-pin" data-k="pin"><div style="font-size:16px;font-weight:800;line-height:1.35">📍 ${t4('pin_q',{m:j.pinOff})}</div>${PINMAP4}<div class="x-row"><button class="x-btn ghost" data-a="pinno">${t4('pin_no')}</button><button class="x-btn ok" data-a="pinyes">${t4('pin_yes')}</button></div></div>`
+      :`<div class="x-banner${X.pin==='fixed'?' good':''}" data-k="pin"><span class="tx">${t4(X.pin==='fixed'?'pin_fixed':'pin_later')}</span></div>`;
+  }
+  if(j.power){
+    pw=X.gen?`<div class="x-banner good" data-k="power"><span class="tx">⚡ ${t4('gen_on',{t:X.genT})} · <span class="x-genclk">${dur4(Date.now()-X.gen)}</span><small>${t4('gen_auto')}</small></span></div>`
+      :`<div class="x-banner" data-k="power"><span class="tx">⚡ ${t4('power_off')}</span><button class="x-btn dark" data-a="genstart">${t4('gen_start')}</button></div>`;
+  }
+  if(j.extras){
+    more=`<div class="x-more" data-k="more"><h5>${t4('while_here')}</h5>${[["pm","ex_pm","ex_pm_s"],["bat","ex_bat","ex_bat_s"]].map(([k,a,b])=>`<div class="x-mr"><span>${t4(a)}<small>${t4(b)}</small></span><button class="${X.ex[k]?'on':''}" data-a="xadd" data-v="${k}">${t4(X.ex[k]?'added':'add')}</button></div>`).join('')}</div>`;
+  }
+  const mins=st.length*5;
+  el.innerHTML=hdr4(j.name)+`<div class="x-body">${pin}${pw}
+    <div class="x-sub">${t4('todo')}</div>
+    <div class="x-task" data-k="maintask"><div class="x-title">${t4(j.prob)}</div><div class="x-mini" style="margin:0">${t4('steps_n',{n:st.length,m:mins})}</div></div>
+    ${more}</div>
+  <div class="x-foot"><div class="x-row">${help4()}<button class="x-btn" data-a="startfix" data-k="startfix">${t4(X.started?'cont_fix':'start_fix')} →</button></div></div>`;
+}
+function startLive4(){X.live=1;const tok=++liveTok4;setTimeout(()=>{if(tok!==liveTok4||!X||X.live!==1)return;X.live=off4()?3:2;X.liveT=hm4();if(X.scr==='step')rerender4()},1600)}
+function renderStep4(){
+  const st=steps4();if(X.step>=st.length)X.step=st.length-1;
+  const s=st[X.step],el=document.getElementById('x-step'),done=!!X.ss[s.k];
+  const bars=st.map((_,i)=>`<i class="${i<X.step?'d':i===X.step?'c':''}"></i>`).join('');
+  let mid='',foot='';
+  if(s.t==='ok'){mid=s.cert?`<div class="x-ctx" data-k="cert">${t4('cert_ok')}</div>`:'';foot=`<div class="x-row">${help4()}<button class="x-btn ok" data-a="snext" data-k="safe">${t4('safe_ok')}</button></div>`}
+  if(s.t==='yn'){foot=`<div class="x-row" data-k="yn"><button class="x-btn ghost" data-a="sno">${t4('no')}</button><button class="x-btn ok" data-a="snext">${t4('yes')}</button></div>`}
+  if(s.t==='photo'){
+    mid=`<button class="x-photo${done?' taken':''}" data-a="sphoto" data-k="photo">${done?`<span class="big">🖼️</span>${t4('photo_ok')}<small style="font-weight:600;font-size:13px">${t4('retake')}</small>`:`<span class="big">📷</span>${t4('take_photo')}`}</button>${done&&s.ocr?`<div class="x-ocr" data-k="ocr">${t4(s.ocr)}</div>`:''}`;
+    foot=`<div class="x-row">${help4()}<button class="x-btn" data-a="snext" ${done?'':'disabled'}>${t4('next')} →</button></div>`}
+  if(s.t==='live'){
+    if(!X.live)startLive4();
+    const cls=X.live===2?'ok':X.live===3?'wait':'';
+    mid=`<div class="x-live ${cls}" data-k="live">${X.live===1?`<div class="x-spin"></div>${t4('live_wait')}`:X.live===2?t4(s.ok):`📵 ${t4('live_off')}<small>${t4('live_off_s')}</small>`}</div>`;
+    foot=`<div class="x-row">${help4()}<button class="x-btn" data-a="snext" ${X.live>1?'':'disabled'}>${t4('next')} →</button></div>`}
+  if(s.t==='check'){
+    mid=`<div class="x-brief" data-k="pmlist">${t4('pm_items').split(' · ').map(x=>`<div>${done?'✅':'⬜'} ${x}</div>`).join('')}</div>`;
+    foot=`<button class="x-btn ok" data-a="snext" data-k="allok">${t4('all_ok')}</button><button class="x-btn link" data-a="h_prob" style="height:40px">${t4('sth_wrong')}</button>`}
+  el.innerHTML=hdr4(t4('step_of',{a:X.step+1,b:st.length}))+`<div class="x-steps" data-k="progress">${bars}</div><div class="x-body"><div class="x-ill">${s.ill}</div><div class="x-q" data-k="stepq">${t4(s.k)}</div><div class="x-p">${t4(s.p)}</div>${mid}<button class="x-btn link" data-a="help" data-k="cantstep">${t4('cant_step')}</button></div><div class="x-foot">${foot}</div>`;
+}
+function next4(){const st=steps4();X.ss[st[X.step].k]=true;if(X.step<st.length-1){X.step++;go4('step')}else{X.skew+=st.length*4;go4('done')}}
+function renderDone4(){
+  const j=job4(),el=document.getElementById('x-done'),st=steps4(),nx=JOBS4[X.job+1];
+  const ph=st.filter(s=>s.t==='photo').length;
+  const ex=[X.ex.pm?t4('x_pm'):'',X.ex.bat?t4('x_bat'):''].filter(Boolean).join(', ');
+  const ck=[[X.live===2,X.live===2?t4('ck_live',{t:X.liveT}):t4('ck_live_w')],[1,ph===1?t4('ck_photo1'):t4('ck_photos',{n:ph})],X.gen?[1,t4('ck_gen')]:null,X.pin==='fixed'?[1,t4('ck_pin')]:null,ex?[1,t4('ck_ex',{x:ex})]:null].filter(Boolean);
+  el.innerHTML=hdr4(t4('done_t')+' · '+j.name)+`<div class="x-body"><div class="x-big" data-k="donebig">✓</div><div class="x-h">${t4('done_h')}</div>
+    <div data-k="checks">${ck.map(c=>`<div class="x-ck${c[0]?'':' w'}"><i>${c[0]?'✓':'⏳'}</i>${c[1]}</div>`).join('')}</div>
+    <div class="x-rep" data-k="report"><b>${t4('report')}</b>${t4(j.rep)}<div class="x-row"><button class="x-btn ghost" data-a="redit">${t4('edit')}</button><button class="x-btn ghost" data-a="rvoice">${t4('voice')}</button></div></div></div>
+  <div class="x-foot"><button class="x-btn ok" data-a="finish" data-k="finish">${nx?t4('finish_next',{n:nx.name}):t4('finish_last')} →</button></div>`;
+}
+const needWhen4=(r,tr)=>r==='busy'||(tr===2&&['vehicle','access','part'].includes(r));
+function renderCant4(){
+  const j=job4(),el=document.getElementById('x-cant'),tr=tier4(j.score),r=X.reason;
+  const nw=needWhen4(r,tr);
+  let extra='';
+  if(nw)extra+=`<div class="x-sub">${t4('when_q')}</div><div class="x-tchips" data-k="when">${["t30","t60","t13","tno"].map(w=>`<button class="${X.when===w?'on':''}" data-a="when" data-v="${w}">${t4(w)}</button>`).join('')}</div>`;
+  if(r==='unsafe')extra+=`<button class="x-btn ${X.extra?'ok':'ghost'} sm" data-a="cextra" data-k="cphoto" style="margin-bottom:12px">${t4(X.extra?'photo_added':'add_photo')}</button>`;
+  if(r==='other')extra+=`<button class="x-btn ${X.extra?'ok':'ghost'} sm" data-a="cextra" data-k="cvoice" style="margin-bottom:12px">${t4(X.extra?'voice_added':'rec_voice')}</button>`;
+  const opts=R4.map(([k,ic])=>`<button class="x-opt${r===k?' on':''}" data-a="reason" data-v="${k}"><span class="ic">${ic}</span><span>${t4('r_'+k)}</span></button>${r===k?`<div class="x-nx" data-k="nx">→ ${t4('nx_'+k)}</div>${extra}`:''}`).join('');
+  const ok=r&&(!nw||X.when)&&(r!=='other'||X.extra);
+  const lbl=!r?t4('need_reason'):(nw&&!X.when)?t4('need_when'):(r==='other'&&!X.extra)?t4('need_voice'):t4('send');
+  el.innerHTML=hdr4(t4('cant_t')+' · '+j.name)+`<div class="x-body"><div class="x-q">${t4('cant_q')}</div><div class="x-p">${t4('cant_p')}</div>
+    <div class="x-tier t${tr}" data-k="tier"><b>${t4('tier'+tr,{s:j.score})}</b>${t4('tier'+tr+'_p')}</div><div style="height:12px"></div>
+    <div data-k="reasons">${opts}</div></div>
+  <div class="x-foot"><button class="x-btn" data-a="csend" data-k="csend" ${ok?'':'disabled'}>${lbl}</button></div>`;
+}
+function csend4(){
+  const j=job4(),s=snap4(),r=X.reason;
+  X.reason=null;X.when=null;X.extra=false;
+  if(r==='sick'){X.job=99;Object.assign(X,freshJob4());go4('now');bar4(t4('sent_sick'),s);return}
+  const tr=tier4(j.score);X.job++;Object.assign(X,freshJob4());go4('now');bar4(t4('sent'+tr,{n:j.name}),s);
+}
+function renderAsk4(){
+  const j=job4(),el=document.getElementById('x-ask');
+  const msgs=[`<div class="x-bub">${t4('ask_hi',{n:j.name})}</div>`].concat(X.ask.map(q=>`<div class="x-bub mine">${t4(q)}</div><div class="x-bub">${t4(q==='q1'?'a1':'a2')}<small>📚 ${t4(q==='q1'?'a1_src':'a2_src')}</small></div>`));
+  const left=["q1","q2"].filter(q=>!X.ask.includes(q));
+  el.innerHTML=hdr4(t4('ask_t')+' · '+j.name)+`<div class="x-body"><div class="x-chat" data-k="chat">${msgs.join('')}</div>
+    ${left.length?`<div class="x-qs" data-k="qs" style="margin-top:12px">${left.map(q=>`<button data-a="askq" data-v="${q}">${t4(q)}</button>`).join('')}</div>`:''}
+    ${X.ask.length?`<button class="x-btn link" data-a="h_call" data-k="stuck">${t4('still_stuck')}</button>`:''}</div>
+  <div class="x-foot"><div class="x-microw"><button class="x-mic" data-a="mic" data-k="mic" aria-label="Speak">🎤</button><span>${t4('hold_talk')}</span></div></div>`;
+  const b=el.querySelector('.x-body');b.scrollTop=b.scrollHeight;
+}
+function renderPart4(){
+  const el=document.getElementById('x-part'),p=X.part;
+  let body=`<div class="x-q">${t4('part_q')}</div><div class="x-p">${t4('part_p')}</div><button class="x-photo${p?' taken':''}" data-a="pscan" data-k="pscan">${p?`<span class="big">🖼️</span>${t4('photo_ok')}`:`<span class="big">📷</span>${t4('take_photo')}`}</button>`;
+  if(p)body+=`<div class="x-ocr">${t4('part_read')}</div><div class="x-sub" style="margin-top:16px">${t4('part_where')}</div><div data-k="psrc">${[["eng","🚗"],["wh","🏬"]].map(([k,ic])=>`<button class="x-src${X.psrc===k?' on':''}" data-a="psrc" data-v="${k}"><span class="ic">${ic}</span><span>${t4('src_'+k)}<small>${t4('src_'+k+'_s')}</small></span></button>`).join('')}</div><div class="x-ctx" data-k="pev">📎 ${t4('part_ev')}</div>`;
+  el.innerHTML=hdr4(t4('part_t'))+`<div class="x-body">${body}</div><div class="x-foot"><button class="x-btn" data-a="psend" data-k="psend" ${p&&X.psrc?'':'disabled'}>${t4('request')}</button></div>`;
+}
+function renderProb4(){
+  const el=document.getElementById('x-prob');
+  el.innerHTML=hdr4(t4('prob_t'))+`<div class="x-body"><div class="x-q">${t4('prob_q')}</div>
+    <div class="x-grid" data-k="pcat">${PC4.map(([k,ic])=>`<button class="x-tile${X.prob===k?' on':''}" data-a="pcat" data-v="${k}"><span class="ic">${ic}</span>${t4('p_'+k)}</button>`).join('')}</div>
+    ${X.prob?`<div class="x-row" data-k="pmedia"><button class="x-btn ${X.pph?'ok':'ghost'} sm" data-a="pphoto">${X.pph?'✓ ':''}📷 ${t4('photo_w')}</button><button class="x-btn ${X.pvo?'ok':'ghost'} sm" data-a="pvoice">${X.pvo?'✓ ':''}🎤 ${t4('voice_w')}</button></div><div class="x-mini">${t4('prob_auto')}</div>`:''}</div>
+  <div class="x-foot"><button class="x-btn" data-a="psendp" data-k="psendp" ${X.prob?'':'disabled'}>${t4('send')}</button></div>`;
+}
+function openSheet4(n){closeSheets4();X.sheet=n;renderSheet4();document.getElementById('xs-'+n).classList.add('open')}
+function closeSheets4(){if(X)X.sheet=null;document.querySelectorAll('#phone4 .x-sheet').forEach(s=>s.classList.remove('open'))}
+function renderSheet4(){
+  const n=X.sheet;if(!n)return;const box=document.querySelector('#xs-'+n+' .in');
+  const head=t=>`<div class="x-sh"><b>${t}</b><button data-a="sheetclose" aria-label="Close">✕</button></div>`;
+  if(n==='why'){const j=job4();
+    box.innerHTML=head(t4('why_t'))+`<div class="x-site" style="margin-top:-4px">${j.site} · ${j.name} · ${t4(j.prob)}</div><div data-k="factors">${j.fac.map(([k,v])=>`<div class="x-fac"><div>${t4(k)}<span>+${v}</span></div><i><s style="width:${Math.round(v/30*100)}%"></s></i></div>`).join('')}<div class="x-tot"><span>${t4('total')}</span><span>${j.score} / 100</span></div></div><div class="x-ph" data-k="placeholder">${t4('why_ph')}</div>`}
+  if(n==='help'){
+    box.innerHTML=head(t4('help_t'))+`<div data-k="helpsheet">${[["h_ask","💬"],["h_call","📞"],["h_video","🎥"],["h_part","📦"],["h_prob","🚩"]].map(([k,ic])=>`<button class="x-opt" data-a="${k}"><span class="ic">${ic}</span><span>${t4(k)}<small>${t4(k+'_s')}</small></span></button>`).join('')}</div>`}
+  if(n==='me'){
+    box.innerHTML=head('👷 '+t4('me_t'))+`<div class="x-mini" style="margin-top:-4px">${t4('me_s')}</div>
+      <div data-k="certs"><div class="x-ck"><i>✓</i>${t4('cert_h')}</div><div class="x-ck w"><i>!</i><span style="flex:1">${t4('cert_fa')}</span><button class="x-btn sm" style="width:auto;height:48px;font-size:15px" data-a="renew">${t4('renew')}</button></div></div>
+      <div class="x-sub" style="margin-top:16px">${t4('lang_h')}</div>
+      <div class="x-row" data-k="langset"><button class="x-btn sm${lang4?' ghost':''}" data-a="setlang" data-v="0">English</button><button class="x-btn sm${lang4?'':' ghost'}" data-a="setlang" data-v="1">Indonesia</button></div>
+      <div style="height:12px"></div><button class="x-btn ghost sm" data-a="sickbtn" data-k="sickbtn">🤒 ${t4('sick_btn')}</button>`}
+}
+function bar4(msg,snap){
+  const b=document.getElementById('xbar'),u=document.getElementById('xbarU');
+  document.getElementById('xbarT').innerHTML=msg;u.textContent=t4('undo');u.style.display=snap?'':'none';barSnap4=snap||null;
+  const f=document.querySelector('#phone4 .x-scr.on .x-foot');b.style.bottom=((f?f.offsetHeight:0)+10)+'px';
+  b.classList.add('show');clearTimeout(barT4);barT4=setTimeout(()=>{b.classList.remove('show');barSnap4=null},snap?5000:3200);
+}
+document.getElementById('xbarU').onclick=e=>{e.stopPropagation();if(!barSnap4)return;X=barSnap4;barSnap4=null;clearTimeout(barT4);document.getElementById('xbar').classList.remove('show');go4(X.scr)};
+const RENDER4={now:renderNow4,go:renderGo4,site:renderSite4,step:renderStep4,done:renderDone4,cant:renderCant4,ask:renderAsk4,part:renderPart4,prob:renderProb4};
+function render4(){RENDER4[X.scr]();if(X.sheet)renderSheet4()}
+function rerender4(){const b=document.querySelector('#x-'+X.scr+' .x-body'),y=b?b.scrollTop:0;render4();const b2=document.querySelector('#x-'+X.scr+' .x-body');if(b2&&X.scr!=='ask')b2.scrollTop=y}
+function go4(id){
+  closeSheets4();X.scr=id;
+  document.querySelectorAll('#phone4 .x-scr').forEach(s=>s.classList.toggle('on',s.id==='x-'+id));
+  render4();
+  document.querySelectorAll('#nav4 button').forEach(b=>b.classList.toggle('on',b.dataset.x4===id));
+  const b=document.querySelector('#x-'+id+' .x-body');if(b&&id!=='ask')b.scrollTop=0;
+  const xb=document.getElementById('xbar');if(xb.classList.contains('show')){const f=document.querySelector('#phone4 .x-scr.on .x-foot');xb.style.bottom=((f?f.offsetHeight:0)+10)+'px'}
+}
+function back4(){const s=X.scr;
+  if(s==='go'||s==='site')return go4('now');
+  if(s==='step'){if(X.step>0){X.step--;return go4('step')}return go4('site')}
+  if(s==='done')return go4('step');
+  if(s==='cant')return go4(X.cantFrom||'now');
+  if(['ask','part','prob'].includes(s))return go4(X.helpFrom||'now');
+  go4('now');
+}
+function jump4(s){
+  if(!JOBS4[X.job])resetX();
+  closeSheets4();document.getElementById('xbar').classList.remove('show');
+  if(s==='cant'){X.cantFrom=X.scr==='cant'?'now':X.scr;X.reason=null;X.when=null;X.extra=false}
+  if(['go','site','step','done'].includes(s))X.dep=true;
+  if(['site','step','done'].includes(s))X.arr=true;
+  if(s==='step'){X.started=true;if(X.pin===null&&job4().pinOff)X.pin='fixed';X.step=Math.min(1,steps4().length-1)}
+  if(s==='done'){X.started=true;steps4().forEach(st=>X.ss[st.k]=true);liveTok4++;X.live=2;X.liveT=X.liveT||hm4();X.step=steps4().length-1}
+  if(['ask','part','prob'].includes(s)&&!['ask','part','prob'].includes(X.scr))X.helpFrom=X.scr;
+  if(s==='part'){X.part=0;X.psrc=null}
+  if(s==='prob'){X.prob=null;X.pph=X.pvo=false}
+  go4(s);
+}
+function micAsk4(b){if(b.classList.contains('rec'))return;b.classList.add('rec');bar4(t4('listen_demo'));
+  setTimeout(()=>{const q=["q1","q2"].find(q=>!X.ask.includes(q));if(q)X.ask.push(q);if(X.scr==='ask')rerender4()},1300)}
+const phone4=document.getElementById('phone4');
+phone4.addEventListener('click',e=>{
+  const sh=e.target.closest('.x-sheet');if(sh&&e.target===sh){closeSheets4();return}
+  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,x=b.dataset.v;
+  switch(a){
+    case 'lang':lang4^=1;rerender4();break;
+    case 'setlang':lang4=+x;rerender4();break;
+    case 'me':openSheet4('me');break;
+    case 'why':openSheet4('why');break;
+    case 'help':X.helpFrom=X.scr;openSheet4('help');break;
+    case 'sheetclose':closeSheets4();break;
+    case 'go':{const s=snap4();X.dep=true;go4('go');bar4(t4('departed',{t:hm4()}),s);break}
+    case 'cont':go4(X.arr?(X.started?'step':'site'):'go');break;
+    case 'cant':X.cantFrom=X.scr;X.reason=null;X.when=null;X.extra=false;go4('cant');break;
+    case 'reason':X.reason=x;X.when=null;X.extra=false;rerender4();break;
+    case 'when':X.when=x;rerender4();break;
+    case 'cextra':X.extra=true;rerender4();break;
+    case 'csend':csend4();break;
+    case 'back':back4();break;
+    case 'nav':bar4(t4('nav_toast'));break;
+    case 'listen':X.listen=true;rerender4();setTimeout(()=>{if(!X.listen)return;X.listen=false;if(X.scr==='go')rerender4()},3000);break;
+    case 'arrive':X.arr=true;X.skew+=job4().drive;go4('site');bar4(t4('arrived',{t:hm4()}));break;
+    case 'pinyes':X.pin='fixed';rerender4();break;
+    case 'pinno':X.pin='later';rerender4();break;
+    case 'genstart':X.gen=Date.now();X.genT=hm4();rerender4();break;
+    case 'xadd':X.ex[x]=!X.ex[x];rerender4();break;
+    case 'startfix':X.started=true;go4('step');break;
+    case 'snext':next4();break;
+    case 'sno':X.helpFrom='step';openSheet4('help');bar4(t4('no_led'));break;
+    case 'sphoto':X.ss[steps4()[X.step].k]=true;rerender4();break;
+    case 'finish':{const s=snap4();X.done++;X.job++;Object.assign(X,freshJob4());go4('now');bar4(t4('finished'),s);break}
+    case 'redit':bar4(t4('edit_toast'));break;
+    case 'rvoice':bar4(t4('voice_ok'));break;
+    case 'h_ask':go4('ask');break;
+    case 'h_call':closeSheets4();bar4(t4('calling'));break;
+    case 'h_video':closeSheets4();bar4(t4('video'));break;
+    case 'h_part':X.part=0;X.psrc=null;go4('part');break;
+    case 'h_prob':if(!X.sheet&&!['ask','part','prob'].includes(X.scr))X.helpFrom=X.scr;X.prob=null;X.pph=X.pvo=false;go4('prob');break;
+    case 'askq':X.ask.push(x);rerender4();break;
+    case 'mic':micAsk4(b);break;
+    case 'pscan':X.part=1;rerender4();break;
+    case 'psrc':X.psrc=x;rerender4();break;
+    case 'psend':X.part=0;X.psrc=null;go4(X.helpFrom||'now');bar4(t4('requested'));break;
+    case 'pcat':X.prob=x;rerender4();break;
+    case 'pphoto':X.pph=true;rerender4();break;
+    case 'pvoice':X.pvo=true;rerender4();break;
+    case 'psendp':X.prob=null;X.pph=X.pvo=false;go4(X.helpFrom||'now');bar4(t4('prob_sent'));break;
+    case 'renew':bar4(t4('renew_ok'));break;
+    case 'sickbtn':X.cantFrom=X.scr;go4('cant');X.reason='sick';rerender4();break;
+    case 'restart':resetX();go4('now');break;
+  }
+});
+setInterval(()=>{if(!X||!X.gen)return;document.querySelectorAll('#phone4 .x-genclk').forEach(e=>e.textContent=dur4(Date.now()-X.gen))},1000);
+
+const N4={
+sync:["Offline status, always visible","A green line says the phone has everything it needs. With no signal it turns amber and says your work is saved.","Manual “Download” step; “No data” screens.","Dynamics 365 Field Service and Skedulo offline-first; Uber driver app ends trips offline and syncs later."],
+lang:["One-tap language","Switches every word between English and Bahasa Indonesia. Bahasa can be the default.","Mixed English/Indonesian labels and developer names (wfmtask, sphs).","Gojek's plain, friendly UX writing; GOV.UK plain language."],
+me:["Me","Certificates, language and “I can't work today”. Nothing else.","Profile, settings and manager tools mixed into the main menu.","GOV.UK “one thing per page”."],
+back:["Back, always top-left","Big (48 px) and in the same place on every screen.","6 header styles with different back buttons.","Apple and Material touch-target guidance."],
+greet:["Greeting and progress","Says who you are and how many jobs are done. No KPIs.","Network KPI dashboard on the home screen (built for managers).","Salesforce pre-work brief; Gojek driver home clean-up."],
+nowcard:["One job: the next one","Only the job with the highest priority: site, problem, time left, drive time, safety warning. Large black text for sunlight.","A list of WOs and tickets; the engineer chooses.","GOV.UK “one thing per page”; outdoor contrast guidance for field apps."],
+score:["Priority score with “Why?”","The score decides the order. “Why?” shows the factors. Your WFM prioritization score plugs in here (placeholder for now).","Engineers guessing which WO matters most.","Your WFM prioritization model; explainable ranking."],
+gobtn:["Go: one big button","Starts the trip, tells the dispatcher and opens the brief. 64 px tall for gloves. 5 seconds to undo instead of “Are you sure?”.","Download → Accept → Depart, one WO at a time (≈6 taps).","Uber driver app (one main action); Baymard on accidental taps and undo."],
+cantbtn:["Can't go (not Reject)","Saying no needs a reason, and the reason starts the fix: reassign, permit, part or supervisor.","Plain Reject with no reason. About 70% of dispatched WOs are declined.","Decline reason codes in OctopusPro, Dynamics 365 and Oracle; ServiceTitan follow-up SOP."],
+later:["Later today, small","The rest of the day at a glance: time, problem, score. Not tappable on purpose, so the engineer stays on the next job.","Long WO list with filters.","Uber and Gojek driver apps show one trip at a time."],
+cont:["Continue","While you're on a job, the home screen offers only “Continue”.","Hunting for the open WO again.","Task-based home screens for technicians."],
+road:["Drive time, big","Minutes and km in big white-on-black text, readable at a glance in a car mount.","Separate map tool.","Uber driver navigation: glanceable while driving."],
+nav:["Open in Maps","Hands over to Google Maps or Waze with the right pin. No new map to learn.","In-app map with wrong pins.","Most driver apps hand off to the phone's own navigation."],
+listen:["Listen to the brief","The phone reads the brief aloud while you drive. Hands stay on the wheel.","Reading SOPs on the road.","Salesforce: 80% of technicians want hands-free; Deloitte on voice inspections."],
+brief:["3-line brief","What's wrong, what to bring, how to get in. Plain words.","Siprus: 10 abbreviated tabs.","Salesforce pre-work brief."],
+autoarr:["Automatic check-in","GPS checks you in within 100 m. The “I've arrived” button is only for the demo.","Manual Arrive per WO.","Geofencing in Sitetracker and Salesforce Field Service."],
+cantmake:["Can't make it?","Plans change on the road. The same “Can't go” flow works after you've left.","Calling the dispatcher, nothing recorded.","Same reason codes as before departure."],
+help:["Help on every working screen","Ask the assistant, call a senior, share your camera, ask for a part or report a problem.","Help happens outside the app: phone calls and chat groups.","IBM and Aberdeen / Librestream: remote help raises first-time fix. TSIA median first-time fix is 87%."],
+arrive:["I've arrived (demo only)","In real use GPS does this. It's here so you can try the flow.",null,"Geofencing."],
+pin:["Pin check, one question","If the site pin is far off, ask once: “Are you at the tower?” Yes moves the pin and sends it for approval.","The separate Location Tagging tool (about 2,200 tags, many 200+ m off).","Sitetracker geofencing; ArcGIS Field Maps."],
+power:["Genset in one tap","Mains off? One button starts the genset timer. Run time is recorded for you.","PG Backup form with START/END and retyping.","Mateline's own PG data, made automatic."],
+maintask:["What to do here","The main job, with the number of steps and minutes. Nothing else.","SOP text, separate checklists and forms.","Task-based home screens for technicians."],
+more:["While you're here","Small jobs at the same site, one tap to add. They become extra steps.","Separate trips for PM and battery claims.","Route bundling in Salesforce and Dynamics scheduling."],
+startfix:["Start fix","One button into the steps.",null,"One main action per screen."],
+progress:["Progress bars","How many steps are left, without numbers to read.","Long scrolling forms.","Progress indicators in GOV.UK forms."],
+stepq:["One question per screen","Each step is one question or one action, with a big picture. Big answers at the bottom, in thumb reach.","Long SOP pages and accordions.","GOV.UK “one thing per page”; guided workflows in IFS and Zinier."],
+cert:["Certificate check, automatic","The app already knows your certificate is valid. No retyping your name.","EHS form where you retype your name.","SafetyCulture credentials."],
+safe:["Safety confirm","One big green answer. The safety step can't be skipped.","EHS commitment form.","Safety gates in guided workflows."],
+yn:["Yes / No, big","Two big buttons. “No” opens help instead of a dead end.","Free-text fields.","Glove-friendly targets (56–64 px)."],
+photo:["Photo instead of typing","Tap, take the photo, done. Tap again to retake.","Typing serials; PC screenshots as evidence.","OCR scanning in Dynamics 365 and Salesforce."],
+ocr:["Serial read from the photo","The label is read for you (masked here). No typing on site.","Typing long serial numbers with gloves on.","OCR in field service apps."],
+live:["Live check with the network","The app asks the network if the alarm cleared. With no signal it waits and confirms later.","Calling the NOC to ask, or a repeat visit days later.","Mateline's own alarm data; Salesforce post-work summary."],
+cantstep:["Stuck? Get help","On every step, one tap away.",null,"Remote assistance research (IBM, Aberdeen)."],
+pmlist:["Quick checklist","Look at 6 things, tap once if all are fine.","Long PM forms.","Checklists in SafetyCulture."],
+allok:["All OK, one tap","Something wrong? The link below opens “Report a problem”.",null,"Report only the exceptions."],
+donebig:["Done, with proof","A big green tick. Below it, the proof the system collected for you.","A Complete button per WO.","Uber trip end; Salesforce post-work summary."],
+checks:["What the system checked","Network result, photos, genset time, pin fix and extra jobs. All automatic.","The engineer fills in forms to prove the work.","Mateline's own data."],
+report:["Report written for you","Built from the steps and photos. Edit it or add a voice note if you want.","Typing the closing report.","AI summaries in Salesforce and ServiceNow Now Assist."],
+finish:["Finish, then the next job","Closes the ticket in the system and shows the next job. 5 seconds to undo.","Complete, back to the list, pick the next WO.","Uber driver app; Baymard on undo."],
+reasons:["Reasons, one tap","7 big reasons with icons. Pick one; what happens next appears under it.","Plain Reject, no reason.","Reason codes in OctopusPro, Dynamics 365, Oracle."],
+nx:["What happens next","Each reason says right away what it starts, so saying no starts a fix.",null,"ServiceTitan follow-up SOP; OctopusPro real-time alerts."],
+when:["When can you go?","Four big time options. Needed for “still busy”, and for normal-priority jobs.","Phone calls to agree a time.","Dynamics 365 scheduling."],
+cphoto:["Photo of the danger (optional)","Optional, never required. Refusing unsafe work is never blamed.",null,"Stop-work authority in safety programmes."],
+cvoice:["Voice note for “something else”","Say it instead of typing it.","Free-text box.","Salesforce voice-to-form."],
+tier:["How hard is it to say no?","Set by the priority score. Urgent jobs go to the next engineer at once; low ones just move.","The same Reject button for every job.","Your WFM prioritization score."],
+csend:["Send","Stays grey until the reason is complete. The button says what's missing.",null,"Inline validation in GOV.UK forms."],
+chat:["Ask, like WhatsApp","Looks like WhatsApp. Answers come from this site's history and the manuals, and say where they come from.","Chat groups outside the app.","About 9 in 10 Indonesians use WhatsApp monthly (We Are Social 2026); ServiceNow Now Assist."],
+qs:["Suggested questions","The most common questions for this alarm, one tap each.",null,"Suggested replies in chat apps."],
+mic:["Speak, don't type","Big mic button. Bahasa or English.","Typing on a small keyboard with gloves.","Salesforce voice; Deloitte voice inspections."],
+stuck:["Escalate to a person","If the answer doesn't help, call a senior in one tap.",null,"Remote assistance raises first-time fix."],
+pscan:["Photo of the old part","One photo. Model and serial are read for you.","SPHS query: separate tool, requester “undefined”.","ServiceTitan and Maximo inventory scanning."],
+psrc:["Nearest part","A colleague's car or the warehouse, with the time. Pick the fastest.","Asking around by phone.","Van stock in ServiceTitan."],
+pev:["Evidence attached for you","Alarm, photo, site and your name go with the request.","PC and chat screenshots as evidence.","Mateline's own data."],
+psend:["Request","One button. A message comes when the part is on the way.",null,"One main action per screen."],
+pcat:["Problem types, big tiles","6 tiles. The type decides which team gets it.","Several separate report tools.","GOV.UK “one thing per page”."],
+pmedia:["Photo and voice","Optional evidence, no typing.",null,"Salesforce voice-to-form."],
+psendp:["Send","Goes to the right team automatically.",null,"One main action per screen."],
+factors:["Why this job first","The score split into factors, in plain words. Bars show which factor matters most.",null,"Explainable ranking; your WFM prioritization score."],
+placeholder:["Placeholder","Sample factors. Replace them with your WFM prioritization model.",null,"Waiting for your model."],
+helpsheet:["Help menu","5 kinds of help, each a big row. Video lets a senior see your camera and draw on it.",null,"IBM, Salesforce Visual Remote Assistant, LogMeIn."],
+certs:["Certificates with expiry","Shows what expires soon, with one tap to renew.","EHS form without status.","SafetyCulture credentials."],
+langset:["Language","English or Indonesia for the whole app.",null,"Gojek UX writing; plain language."],
+sickbtn:["I can't work today","Hands over all of today's jobs in one tap. The supervisor is told.","Calling around to swap jobs.","Absence flows in Dynamics 365."],
+undo:["Undo, not “Are you sure?”","Actions happen at once and can be undone for 5 seconds. Faster, and safe against wrong taps with gloves.","Confirmation pop-ups.","Baymard (accidental taps); Uber driver app."],
+empty:["Nothing left","A clear end state. New jobs appear by themselves.",null,"Clear empty states."]
+};
+const note4=document.getElementById('note4');let hl4=null;
+phone4.addEventListener('mouseover',e=>{
+  const el=e.target.closest('[data-k]');if(!el||el===hl4)return;
+  if(hl4)hl4.classList.remove('hl');el.classList.add('hl');hl4=el;
+  const n=N4[el.dataset.k];if(!n)return;
+  note4.className='';
+  note4.innerHTML=`<span class="tag2" style="background:#ea6a12">Extreme simple</span><div class="nt">${n[0]}</div><div class="nb">${n[1]}</div>${n[2]?`<div class="nr"><b>Removes</b>${n[2]}</div>`:''}<div class="nbase"><b>Based on</b>${n[3]}</div>`;
+});
+phone4.addEventListener('mouseleave',()=>{if(hl4){hl4.classList.remove('hl');hl4=null}});
+document.getElementById('tHot4').onchange=e=>document.body.classList.toggle('hot4',e.target.checked);
+document.getElementById('tOff4').onchange=e=>{document.body.classList.toggle('off4',e.target.checked);
+  if(!e.target.checked&&X.live===3){X.live=2;X.liveT=hm4();rerender4();bar4(t4('online_ok'))}else rerender4()};
+document.getElementById('reset4').onclick=()=>{resetX();closeSheets4();document.getElementById('xbar').classList.remove('show');go4('now')};
+document.querySelectorAll('#nav4 button').forEach(b=>b.onclick=()=>jump4(b.dataset.x4));
+resetX();go4('now');
+
 /* ================= FULL-SCREEN APP MODE ================= */
 let fsSaved=null;
 function enterFS(n){
   const btn=document.querySelector(`#tabs button[data-p="pane${n}"]`);if(btn&&!btn.classList.contains('on'))btn.click();
-  if(!fsSaved)fsSaved=['hot','issues','hot2'].filter(c=>document.body.classList.contains(c));
-  document.body.classList.remove('hot','issues','hot2');
+  if(!fsSaved)fsSaved=['hot','issues','hot2','hot4'].filter(c=>document.body.classList.contains(c));
+  document.body.classList.remove('hot','issues','hot2','hot4');
   document.body.classList.add('fs');document.body.dataset.fs=n;
-  document.getElementById('fsOther').textContent=n===1?'proposed app (tab 2)':'current app (tab 1)';
+  document.querySelectorAll('#fsmenu [data-fsact^="go"]').forEach(b=>b.hidden=b.dataset.fsact==='go'+n);
   const de=document.documentElement,rq=de.requestFullscreen||de.webkitRequestFullscreen;
   if(rq&&!document.fullscreenElement&&!document.webkitFullscreenElement){try{const p=rq.call(de);if(p&&p.catch)p.catch(()=>{})}catch(e){}}
   history.replaceState(null,'','#app'+n);
@@ -1981,18 +2864,18 @@ function exitFS(){
   const on=document.querySelector('#tabs button.on');history.replaceState(null,'','#'+(on?on.dataset.p:'pane1'));
 }
 document.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>enterFS(+b.dataset.fs));
-document.getElementById('fsfab').onclick=()=>{const on=document.querySelector('#tabs button.on');enterFS(on&&on.dataset.p==='pane2'?2:1)};
+document.getElementById('fsfab').onclick=()=>{const on=document.querySelector('#tabs button.on');enterFS(on&&on.dataset.p==='pane2'?2:on&&on.dataset.p==='pane4'?4:1)};
 document.getElementById('fsMenuBtn').onclick=e=>{e.stopPropagation();document.getElementById('fsmenu').classList.toggle('open')};
 document.getElementById('fsmenu').onclick=e=>{const b=e.target.closest('[data-fsact]');if(!b)return;const a=b.dataset.fsact,n=+document.body.dataset.fs;
   document.getElementById('fsmenu').classList.remove('open');
   if(a==='exit')exitFS();
-  if(a==='switch')enterFS(n===1?2:1);
-  if(a==='reset'){if(n===1)go('home');else document.getElementById('reset2').click();}
+  if(a.startsWith('go'))enterFS(+a.slice(2));
+  if(a==='reset'){if(n===1)go('home');else document.getElementById(n===4?'reset4':'reset2').click();}
 };
 document.addEventListener('click',e=>{if(!e.target.closest('#fsdock'))document.getElementById('fsmenu').classList.remove('open')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('fs'))exitFS()});
 if(location.hash){const b=document.querySelector(`#tabs button[data-p="${location.hash.slice(1)}"]`);if(b)b.click();
-  const m=location.hash.match(/^#app([12])$/);if(m)enterFS(+m[1]);}
+  const m=location.hash.match(/^#app([124])$/);if(m)enterFS(+m[1]);}
 </script>
 </body>
 </html>
